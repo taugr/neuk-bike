@@ -32,7 +32,7 @@ function sourceUrls(value) {
   if (!/^\/[a-z0-9/-]+-latest\.osm\.pbf$/.test(latest.pathname))
     throw new Error(`Expected a Geofabrik latest extract URL: ${latest}`);
   const stem = latest.pathname.replace(/-latest\.osm\.pbf$/, '');
-  return { latest, stem, page: new URL(`${stem}.html`, origin) };
+  return { latest, stem, page: new URL(`${stem}/index.html`, origin) };
 }
 
 function extractUrls(stem, suffix) {
@@ -424,21 +424,25 @@ export async function validatePbfFile(
 
 export async function resolveGeofabrikExtract(latestUrl, options = {}) {
   const { latest, stem, page } = sourceUrls(latestUrl);
-  const metadata = await request(
-    page.href,
-    {},
-    [page.pathname, `${stem}/index.html`],
-    {
-      ...options,
-      timeoutMs: 30_000,
-      metadata: true,
-      consumeResponse: async (response) => {
-        if (!response.headers.get('content-type')?.startsWith('text/html')) {
-          await response.body?.cancel();
-          throw new Error('Expected official Geofabrik publication HTML');
-        }
-        return boundedBody(response, 2 * 1024 * 1024);
-      },
+  const legacyPage = new URL(`${stem}.html`, origin);
+  const paths = [page.pathname, legacyPage.pathname];
+  const metadataOptions = {
+    ...options,
+    timeoutMs: 30_000,
+    metadata: true,
+    consumeResponse: async (response) => {
+      if (!response.headers.get('content-type')?.startsWith('text/html')) {
+        await response.body?.cancel();
+        throw new Error('Expected official Geofabrik publication HTML');
+      }
+      return boundedBody(response, 2 * 1024 * 1024);
+    },
+  };
+  // The legacy URL can advertise an insecure redirect to this catalogue.
+  const metadata = await request(page.href, {}, paths, metadataOptions).catch(
+    (error) => {
+      if (error.httpStatus !== 404) throw error;
+      return request(legacyPage.href, {}, paths, metadataOptions);
     },
   );
   const publication = parsePublication(
