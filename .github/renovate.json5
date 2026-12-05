@@ -5,7 +5,9 @@
   // Batch routine updates on Saturday mornings instead of opening daily PRs.
   schedule: ['* 0-8 * * 6'],
   labels: ['dependencies'],
-  dependencyDashboard: true,
+  dependencyDashboard: {
+    enabled: true,
+  },
   prConcurrentLimit: 2,
   prHourlyLimit: 1,
   // Review grouped updates before merging; never silently merge a major.
