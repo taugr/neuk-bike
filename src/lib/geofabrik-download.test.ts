@@ -40,8 +40,8 @@ import { waitForSources } from '../../scripts/source-readiness.mjs';
 const latest =
   'https://download.geofabrik.de/europe/united-kingdom/england/berkshire-latest.osm.pbf';
 const dated = latest.replace('latest', '260930');
-const page = latest.replace('-latest.osm.pbf', '.html');
-const indexPage = page.replace('.html', '/index.html');
+const page = latest.replace('-latest.osm.pbf', '/index.html');
+const legacyPage = latest.replace('-latest.osm.pbf', '.html');
 const nestedLatest = latest.replace('/berkshire-', '/berkshire/berkshire-');
 const nestedDated = nestedLatest.replace('latest', '260930');
 const timestamp = '2026-09-30T20:22:42.000Z';
@@ -112,8 +112,8 @@ function pbf(sourceTimestamp = timestamp) {
 }
 const body = pbf();
 function html(bytes = body.length, cutoff = timestamp.slice(0, 19) + 'Z') {
-  return `<li><a href="berkshire-latest.osm.pbf">berkshire-latest.osm.pbf</a>, contains all OSM data up to ${cutoff}. File size: 21.5 MB.</li>
-    <tr><td><a href="berkshire-260930.osm.pbf">berkshire-260930.osm.pbf</a></td><td>2026-10-01 02:01</td><td>${bytes}</td></tr>`;
+  return `<li><a href="../berkshire-latest.osm.pbf">berkshire-latest.osm.pbf</a>, contains all OSM data up to ${cutoff}. File size: 21.5 MB.</li>
+    <tr><td><a href="../berkshire-260930.osm.pbf">berkshire-260930.osm.pbf</a></td><td>2026-10-01 02:01</td><td>${bytes}</td></tr>`;
 }
 
 type Handler = (
@@ -160,9 +160,10 @@ async function output() {
 
 describe('official Geofabrik resolution', () => {
   it.each(['valid', 'inconsistent range total', 'range timeout'])(
-    'validates the redirected catalogue with rounded sizes and %s metadata',
+    'validates the canonical catalogue with rounded sizes and %s metadata',
     async (scenario) => {
       const publication = html()
+        .replaceAll('href="../', 'href="')
         .replace(
           timestamp.replace('.000Z', 'Z'),
           '<time title="Cutoff" datetime="2026-09-30T20:22:42+00:00">Yesterday</time>',
@@ -174,12 +175,12 @@ describe('official Geofabrik resolution', () => {
         .replace(`<td>${body.length}</td>`, '<td>1.2&nbsp;MB</td>');
       const servePbf = upstream();
       const fetcher = upstream(async (url, init) => {
-        if (url === page)
+        if (url === legacyPage)
           return new Response(null, {
             status: 301,
-            headers: { location: indexPage },
+            headers: { location: page.replace('https:', 'http:') },
           });
-        if (url === indexPage)
+        if (url === page)
           return new Response(publication, {
             headers: { 'content-type': 'text/html' },
           });
@@ -213,15 +214,37 @@ describe('official Geofabrik resolution', () => {
       } else {
         await expect(resolution).rejects.toThrow('mismatched bounded PBF');
       }
+      expect(fetcher.mock.calls.map(([url]) => String(url))).not.toContain(
+        legacyPage,
+      );
     },
   );
 
-  it('rejects a catalogue redirect to another region on the same host', async () => {
+  it('falls back to the HTTPS legacy catalogue when the canonical page is missing', async () => {
+    const fetcher = upstream((url) => {
+      if (url === page) return new Response(null, { status: 404 });
+      if (url === legacyPage)
+        return new Response(html().replaceAll('href="../', 'href="'), {
+          headers: { 'content-type': 'text/html' },
+        });
+    });
+    await expect(
+      resolveGeofabrikExtract(latest, options(fetcher)),
+    ).resolves.toMatchObject({
+      downloadUrl: latest,
+      sourceTimestamp: timestamp,
+    });
+  });
+
+  it.each([
+    page.replace('berkshire', 'bristol'),
+    page.replace('https:', 'http:'),
+  ])('rejects a catalogue redirect to %s', async (location) => {
     const fetcher = upstream(
       () =>
         new Response(null, {
           status: 301,
-          headers: { location: indexPage.replace('berkshire', 'bristol') },
+          headers: { location },
         }),
     );
     await expect(
@@ -328,7 +351,7 @@ describe('official Geofabrik resolution', () => {
     [
       'foreign host',
       html().replace(
-        'href="berkshire-260930',
+        'href="../berkshire-260930',
         'href="https://evil.example/berkshire-260930',
       ),
     ],
@@ -1279,7 +1302,7 @@ describe('one-invocation publication plan', () => {
       globalThis.fetch = async (value, init = {}) => {
         const url = String(value);
         if (url.endsWith('.html')) {
-          const stem = new URL(url).pathname.split('/').at(-1).replace('.html', '');
+          const stem = new URL(url).pathname.split('/').at(-2);
           return new Response(${JSON.stringify(html())}.replaceAll('berkshire', stem), { headers: { 'content-type': 'text/html' } });
         }
         if (url.endsWith('-260930.osm.pbf')) {
@@ -1373,11 +1396,11 @@ describe('one-invocation publication plan', () => {
     ).resolves.toBeDefined();
     expect(sleep.mock.calls).toEqual([[5000], [15000]]);
     const permanent = upstream((url) =>
-      url === page ? new Response(null, { status: 404 }) : undefined,
+      url === page ? new Response(null, { status: 403 }) : undefined,
     );
     await expect(
       resolveGeofabrikExtract(latest, options(permanent)),
-    ).rejects.toThrow('404');
+    ).rejects.toThrow('403');
     expect(permanent).toHaveBeenCalledTimes(1);
   });
 });

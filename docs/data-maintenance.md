@@ -44,9 +44,10 @@ publication appears during the build. Dates are never advanced to the build day.
 
 The shared resolver supplies the plan and also powers standalone upstream checks.
 A failed latest alias falls back only to the current dated extract
-identified on that region's official Geofabrik page. It accepts the legacy
-page and its same-region `index.html` redirect. If the catalogue uses rounded
-sizes, the exact HEAD `Content-Length` must agree with the range total.
+identified on that region's official Geofabrik page. The resolver requests
+the region's HTTPS `index.html` directly. If that page returns 404, it
+checks the legacy HTTPS page. If the catalogue uses rounded sizes, the
+exact HEAD `Content-Length` must agree with the range total.
 If a range request times out, an ordinary download response can confirm that
 length and supply the same bounded PBF prefix. The resolver rejects
 foreign hosts, other regions/dates, stale or future cutoffs, missing/ambiguous
