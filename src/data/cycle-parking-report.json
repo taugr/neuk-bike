@@ -1,5 +1,5 @@
 {
-  "chunkCount": 4463,
+  "chunkCount": 4470,
   "chunkZoom": 12,
   "councilRecordCount": 1454,
   "duplicateMatches": [
@@ -7115,26 +7115,26 @@
     ]
   },
   "generatedAssets": {
-    "fileCount": 4465,
-    "largestAssetBytes": 3329872,
-    "manifestBytes": 919588,
-    "maximumInitialCompressedBytes": 496178,
-    "parkingDataBytes": 28767014,
-    "pointIndexBytes": 3329872
+    "fileCount": 4472,
+    "largestAssetBytes": 3335904,
+    "manifestBytes": 920965,
+    "maximumInitialCompressedBytes": 496702,
+    "parkingDataBytes": 28817935,
+    "pointIndexBytes": 3335904
   },
   "assetMetricsRuntime": {
-    "node": "v24.22.1",
+    "node": "v24.22.3",
     "zlib": "1.3.2.1-motley-285e94b"
   },
-  "mergedRecordCount": 89809,
+  "mergedRecordCount": 89968,
   "naming": {
     "counts": {
       "generic": 0,
-      "junction": 61033,
-      "landmark": 15138,
-      "place": 1042,
-      "source": 1770,
-      "street": 10826
+      "junction": 61146,
+      "landmark": 15173,
+      "place": 1043,
+      "source": 1769,
+      "street": 10837
     },
     "genericPercent": 0,
     "samples": [
@@ -7263,23 +7263,23 @@
   "osm": {
     "completeness": {
       "name": {
-        "count": 89756,
+        "count": 89915,
         "percent": 100
       },
       "capacity": {
-        "count": 75235,
+        "count": 75391,
         "percent": 83.8
       },
       "covered": {
-        "count": 64914,
-        "percent": 72.3
+        "count": 65131,
+        "percent": 72.4
       },
       "access": {
-        "count": 24149,
+        "count": 24205,
         "percent": 26.9
       },
       "bicycle_pa": {
-        "count": 76616,
+        "count": 76809,
         "percent": 85.4
       },
       "cargo_bike": {
@@ -7296,31 +7296,31 @@
       "way": 0
     },
     "geometryCounts": {
-      "node": 85193,
+      "node": 85339,
       "relation": 7,
-      "way": 4778
+      "way": 4791
     },
     "inputs": [
       {
         "completeness": {
           "name": {
-            "count": 5689,
+            "count": 5696,
             "percent": 100
           },
           "capacity": {
-            "count": 4996,
+            "count": 5003,
             "percent": 87.8
           },
           "covered": {
-            "count": 4669,
+            "count": 4677,
             "percent": 82.1
           },
           "access": {
-            "count": 1420,
+            "count": 1423,
             "percent": 25
           },
           "bicycle_pa": {
-            "count": 5018,
+            "count": 5026,
             "percent": 88.2
           },
           "cargo_bike": {
@@ -7337,9 +7337,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 656.1,
+        "elapsedSeconds": 150.3,
         "geometryCounts": {
-          "node": 5365,
+          "node": 5372,
           "relation": 2,
           "way": 322
         },
@@ -7347,53 +7347,53 @@
         "label": "Scotland",
         "naming": {
           "contextCounts": {
-            "junctions": 26481,
-            "landmarks": 36685,
-            "nearbyNodes": 3745154,
-            "places": 21689,
-            "roadSamples": 316019
+            "junctions": 26515,
+            "landmarks": 36703,
+            "nearbyNodes": 3749659,
+            "places": 21695,
+            "roadSamples": 316542
           },
           "counts": {
             "generic": 0,
-            "junction": 4106,
-            "landmark": 1624,
+            "junction": 4110,
+            "landmark": 1628,
             "place": 148,
             "source": 59,
-            "street": 1206
+            "street": 1205
           }
         },
-        "pbfSha256": "f1da1f7b0edd9a4dc23ced265fd7774ed004916b3df3aac8d57cc4c2c1af3e38",
-        "retrievedAt": "2026-11-21T04:34:01.951Z",
-        "peakRssBytes": 1834532864,
-        "recordCount": 5689,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "8022f11e71f0437b4b046f9a59cee7c33eae5bae5b407344acad89c3ab147ef4",
+        "retrievedAt": "2026-12-02T17:00:25.702Z",
+        "peakRssBytes": 1911488512,
+        "recordCount": 5696,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/scotland-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/scotland/scotland-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:31:53.448Z",
-        "publishedAt": "2026-11-21T00:33:19.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/scotland/scotland-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:27.465Z",
+        "publishedAt": "2026-12-02T01:06:27.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 271,
+            "count": 272,
             "percent": 100
           },
           "capacity": {
-            "count": 207,
-            "percent": 76.4
+            "count": 209,
+            "percent": 76.8
           },
           "covered": {
-            "count": 216,
-            "percent": 79.7
+            "count": 218,
+            "percent": 80.1
           },
           "access": {
-            "count": 78,
-            "percent": 28.8
+            "count": 81,
+            "percent": 29.8
           },
           "bicycle_pa": {
-            "count": 230,
-            "percent": 84.9
+            "count": 233,
+            "percent": 85.7
           },
           "cargo_bike": {
             "count": 1,
@@ -7409,9 +7409,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 4.5,
+        "elapsedSeconds": 4.4,
         "geometryCounts": {
-          "node": 235,
+          "node": 236,
           "relation": 0,
           "way": 36
         },
@@ -7419,31 +7419,31 @@
         "label": "Bedfordshire",
         "naming": {
           "contextCounts": {
-            "junctions": 1323,
-            "landmarks": 2723,
-            "nearbyNodes": 149818,
+            "junctions": 1327,
+            "landmarks": 2724,
+            "nearbyNodes": 150044,
             "places": 388,
-            "roadSamples": 15218
+            "roadSamples": 15269
           },
           "counts": {
             "generic": 0,
-            "junction": 110,
+            "junction": 111,
             "landmark": 92,
             "place": 2,
             "source": 12,
             "street": 55
           }
         },
-        "pbfSha256": "43a844bbfedf9669b2d381c0623698322a17ffd97e9e3c4de0ff3f80c15a12b6",
-        "retrievedAt": "2026-11-21T04:45:19.371Z",
-        "peakRssBytes": 1757511680,
-        "recordCount": 271,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "208f114dd10b703b95b8e5a8b8fb2dfafece666a46ee1a2af68ade85b54b2392",
+        "retrievedAt": "2026-12-02T17:03:12.953Z",
+        "peakRssBytes": 1824800768,
+        "recordCount": 272,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bedfordshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bedfordshire/bedfordshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:31:54.691Z",
-        "publishedAt": "2026-11-21T00:33:48.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bedfordshire/bedfordshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:29.156Z",
+        "publishedAt": "2026-12-02T01:06:00.000Z"
       },
       {
         "completeness": {
@@ -7481,7 +7481,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 7,
+        "elapsedSeconds": 6.9,
         "geometryCounts": {
           "node": 540,
           "relation": 0,
@@ -7493,9 +7493,9 @@
           "contextCounts": {
             "junctions": 3189,
             "landmarks": 4391,
-            "nearbyNodes": 340315,
+            "nearbyNodes": 340337,
             "places": 690,
-            "roadSamples": 44859
+            "roadSamples": 44866
           },
           "counts": {
             "generic": 0,
@@ -7506,38 +7506,38 @@
             "street": 95
           }
         },
-        "pbfSha256": "ca9a561d9205fd7bf6b1603ed534a3c678f5bd17277db4c8d04a8ae4424007de",
-        "retrievedAt": "2026-11-21T04:45:25.388Z",
-        "peakRssBytes": 1768996864,
+        "pbfSha256": "ce27e3697d3ed70dac7d2734a001500d8018a1d319000df88054a4a38dc87b2e",
+        "retrievedAt": "2026-12-02T17:03:52.829Z",
+        "peakRssBytes": 1826533376,
         "recordCount": 592,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/berkshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/berkshire/berkshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:31:55.981Z",
-        "publishedAt": "2026-11-21T00:34:36.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/berkshire/berkshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:30.922Z",
+        "publishedAt": "2026-12-02T01:04:30.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1240,
+            "count": 1243,
             "percent": 100
           },
           "capacity": {
-            "count": 1131,
-            "percent": 91.2
+            "count": 1135,
+            "percent": 91.3
           },
           "covered": {
-            "count": 1063,
-            "percent": 85.7
+            "count": 1069,
+            "percent": 86
           },
           "access": {
             "count": 111,
-            "percent": 9
+            "percent": 8.9
           },
           "bicycle_pa": {
-            "count": 1079,
-            "percent": 87
+            "count": 1083,
+            "percent": 87.1
           },
           "cargo_bike": {
             "count": 0,
@@ -7553,9 +7553,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 7.4,
+        "elapsedSeconds": 6.9,
         "geometryCounts": {
-          "node": 1171,
+          "node": 1174,
           "relation": 0,
           "way": 69
         },
@@ -7563,53 +7563,53 @@
         "label": "Bristol",
         "naming": {
           "contextCounts": {
-            "junctions": 4646,
-            "landmarks": 5795,
-            "nearbyNodes": 648146,
+            "junctions": 4643,
+            "landmarks": 5791,
+            "nearbyNodes": 648459,
             "places": 125,
-            "roadSamples": 44558
+            "roadSamples": 44579
           },
           "counts": {
             "generic": 0,
-            "junction": 992,
+            "junction": 995,
             "landmark": 154,
             "place": 2,
             "source": 2,
             "street": 90
           }
         },
-        "pbfSha256": "eec4559748f73c0aecc36a87f14d3d38b7c905280611c21fb9dfd405ab7598d8",
-        "retrievedAt": "2026-11-21T04:45:33.716Z",
-        "peakRssBytes": 1807794176,
-        "recordCount": 1240,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "95809744c0be6e73c827d4e70b13da72d58e0584cc2246405c1d4486cd3c2f44",
+        "retrievedAt": "2026-12-02T17:04:31.933Z",
+        "peakRssBytes": 1841479680,
+        "recordCount": 1243,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bristol-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:31:57.198Z",
-        "publishedAt": "2026-11-21T00:34:36.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:32.599Z",
+        "publishedAt": "2026-12-02T01:06:15.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 360,
+            "count": 359,
             "percent": 100
           },
           "capacity": {
-            "count": 245,
-            "percent": 68.1
+            "count": 246,
+            "percent": 68.5
           },
           "covered": {
-            "count": 180,
-            "percent": 50
+            "count": 188,
+            "percent": 52.4
           },
           "access": {
             "count": 48,
-            "percent": 13.3
+            "percent": 13.4
           },
           "bicycle_pa": {
-            "count": 254,
-            "percent": 70.6
+            "count": 263,
+            "percent": 73.3
           },
           "cargo_bike": {
             "count": 0,
@@ -7625,9 +7625,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 6.6,
+        "elapsedSeconds": 6.7,
         "geometryCounts": {
-          "node": 308,
+          "node": 307,
           "relation": 0,
           "way": 52
         },
@@ -7635,53 +7635,53 @@
         "label": "Buckinghamshire",
         "naming": {
           "contextCounts": {
-            "junctions": 1943,
-            "landmarks": 3563,
-            "nearbyNodes": 208654,
+            "junctions": 1942,
+            "landmarks": 3560,
+            "nearbyNodes": 208815,
             "places": 758,
             "roadSamples": 22921
           },
           "counts": {
             "generic": 0,
-            "junction": 169,
+            "junction": 168,
             "landmark": 121,
             "place": 9,
             "source": 5,
             "street": 56
           }
         },
-        "pbfSha256": "2a6b2bdf6cde8160fec1fd345e16174fecb54d48caca74b815b2bf8049ded3f8",
-        "retrievedAt": "2026-11-21T04:45:42.766Z",
-        "peakRssBytes": 1786576896,
-        "recordCount": 360,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "d3b9702181970b3a5066d516d3a49f017899202b8cb54ace84a9cca309baed43",
+        "retrievedAt": "2026-12-02T17:05:02.904Z",
+        "peakRssBytes": 1819324416,
+        "recordCount": 359,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/buckinghamshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/buckinghamshire/buckinghamshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:31:58.482Z",
-        "publishedAt": "2026-11-21T00:34:18.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/buckinghamshire/buckinghamshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:34.478Z",
+        "publishedAt": "2026-12-02T01:05:32.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 2432,
+            "count": 2440,
             "percent": 100
           },
           "capacity": {
-            "count": 1991,
+            "count": 1999,
             "percent": 81.9
           },
           "covered": {
-            "count": 1749,
-            "percent": 71.9
+            "count": 1753,
+            "percent": 71.8
           },
           "access": {
-            "count": 995,
+            "count": 999,
             "percent": 40.9
           },
           "bicycle_pa": {
-            "count": 2056,
-            "percent": 84.5
+            "count": 2060,
+            "percent": 84.4
           },
           "cargo_bike": {
             "count": 1,
@@ -7697,9 +7697,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 43.3,
+        "elapsedSeconds": 12.7,
         "geometryCounts": {
-          "node": 2082,
+          "node": 2090,
           "relation": 0,
           "way": 350
         },
@@ -7707,53 +7707,53 @@
         "label": "Cambridgeshire",
         "naming": {
           "contextCounts": {
-            "junctions": 5346,
-            "landmarks": 5585,
-            "nearbyNodes": 773451,
-            "places": 1027,
-            "roadSamples": 64711
+            "junctions": 5366,
+            "landmarks": 5602,
+            "nearbyNodes": 777821,
+            "places": 1029,
+            "roadSamples": 65115
           },
           "counts": {
             "generic": 0,
-            "junction": 1271,
-            "landmark": 557,
-            "place": 42,
+            "junction": 1272,
+            "landmark": 565,
+            "place": 41,
             "source": 14,
             "street": 548
           }
         },
-        "pbfSha256": "17a689e3b4fda282e993f424fa42ef86dcb55abf058b0419d04278f1a6551ea3",
-        "retrievedAt": "2026-11-21T04:45:51.462Z",
-        "peakRssBytes": 1782300672,
-        "recordCount": 2432,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "b043eeaf00b8917203c0a5762d4c7e3d3ef7683ea6bf91207e4fbb54c3c69550",
+        "retrievedAt": "2026-12-02T17:05:47.971Z",
+        "peakRssBytes": 1851879424,
+        "recordCount": 2440,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cambridgeshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cambridgeshire/cambridgeshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:31:59.837Z",
-        "publishedAt": "2026-11-21T00:34:08.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cambridgeshire/cambridgeshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:36.302Z",
+        "publishedAt": "2026-12-02T01:05:43.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 586,
+            "count": 588,
             "percent": 100
           },
           "capacity": {
             "count": 489,
-            "percent": 83.4
+            "percent": 83.2
           },
           "covered": {
-            "count": 481,
+            "count": 483,
             "percent": 82.1
           },
           "access": {
             "count": 218,
-            "percent": 37.2
+            "percent": 37.1
           },
           "bicycle_pa": {
-            "count": 514,
-            "percent": 87.7
+            "count": 516,
+            "percent": 87.8
           },
           "cargo_bike": {
             "count": 0,
@@ -7769,9 +7769,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 19.4,
+        "elapsedSeconds": 12.3,
         "geometryCounts": {
-          "node": 540,
+          "node": 542,
           "relation": 0,
           "way": 46
         },
@@ -7779,31 +7779,31 @@
         "label": "Cheshire",
         "naming": {
           "contextCounts": {
-            "junctions": 4629,
-            "landmarks": 6447,
-            "nearbyNodes": 479328,
+            "junctions": 4647,
+            "landmarks": 6479,
+            "nearbyNodes": 482106,
             "places": 1119,
-            "roadSamples": 54346
+            "roadSamples": 54600
           },
           "counts": {
             "generic": 0,
-            "junction": 319,
+            "junction": 320,
             "landmark": 136,
             "place": 7,
             "source": 40,
-            "street": 84
+            "street": 85
           }
         },
-        "pbfSha256": "7e1a7fba233c4966da26d39f77eb1229d54f13c6aca7cdab202928eae4fde7e6",
-        "retrievedAt": "2026-11-21T04:46:37.945Z",
-        "peakRssBytes": 476168192,
-        "recordCount": 586,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "ad01e56c39cb6cc2a669d402bac734fc58b80e731f48fb779b0ada65e235a7fa",
+        "retrievedAt": "2026-12-02T17:06:42.833Z",
+        "peakRssBytes": 1830264832,
+        "recordCount": 588,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cheshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cheshire/cheshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:02.146Z",
-        "publishedAt": "2026-11-21T00:34:11.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cheshire/cheshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:38.078Z",
+        "publishedAt": "2026-12-02T01:05:39.000Z"
       },
       {
         "completeness": {
@@ -7841,7 +7841,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 13.4,
+        "elapsedSeconds": 10.8,
         "geometryCounts": {
           "node": 261,
           "relation": 0,
@@ -7852,10 +7852,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 1788,
-            "landmarks": 3141,
-            "nearbyNodes": 245486,
-            "places": 2435,
-            "roadSamples": 22513
+            "landmarks": 3144,
+            "nearbyNodes": 246179,
+            "places": 2437,
+            "roadSamples": 22515
           },
           "counts": {
             "generic": 0,
@@ -7866,16 +7866,16 @@
             "street": 41
           }
         },
-        "pbfSha256": "e29fa8384f7c50148a1c4396d21bf427a62e24d21f146a47e98f8e4e684be785",
-        "retrievedAt": "2026-11-21T04:47:01.149Z",
-        "peakRssBytes": 478625792,
+        "pbfSha256": "eccd72ec68e8ed465252f514cebc257ad5d84aaacc74f8479b1727748c3afd9e",
+        "retrievedAt": "2026-12-02T17:07:30.263Z",
+        "peakRssBytes": 1824612352,
         "recordCount": 280,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cornwall-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cornwall/cornwall-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:03.401Z",
-        "publishedAt": "2026-11-21T00:34:40.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cornwall/cornwall-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:39.855Z",
+        "publishedAt": "2026-12-02T01:05:18.000Z"
       },
       {
         "completeness": {
@@ -7913,7 +7913,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 18.1,
+        "elapsedSeconds": 14.8,
         "geometryCounts": {
           "node": 346,
           "relation": 0,
@@ -7924,10 +7924,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 2567,
-            "landmarks": 4449,
-            "nearbyNodes": 258884,
+            "landmarks": 4448,
+            "nearbyNodes": 259164,
             "places": 5835,
-            "roadSamples": 27216
+            "roadSamples": 27238
           },
           "counts": {
             "generic": 0,
@@ -7938,38 +7938,38 @@
             "street": 56
           }
         },
-        "pbfSha256": "2c6210874d709b31de15dc97c4f52616512118ded9a9e4cae69059d797ca3f7a",
-        "retrievedAt": "2026-11-21T04:47:19.225Z",
-        "peakRssBytes": 513212416,
+        "pbfSha256": "b687c0a7fc514c5fe859bdf99159aef169f73e87ffb446c7ff811f95d8297744",
+        "retrievedAt": "2026-12-02T17:08:47.623Z",
+        "peakRssBytes": 1821257728,
         "recordCount": 381,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cumbria-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cumbria/cumbria-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:04.693Z",
-        "publishedAt": "2026-11-21T00:33:59.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cumbria/cumbria-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:41.626Z",
+        "publishedAt": "2026-12-02T01:06:04.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 536,
+            "count": 537,
             "percent": 100
           },
           "capacity": {
-            "count": 377,
-            "percent": 70.3
+            "count": 378,
+            "percent": 70.4
           },
           "covered": {
-            "count": 340,
-            "percent": 63.4
+            "count": 341,
+            "percent": 63.5
           },
           "access": {
             "count": 136,
-            "percent": 25.4
+            "percent": 25.3
           },
           "bicycle_pa": {
-            "count": 415,
-            "percent": 77.4
+            "count": 416,
+            "percent": 77.5
           },
           "cargo_bike": {
             "count": 0,
@@ -7985,9 +7985,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 16.2,
+        "elapsedSeconds": 12.8,
         "geometryCounts": {
-          "node": 521,
+          "node": 522,
           "relation": 0,
           "way": 15
         },
@@ -7995,31 +7995,31 @@
         "label": "Derbyshire",
         "naming": {
           "contextCounts": {
-            "junctions": 3242,
-            "landmarks": 5747,
-            "nearbyNodes": 413912,
+            "junctions": 3245,
+            "landmarks": 5753,
+            "nearbyNodes": 415545,
             "places": 1054,
-            "roadSamples": 41322
+            "roadSamples": 41485
           },
           "counts": {
             "generic": 0,
             "junction": 267,
-            "landmark": 166,
+            "landmark": 167,
             "place": 13,
             "source": 8,
             "street": 82
           }
         },
-        "pbfSha256": "67dbeeb599f29aca439bfaa175d5eac12f62dc5b08512dd875f5f12624b25cd0",
-        "retrievedAt": "2026-11-21T04:47:42.477Z",
-        "peakRssBytes": 495173632,
-        "recordCount": 536,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "dc5bd647997e2779284a236ec4a20889422d2e163213cd1e43128961cb894415",
+        "retrievedAt": "2026-12-02T17:11:02.334Z",
+        "peakRssBytes": 1827659776,
+        "recordCount": 537,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/derbyshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/derbyshire/derbyshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:05.978Z",
-        "publishedAt": "2026-11-21T00:34:12.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/derbyshire/derbyshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:43.431Z",
+        "publishedAt": "2026-12-02T01:05:07.000Z"
       },
       {
         "completeness": {
@@ -8028,16 +8028,16 @@
             "percent": 100
           },
           "capacity": {
-            "count": 739,
-            "percent": 78.3
+            "count": 740,
+            "percent": 78.4
           },
           "covered": {
             "count": 707,
             "percent": 74.9
           },
           "access": {
-            "count": 263,
-            "percent": 27.9
+            "count": 264,
+            "percent": 28
           },
           "bicycle_pa": {
             "count": 778,
@@ -8057,41 +8057,41 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 24.1,
+        "elapsedSeconds": 22.5,
         "geometryCounts": {
-          "node": 889,
+          "node": 890,
           "relation": 1,
-          "way": 54
+          "way": 53
         },
         "id": "devon",
         "label": "Devon",
         "naming": {
           "contextCounts": {
-            "junctions": 5649,
-            "landmarks": 6939,
-            "nearbyNodes": 675080,
-            "places": 3921,
-            "roadSamples": 71333
+            "junctions": 5666,
+            "landmarks": 6955,
+            "nearbyNodes": 677979,
+            "places": 3926,
+            "roadSamples": 71570
           },
           "counts": {
             "generic": 0,
-            "junction": 544,
-            "landmark": 220,
+            "junction": 545,
+            "landmark": 219,
             "place": 14,
             "source": 5,
             "street": 161
           }
         },
-        "pbfSha256": "f4bd2090ca7b549463d86c14b10e0bf163682b785c2b59906ed143974981d4d6",
-        "retrievedAt": "2026-11-21T04:48:06.002Z",
-        "peakRssBytes": 514965504,
+        "pbfSha256": "acf8d53334d2dd14802a3526a72277ee5eca67bd9246a833b1ce1b7a649e5f6e",
+        "retrievedAt": "2026-12-02T17:12:15.570Z",
+        "peakRssBytes": 1857679360,
         "recordCount": 944,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/devon-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/devon/devon-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:07.188Z",
-        "publishedAt": "2026-11-21T00:34:35.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/devon/devon-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:45.165Z",
+        "publishedAt": "2026-12-02T01:05:10.000Z"
       },
       {
         "completeness": {
@@ -8104,16 +8104,16 @@
             "percent": 85.2
           },
           "covered": {
-            "count": 452,
-            "percent": 85.6
+            "count": 453,
+            "percent": 85.8
           },
           "access": {
             "count": 74,
             "percent": 14
           },
           "bicycle_pa": {
-            "count": 469,
-            "percent": 88.8
+            "count": 470,
+            "percent": 89
           },
           "cargo_bike": {
             "count": 0,
@@ -8129,7 +8129,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 10.2,
+        "elapsedSeconds": 9.1,
         "geometryCounts": {
           "node": 503,
           "relation": 0,
@@ -8139,11 +8139,11 @@
         "label": "Dorset",
         "naming": {
           "contextCounts": {
-            "junctions": 2910,
-            "landmarks": 5232,
-            "nearbyNodes": 315926,
+            "junctions": 2909,
+            "landmarks": 5235,
+            "nearbyNodes": 316220,
             "places": 1241,
-            "roadSamples": 30029
+            "roadSamples": 30060
           },
           "counts": {
             "generic": 0,
@@ -8154,16 +8154,16 @@
             "street": 66
           }
         },
-        "pbfSha256": "e09acba9e03dd4497a2c0d2f37d41cb43dc941b4afb5ccfd55a54a06f84f75c2",
-        "retrievedAt": "2026-11-21T04:48:34.203Z",
-        "peakRssBytes": 522158080,
+        "pbfSha256": "a6bdd188245b6f16712a7bbb55b1db99662496570d03ffb1c6fd124253828d40",
+        "retrievedAt": "2026-12-02T17:13:12.817Z",
+        "peakRssBytes": 1832976384,
         "recordCount": 528,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/dorset-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/dorset/dorset-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:08.466Z",
-        "publishedAt": "2026-11-21T00:33:52.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/dorset/dorset-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:46.930Z",
+        "publishedAt": "2026-12-02T01:04:22.000Z"
       },
       {
         "completeness": {
@@ -8201,7 +8201,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 7.2,
+        "elapsedSeconds": 6.6,
         "geometryCounts": {
           "node": 356,
           "relation": 0,
@@ -8211,11 +8211,11 @@
         "label": "Durham",
         "naming": {
           "contextCounts": {
-            "junctions": 2462,
-            "landmarks": 4137,
-            "nearbyNodes": 218168,
+            "junctions": 2464,
+            "landmarks": 4140,
+            "nearbyNodes": 218253,
             "places": 1772,
-            "roadSamples": 26896
+            "roadSamples": 26916
           },
           "counts": {
             "generic": 0,
@@ -8226,16 +8226,16 @@
             "street": 67
           }
         },
-        "pbfSha256": "f40eb6936b2300582c6e0758fe7a889258150c9f30522a9b38e0e69f4ec26c61",
-        "retrievedAt": "2026-11-21T04:48:48.796Z",
-        "peakRssBytes": 505626624,
+        "pbfSha256": "a01321e8e358232ecdf6c5e0963dd80dbe51eb671865671dec77c9c46b94ab05",
+        "retrievedAt": "2026-12-02T17:13:46.409Z",
+        "peakRssBytes": 1825079296,
         "recordCount": 383,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/durham-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/durham/durham-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:09.669Z",
-        "publishedAt": "2026-11-21T00:33:46.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/durham/durham-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:48.666Z",
+        "publishedAt": "2026-12-02T01:06:08.000Z"
       },
       {
         "completeness": {
@@ -8273,7 +8273,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 7,
+        "elapsedSeconds": 6.4,
         "geometryCounts": {
           "node": 235,
           "relation": 0,
@@ -8284,10 +8284,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 1602,
-            "landmarks": 3333,
-            "nearbyNodes": 233276,
-            "places": 978,
-            "roadSamples": 18379
+            "landmarks": 3332,
+            "nearbyNodes": 233795,
+            "places": 977,
+            "roadSamples": 18388
           },
           "counts": {
             "generic": 0,
@@ -8298,38 +8298,38 @@
             "street": 38
           }
         },
-        "pbfSha256": "5d78a201a2b3a2b02fe136d9a9e117ddb70bbb2adb4f17eb449f59194dcdb31b",
-        "retrievedAt": "2026-11-21T04:48:59.082Z",
-        "peakRssBytes": 506445824,
+        "pbfSha256": "610a44f1d0785150c505bf69ee1780acf9fae8893379b736bc681beffeb1cc2a",
+        "retrievedAt": "2026-12-02T17:14:18.994Z",
+        "peakRssBytes": 1823199232,
         "recordCount": 251,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-sussex-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-sussex/east-sussex-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:32.741Z",
-        "publishedAt": "2026-11-21T00:34:34.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-sussex/east-sussex-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:50.372Z",
+        "publishedAt": "2026-12-02T01:05:24.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 230,
+            "count": 234,
             "percent": 100
           },
           "capacity": {
-            "count": 196,
-            "percent": 85.2
+            "count": 201,
+            "percent": 85.9
           },
           "covered": {
-            "count": 198,
-            "percent": 86.1
+            "count": 203,
+            "percent": 86.8
           },
           "access": {
-            "count": 21,
-            "percent": 9.1
+            "count": 23,
+            "percent": 9.8
           },
           "bicycle_pa": {
-            "count": 199,
-            "percent": 86.5
+            "count": 204,
+            "percent": 87.2
           },
           "cargo_bike": {
             "count": 0,
@@ -8345,9 +8345,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 6.4,
+        "elapsedSeconds": 5.6,
         "geometryCounts": {
-          "node": 220,
+          "node": 224,
           "relation": 0,
           "way": 10
         },
@@ -8355,31 +8355,31 @@
         "label": "East Yorkshire with Hull",
         "naming": {
           "contextCounts": {
-            "junctions": 1768,
-            "landmarks": 1898,
-            "nearbyNodes": 147966,
+            "junctions": 1772,
+            "landmarks": 1917,
+            "nearbyNodes": 150283,
             "places": 1206,
-            "roadSamples": 14849
+            "roadSamples": 14896
           },
           "counts": {
             "generic": 0,
-            "junction": 156,
+            "junction": 160,
             "landmark": 44,
             "place": 5,
             "source": 0,
             "street": 25
           }
         },
-        "pbfSha256": "23155ef32ad54d8848f55831558a30f5b453f792ca06ac4e9bee712c93835e00",
-        "retrievedAt": "2026-11-21T04:49:08.471Z",
-        "peakRssBytes": 506314752,
-        "recordCount": 230,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "80699c617951f77e14d142d448c8643966bf9fa436de011040a28a1bb70766fd",
+        "retrievedAt": "2026-12-02T17:15:04.211Z",
+        "peakRssBytes": 1820086272,
+        "recordCount": 234,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-yorkshire-with-hull-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-yorkshire-with-hull/east-yorkshire-with-hull-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:35.735Z",
-        "publishedAt": "2026-11-21T00:33:42.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-yorkshire-with-hull/east-yorkshire-with-hull-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:52.124Z",
+        "publishedAt": "2026-12-02T01:05:15.000Z"
       },
       {
         "completeness": {
@@ -8417,7 +8417,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 23.5,
+        "elapsedSeconds": 14.3,
         "geometryCounts": {
           "node": 699,
           "relation": 0,
@@ -8427,11 +8427,11 @@
         "label": "Essex",
         "naming": {
           "contextCounts": {
-            "junctions": 4492,
-            "landmarks": 6514,
-            "nearbyNodes": 472221,
+            "junctions": 4493,
+            "landmarks": 6513,
+            "nearbyNodes": 472807,
             "places": 1228,
-            "roadSamples": 55698
+            "roadSamples": 55769
           },
           "counts": {
             "generic": 0,
@@ -8442,37 +8442,37 @@
             "street": 164
           }
         },
-        "pbfSha256": "8f102f79ef158979bb10ab8402a050811568c640ca682cc38cacbe8c4b9416f7",
-        "retrievedAt": "2026-11-21T04:49:20.051Z",
-        "peakRssBytes": 523075584,
+        "pbfSha256": "52e05be07025bbb4a8a3bd4c070ae490f9a3bf316c20883aeadbdf089d834ee7",
+        "retrievedAt": "2026-12-02T17:15:58.973Z",
+        "peakRssBytes": 1842253824,
         "recordCount": 758,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/essex-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/essex/essex-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:38.765Z",
-        "publishedAt": "2026-11-21T00:34:31.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/essex/essex-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:53.890Z",
+        "publishedAt": "2026-12-02T01:05:55.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 973,
+            "count": 983,
             "percent": 100
           },
           "capacity": {
-            "count": 786,
+            "count": 794,
             "percent": 80.8
           },
           "covered": {
-            "count": 802,
+            "count": 810,
             "percent": 82.4
           },
           "access": {
-            "count": 189,
-            "percent": 19.4
+            "count": 190,
+            "percent": 19.3
           },
           "bicycle_pa": {
-            "count": 811,
+            "count": 820,
             "percent": 83.4
           },
           "cargo_bike": {
@@ -8491,60 +8491,60 @@
         },
         "elapsedSeconds": 14,
         "geometryCounts": {
-          "node": 884,
+          "node": 893,
           "relation": 0,
-          "way": 89
+          "way": 90
         },
         "id": "gloucestershire",
         "label": "Gloucestershire",
         "naming": {
           "contextCounts": {
-            "junctions": 4265,
-            "landmarks": 6127,
-            "nearbyNodes": 682760,
+            "junctions": 4285,
+            "landmarks": 6138,
+            "nearbyNodes": 687273,
             "places": 1413,
-            "roadSamples": 57765
+            "roadSamples": 58287
           },
           "counts": {
             "generic": 0,
-            "junction": 519,
-            "landmark": 258,
+            "junction": 524,
+            "landmark": 261,
             "place": 19,
             "source": 0,
-            "street": 177
+            "street": 179
           }
         },
-        "pbfSha256": "18c591a611d22452759a795318b8c537997b25883f471c3497082d9bc9a44c57",
-        "retrievedAt": "2026-11-21T04:49:49.735Z",
-        "peakRssBytes": 525975552,
-        "recordCount": 973,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "0297a7ab1d442d2994efaf260055737882f0ed104ad48665bd98e350ea85472a",
+        "retrievedAt": "2026-12-02T17:17:05.203Z",
+        "peakRssBytes": 1864994816,
+        "recordCount": 983,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/gloucestershire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/gloucestershire/gloucestershire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:39.480Z",
-        "publishedAt": "2026-11-21T00:34:24.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/gloucestershire/gloucestershire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:55.682Z",
+        "publishedAt": "2026-12-02T01:05:05.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 27361,
+            "count": 27387,
             "percent": 100
           },
           "capacity": {
-            "count": 25711,
+            "count": 25735,
             "percent": 94
           },
           "covered": {
-            "count": 17382,
-            "percent": 63.5
+            "count": 17428,
+            "percent": 63.6
           },
           "access": {
-            "count": 5201,
+            "count": 5216,
             "percent": 19
           },
           "bicycle_pa": {
-            "count": 25270,
+            "count": 25299,
             "percent": 92.4
           },
           "cargo_bike": {
@@ -8561,9 +8561,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 113.8,
+        "elapsedSeconds": 96.4,
         "geometryCounts": {
-          "node": 26816,
+          "node": 26842,
           "relation": 1,
           "way": 544
         },
@@ -8571,53 +8571,53 @@
         "label": "Greater London",
         "naming": {
           "contextCounts": {
-            "junctions": 67943,
-            "landmarks": 88036,
-            "nearbyNodes": 7329709,
+            "junctions": 67964,
+            "landmarks": 88134,
+            "nearbyNodes": 7345240,
             "places": 1085,
-            "roadSamples": 782900
+            "roadSamples": 783830
           },
           "counts": {
             "generic": 0,
-            "junction": 22787,
-            "landmark": 2310,
+            "junction": 22818,
+            "landmark": 2307,
             "place": 99,
-            "source": 206,
-            "street": 1959
+            "source": 205,
+            "street": 1958
           }
         },
-        "pbfSha256": "1de0354f13fe2d637e8aad677221c7d0062dfe174029a50dfdfad07cedec2a8d",
-        "retrievedAt": "2026-11-21T04:50:21.330Z",
-        "peakRssBytes": 1492369408,
-        "recordCount": 27361,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "f9b77c6384007a86c2305417aad13bef781b6acc8920842274de5deb8d72b1f3",
+        "retrievedAt": "2026-12-02T17:19:06.016Z",
+        "peakRssBytes": 2223611904,
+        "recordCount": 27387,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:40.684Z",
-        "publishedAt": "2026-11-21T00:33:36.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:57.421Z",
+        "publishedAt": "2026-12-02T01:05:16.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1264,
+            "count": 1273,
             "percent": 100
           },
           "capacity": {
-            "count": 946,
-            "percent": 74.8
+            "count": 948,
+            "percent": 74.5
           },
           "covered": {
-            "count": 985,
-            "percent": 77.9
+            "count": 988,
+            "percent": 77.6
           },
           "access": {
             "count": 431,
-            "percent": 34.1
+            "percent": 33.9
           },
           "bicycle_pa": {
-            "count": 1149,
-            "percent": 90.9
+            "count": 1153,
+            "percent": 90.6
           },
           "cargo_bike": {
             "count": 0,
@@ -8633,41 +8633,41 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 17.3,
+        "elapsedSeconds": 17.9,
         "geometryCounts": {
-          "node": 1140,
+          "node": 1145,
           "relation": 0,
-          "way": 124
+          "way": 128
         },
         "id": "greater-manchester",
         "label": "Greater Manchester",
         "naming": {
           "contextCounts": {
-            "junctions": 11377,
-            "landmarks": 11581,
-            "nearbyNodes": 845455,
+            "junctions": 11439,
+            "landmarks": 11621,
+            "nearbyNodes": 853880,
             "places": 783,
-            "roadSamples": 106309
+            "roadSamples": 106874
           },
           "counts": {
             "generic": 0,
-            "junction": 852,
-            "landmark": 202,
+            "junction": 858,
+            "landmark": 204,
             "place": 14,
             "source": 25,
-            "street": 171
+            "street": 172
           }
         },
-        "pbfSha256": "a15828afddbb3ad905a80deb6f31542f8013e4a4793994a4f857dc8094597443",
-        "retrievedAt": "2026-11-21T04:52:19.369Z",
-        "peakRssBytes": 1449361408,
-        "recordCount": 1264,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "e0af565634b68ff8f6f57984b4b2926f8c05ac00f32d0b8ac64009abcf8044b5",
+        "retrievedAt": "2026-12-02T17:21:58.087Z",
+        "peakRssBytes": 1861132288,
+        "recordCount": 1273,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester/greater-manchester-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:41.581Z",
-        "publishedAt": "2026-11-21T00:34:09.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester/greater-manchester-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:53:59.215Z",
+        "publishedAt": "2026-12-02T01:05:29.000Z"
       },
       {
         "completeness": {
@@ -8705,7 +8705,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 20.7,
+        "elapsedSeconds": 20.8,
         "geometryCounts": {
           "node": 1470,
           "relation": 0,
@@ -8716,30 +8716,30 @@
         "naming": {
           "contextCounts": {
             "junctions": 8927,
-            "landmarks": 10908,
-            "nearbyNodes": 1139708,
+            "landmarks": 10920,
+            "nearbyNodes": 1141720,
             "places": 4393,
-            "roadSamples": 122785
+            "roadSamples": 122820
           },
           "counts": {
             "generic": 0,
             "junction": 933,
-            "landmark": 382,
+            "landmark": 383,
             "place": 24,
             "source": 45,
-            "street": 264
+            "street": 263
           }
         },
-        "pbfSha256": "9df75dfb1b492ef7b70d3c3041202e8ba8e169344e8b4b75cdcc7328a0f77364",
-        "retrievedAt": "2026-11-21T04:52:41.414Z",
-        "peakRssBytes": 1474215936,
+        "pbfSha256": "b8f3ec39ae64ddcde56f65f32823c1034744ce56bc24c59cce739706f381031e",
+        "retrievedAt": "2026-12-02T17:24:21.294Z",
+        "peakRssBytes": 1882275840,
         "recordCount": 1648,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hampshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hampshire/hampshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:42.434Z",
-        "publishedAt": "2026-11-21T00:34:21.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hampshire/hampshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:00.915Z",
+        "publishedAt": "2026-12-02T01:05:57.000Z"
       },
       {
         "completeness": {
@@ -8752,16 +8752,16 @@
             "percent": 75.9
           },
           "covered": {
-            "count": 41,
-            "percent": 75.9
+            "count": 42,
+            "percent": 77.8
           },
           "access": {
             "count": 4,
             "percent": 7.4
           },
           "bicycle_pa": {
-            "count": 46,
-            "percent": 85.2
+            "count": 47,
+            "percent": 87
           },
           "cargo_bike": {
             "count": 0,
@@ -8788,10 +8788,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 365,
-            "landmarks": 887,
-            "nearbyNodes": 33842,
+            "landmarks": 886,
+            "nearbyNodes": 33843,
             "places": 648,
-            "roadSamples": 3578
+            "roadSamples": 3580
           },
           "counts": {
             "generic": 0,
@@ -8802,38 +8802,38 @@
             "street": 6
           }
         },
-        "pbfSha256": "6d5c40f3fb4f55fcc12b145aa423cca4444644b4c243170746202bde773b91eb",
-        "retrievedAt": "2026-11-21T04:53:03.747Z",
-        "peakRssBytes": 1379516416,
+        "pbfSha256": "51ebe5808d07f79139c79786c83fe2c4697d44c2538b5a240eb8c370b5c4e1e6",
+        "retrievedAt": "2026-12-02T17:24:55.770Z",
+        "peakRssBytes": 1816924160,
         "recordCount": 54,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/herefordshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/herefordshire/herefordshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:43.755Z",
-        "publishedAt": "2026-11-21T00:34:10.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/herefordshire/herefordshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:02.690Z",
+        "publishedAt": "2026-12-02T01:05:30.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 597,
+            "count": 599,
             "percent": 100
           },
           "capacity": {
             "count": 427,
-            "percent": 71.5
+            "percent": 71.3
           },
           "covered": {
             "count": 463,
-            "percent": 77.6
+            "percent": 77.3
           },
           "access": {
             "count": 116,
             "percent": 19.4
           },
           "bicycle_pa": {
-            "count": 491,
-            "percent": 82.2
+            "count": 492,
+            "percent": 82.1
           },
           "cargo_bike": {
             "count": 0,
@@ -8849,9 +8849,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 12.4,
+        "elapsedSeconds": 12.5,
         "geometryCounts": {
-          "node": 515,
+          "node": 517,
           "relation": 0,
           "way": 82
         },
@@ -8859,31 +8859,31 @@
         "label": "Hertfordshire",
         "naming": {
           "contextCounts": {
-            "junctions": 3305,
-            "landmarks": 5192,
-            "nearbyNodes": 519551,
+            "junctions": 3316,
+            "landmarks": 5194,
+            "nearbyNodes": 520439,
             "places": 781,
-            "roadSamples": 46475
+            "roadSamples": 46640
           },
           "counts": {
             "generic": 0,
-            "junction": 325,
-            "landmark": 143,
+            "junction": 326,
+            "landmark": 144,
             "place": 5,
             "source": 28,
             "street": 96
           }
         },
-        "pbfSha256": "b2daea57dd54f3dff5005876c94a702a1cab7b14f4914c394a41e6d2874aba6a",
-        "retrievedAt": "2026-11-21T04:53:08.717Z",
-        "peakRssBytes": 1410121728,
-        "recordCount": 597,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "2f9ec5ffdaa61eaad62c07e8bb85024dabe70cdf831ef7f9c8be721399339c47",
+        "retrievedAt": "2026-12-02T17:25:48.481Z",
+        "peakRssBytes": 1845649408,
+        "recordCount": 599,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hertfordshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hertfordshire/hertfordshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:44.719Z",
-        "publishedAt": "2026-11-21T00:34:31.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hertfordshire/hertfordshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:04.476Z",
+        "publishedAt": "2026-12-02T01:04:03.000Z"
       },
       {
         "completeness": {
@@ -8932,10 +8932,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 913,
-            "landmarks": 2026,
-            "nearbyNodes": 136171,
+            "landmarks": 2023,
+            "nearbyNodes": 136218,
             "places": 421,
-            "roadSamples": 10527
+            "roadSamples": 10528
           },
           "counts": {
             "generic": 0,
@@ -8946,38 +8946,38 @@
             "street": 20
           }
         },
-        "pbfSha256": "2d4977f1df279cc990f1d506102690a4c7a243b3c70abd3c2c6b9fa210876ab1",
-        "retrievedAt": "2026-11-21T04:53:22.499Z",
-        "peakRssBytes": 1390673920,
+        "pbfSha256": "095c250698fc2d1c8223d2ce56c45f5a35344a3983c887a02784e1ed286c9712",
+        "retrievedAt": "2026-12-02T17:26:12.787Z",
+        "peakRssBytes": 1824256000,
         "recordCount": 176,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/isle-of-wight-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/isle-of-wight/isle-of-wight-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:45.578Z",
-        "publishedAt": "2026-11-21T00:34:31.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/isle-of-wight/isle-of-wight-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:06.200Z",
+        "publishedAt": "2026-12-02T01:05:20.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1402,
+            "count": 1412,
             "percent": 100
           },
           "capacity": {
-            "count": 1228,
-            "percent": 87.6
+            "count": 1238,
+            "percent": 87.7
           },
           "covered": {
-            "count": 1183,
-            "percent": 84.4
+            "count": 1194,
+            "percent": 84.6
           },
           "access": {
-            "count": 205,
-            "percent": 14.6
+            "count": 213,
+            "percent": 15.1
           },
           "bicycle_pa": {
-            "count": 1154,
-            "percent": 82.3
+            "count": 1159,
+            "percent": 82.1
           },
           "cargo_bike": {
             "count": 0,
@@ -8993,9 +8993,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 16.9,
+        "elapsedSeconds": 17.2,
         "geometryCounts": {
-          "node": 1344,
+          "node": 1354,
           "relation": 0,
           "way": 58
         },
@@ -9003,52 +9003,52 @@
         "label": "Kent",
         "naming": {
           "contextCounts": {
-            "junctions": 7104,
-            "landmarks": 9878,
-            "nearbyNodes": 844798,
-            "places": 1621,
-            "roadSamples": 92816
+            "junctions": 7157,
+            "landmarks": 9925,
+            "nearbyNodes": 856900,
+            "places": 1617,
+            "roadSamples": 93443
           },
           "counts": {
             "generic": 0,
-            "junction": 765,
-            "landmark": 410,
+            "junction": 770,
+            "landmark": 416,
             "place": 21,
             "source": 15,
-            "street": 191
+            "street": 190
           }
         },
-        "pbfSha256": "308ce0758786b5062488c39b59166b55826e011d21c85ee112c89057c60193c0",
-        "retrievedAt": "2026-11-21T04:53:27.269Z",
-        "peakRssBytes": 1418575872,
-        "recordCount": 1402,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "584af0336489c902ed9d4fef56e55d2c93b541d09adaeb760048bc6629be12a1",
+        "retrievedAt": "2026-12-02T17:27:23.729Z",
+        "peakRssBytes": 1865609216,
+        "recordCount": 1412,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/kent-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/kent/kent-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:46.456Z",
-        "publishedAt": "2026-11-21T00:34:21.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/kent/kent-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:07.910Z",
+        "publishedAt": "2026-12-02T01:05:37.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 665,
+            "count": 666,
             "percent": 100
           },
           "capacity": {
             "count": 571,
-            "percent": 85.9
+            "percent": 85.7
           },
           "covered": {
-            "count": 583,
+            "count": 584,
             "percent": 87.7
           },
           "access": {
-            "count": 381,
-            "percent": 57.3
+            "count": 382,
+            "percent": 57.4
           },
           "bicycle_pa": {
-            "count": 630,
+            "count": 631,
             "percent": 94.7
           },
           "cargo_bike": {
@@ -9065,9 +9065,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 12.4,
+        "elapsedSeconds": 12.7,
         "geometryCounts": {
-          "node": 592,
+          "node": 593,
           "relation": 0,
           "way": 73
         },
@@ -9075,53 +9075,53 @@
         "label": "Lancashire",
         "naming": {
           "contextCounts": {
-            "junctions": 5019,
-            "landmarks": 5766,
-            "nearbyNodes": 399433,
-            "places": 1342,
-            "roadSamples": 44816
+            "junctions": 5064,
+            "landmarks": 5815,
+            "nearbyNodes": 400629,
+            "places": 1343,
+            "roadSamples": 45095
           },
           "counts": {
             "generic": 0,
-            "junction": 386,
+            "junction": 387,
             "landmark": 180,
             "place": 10,
             "source": 2,
             "street": 87
           }
         },
-        "pbfSha256": "1d075124e3781652e760b45f34a07cf39badb22151c79e34478c0e1c3e432b7b",
-        "retrievedAt": "2026-11-21T04:53:46.775Z",
-        "peakRssBytes": 1414479872,
-        "recordCount": 665,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "48091ad01250a3000f3947e3f3df7bacb6ea1ceead90ebcaf64c1c1b8fdbb1dd",
+        "retrievedAt": "2026-12-02T17:28:23.351Z",
+        "peakRssBytes": 1846571008,
+        "recordCount": 666,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lancashire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lancashire/lancashire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:47.505Z",
-        "publishedAt": "2026-11-21T00:34:34.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lancashire/lancashire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:09.682Z",
+        "publishedAt": "2026-12-02T01:06:09.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 415,
+            "count": 418,
             "percent": 100
           },
           "capacity": {
-            "count": 285,
-            "percent": 68.7
+            "count": 288,
+            "percent": 68.9
           },
           "covered": {
-            "count": 326,
-            "percent": 78.6
+            "count": 329,
+            "percent": 78.7
           },
           "access": {
             "count": 82,
-            "percent": 19.8
+            "percent": 19.6
           },
           "bicycle_pa": {
-            "count": 325,
-            "percent": 78.3
+            "count": 328,
+            "percent": 78.5
           },
           "cargo_bike": {
             "count": 0,
@@ -9137,9 +9137,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 5.9,
+        "elapsedSeconds": 6.1,
         "geometryCounts": {
-          "node": 352,
+          "node": 355,
           "relation": 0,
           "way": 63
         },
@@ -9147,31 +9147,31 @@
         "label": "Leicestershire",
         "naming": {
           "contextCounts": {
-            "junctions": 2650,
-            "landmarks": 3714,
-            "nearbyNodes": 209236,
+            "junctions": 2653,
+            "landmarks": 3717,
+            "nearbyNodes": 209666,
             "places": 778,
-            "roadSamples": 26892
+            "roadSamples": 26913
           },
           "counts": {
             "generic": 0,
-            "junction": 248,
+            "junction": 251,
             "landmark": 72,
             "place": 13,
             "source": 10,
             "street": 72
           }
         },
-        "pbfSha256": "385b30864f57ad5563e24cff46e6b5f7e83bed25af253c2eb3bb0fd01c09d880",
-        "retrievedAt": "2026-11-21T04:54:00.908Z",
-        "peakRssBytes": 1397063680,
-        "recordCount": 415,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "6eebbd79c3935054952fd8fba8b13c92363ca072456f05ba3994e7a0ef1dd656",
+        "retrievedAt": "2026-12-02T17:28:55.076Z",
+        "peakRssBytes": 1829175296,
+        "recordCount": 418,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/leicestershire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/leicestershire/leicestershire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:49.248Z",
-        "publishedAt": "2026-11-21T00:34:14.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/leicestershire/leicestershire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:11.430Z",
+        "publishedAt": "2026-12-02T01:05:52.000Z"
       },
       {
         "completeness": {
@@ -9209,7 +9209,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 12.2,
+        "elapsedSeconds": 12.8,
         "geometryCounts": {
           "node": 288,
           "relation": 0,
@@ -9220,10 +9220,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 2312,
-            "landmarks": 4134,
-            "nearbyNodes": 261185,
-            "places": 11319,
-            "roadSamples": 25935
+            "landmarks": 4141,
+            "nearbyNodes": 261204,
+            "places": 11318,
+            "roadSamples": 25943
           },
           "counts": {
             "generic": 0,
@@ -9234,16 +9234,16 @@
             "street": 52
           }
         },
-        "pbfSha256": "fd235ddc7055cb1d1c1f50aa345ac081a6445384d3a916d63f0ad0d98ec0f964",
-        "retrievedAt": "2026-11-21T04:54:09.172Z",
-        "peakRssBytes": 1397276672,
+        "pbfSha256": "99fcd8923338686ac692145c117df5e7193bf78d06a64a6efe208131bfdb5ef5",
+        "retrievedAt": "2026-12-02T17:29:42.719Z",
+        "peakRssBytes": 1828900864,
         "recordCount": 325,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lincolnshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lincolnshire/lincolnshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:50.129Z",
-        "publishedAt": "2026-11-21T00:33:53.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lincolnshire/lincolnshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:13.369Z",
+        "publishedAt": "2026-12-02T01:05:18.000Z"
       },
       {
         "completeness": {
@@ -9281,7 +9281,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 9.5,
+        "elapsedSeconds": 10,
         "geometryCounts": {
           "node": 406,
           "relation": 1,
@@ -9291,11 +9291,11 @@
         "label": "Merseyside",
         "naming": {
           "contextCounts": {
-            "junctions": 3742,
+            "junctions": 3741,
             "landmarks": 4696,
-            "nearbyNodes": 336632,
+            "nearbyNodes": 336941,
             "places": 288,
-            "roadSamples": 31319
+            "roadSamples": 31342
           },
           "counts": {
             "generic": 0,
@@ -9306,37 +9306,37 @@
             "street": 56
           }
         },
-        "pbfSha256": "d3af96e3640594d636f8715437b75798f6adcd40f49b883b82d5ec52c059836a",
-        "retrievedAt": "2026-11-21T04:54:23.196Z",
-        "peakRssBytes": 1412268032,
+        "pbfSha256": "6dffc1eec78a7136fee76d7ebbcb34442a4f92938e4fccd72b6cf4cd399e3444",
+        "retrievedAt": "2026-12-02T17:30:22.486Z",
+        "peakRssBytes": 1843806208,
         "recordCount": 461,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/merseyside-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/merseyside/merseyside-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:51.099Z",
-        "publishedAt": "2026-11-21T00:34:33.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/merseyside/merseyside-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:15.051Z",
+        "publishedAt": "2026-12-02T01:05:41.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 919,
+            "count": 921,
             "percent": 100
           },
           "capacity": {
-            "count": 792,
+            "count": 794,
             "percent": 86.2
           },
           "covered": {
             "count": 741,
-            "percent": 80.6
+            "percent": 80.5
           },
           "access": {
             "count": 93,
             "percent": 10.1
           },
           "bicycle_pa": {
-            "count": 736,
+            "count": 738,
             "percent": 80.1
           },
           "cargo_bike": {
@@ -9353,9 +9353,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 13.3,
+        "elapsedSeconds": 14,
         "geometryCounts": {
-          "node": 882,
+          "node": 884,
           "relation": 0,
           "way": 37
         },
@@ -9363,52 +9363,52 @@
         "label": "Norfolk",
         "naming": {
           "contextCounts": {
-            "junctions": 4626,
-            "landmarks": 6924,
-            "nearbyNodes": 563328,
+            "junctions": 4625,
+            "landmarks": 6927,
+            "nearbyNodes": 564287,
             "places": 2009,
-            "roadSamples": 61974
+            "roadSamples": 61990
           },
           "counts": {
             "generic": 0,
             "junction": 440,
-            "landmark": 220,
+            "landmark": 222,
             "place": 11,
             "source": 117,
             "street": 131
           }
         },
-        "pbfSha256": "dac356111c53944dd986baa24179f79f315d0f9cbbf5f010e9db216d888fe560",
-        "retrievedAt": "2026-11-21T04:54:35.975Z",
-        "peakRssBytes": 1439170560,
-        "recordCount": 919,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "b2e8d8c8b9472193670920fe648570c1633cd10dfcace9de692d6eee31a037c5",
+        "retrievedAt": "2026-12-02T17:31:30.340Z",
+        "peakRssBytes": 1856974848,
+        "recordCount": 921,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/norfolk-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/norfolk/norfolk-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:52.064Z",
-        "publishedAt": "2026-11-21T00:34:17.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/norfolk/norfolk-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:16.947Z",
+        "publishedAt": "2026-12-02T01:03:47.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1330,
+            "count": 1331,
             "percent": 100
           },
           "capacity": {
-            "count": 1194,
+            "count": 1195,
             "percent": 89.8
           },
           "covered": {
             "count": 1206,
-            "percent": 90.7
+            "percent": 90.6
           },
           "access": {
-            "count": 769,
-            "percent": 57.8
+            "count": 770,
+            "percent": 57.9
           },
           "bicycle_pa": {
-            "count": 1253,
+            "count": 1254,
             "percent": 94.2
           },
           "cargo_bike": {
@@ -9425,9 +9425,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 18,
+        "elapsedSeconds": 19,
         "geometryCounts": {
-          "node": 1191,
+          "node": 1192,
           "relation": 0,
           "way": 139
         },
@@ -9435,31 +9435,31 @@
         "label": "North Yorkshire",
         "naming": {
           "contextCounts": {
-            "junctions": 5521,
-            "landmarks": 8074,
-            "nearbyNodes": 641536,
-            "places": 5898,
-            "roadSamples": 59697
+            "junctions": 5522,
+            "landmarks": 8079,
+            "nearbyNodes": 642172,
+            "places": 5896,
+            "roadSamples": 59739
           },
           "counts": {
             "generic": 0,
-            "junction": 643,
+            "junction": 644,
             "landmark": 395,
             "place": 12,
             "source": 37,
             "street": 243
           }
         },
-        "pbfSha256": "75d8900f5997ff4657e65a744847dbcb6c5f7a1608b647335c276f2f35f27c1c",
-        "retrievedAt": "2026-11-21T04:54:54.565Z",
-        "peakRssBytes": 1419984896,
-        "recordCount": 1330,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "4d5e808d55e4e9877ae8297b71181f1a4a235762a35a419e23e92b0c9bc07e84",
+        "retrievedAt": "2026-12-02T17:32:43.579Z",
+        "peakRssBytes": 1876303872,
+        "recordCount": 1331,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/north-yorkshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/north-yorkshire/north-yorkshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:32:52.920Z",
-        "publishedAt": "2026-11-21T00:34:00.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/north-yorkshire/north-yorkshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:18.787Z",
+        "publishedAt": "2026-12-02T01:06:07.000Z"
       },
       {
         "completeness": {
@@ -9497,7 +9497,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 6.4,
+        "elapsedSeconds": 6.8,
         "geometryCounts": {
           "node": 305,
           "relation": 0,
@@ -9508,10 +9508,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 1629,
-            "landmarks": 3308,
-            "nearbyNodes": 184064,
+            "landmarks": 3306,
+            "nearbyNodes": 184213,
             "places": 548,
-            "roadSamples": 20813
+            "roadSamples": 20838
           },
           "counts": {
             "generic": 0,
@@ -9522,16 +9522,16 @@
             "street": 42
           }
         },
-        "pbfSha256": "62bbcd1dfab19aae223fdb7707e2d0203eea586a14554945fc89fc7ee0a2a6ba",
-        "retrievedAt": "2026-11-21T04:55:14.716Z",
-        "peakRssBytes": 1401831424,
+        "pbfSha256": "8d6562e0dee1f9ef2eaff60dee37222c91860f1d2dcc67f7ef769a59b4b2c01d",
+        "retrievedAt": "2026-12-02T17:33:43.882Z",
+        "peakRssBytes": 1829601280,
         "recordCount": 317,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northamptonshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northamptonshire/northamptonshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:22.726Z",
-        "publishedAt": "2026-11-21T00:34:38.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northamptonshire/northamptonshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:20.552Z",
+        "publishedAt": "2026-12-02T01:05:47.000Z"
       },
       {
         "completeness": {
@@ -9569,7 +9569,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 6.9,
+        "elapsedSeconds": 7.4,
         "geometryCounts": {
           "node": 163,
           "relation": 0,
@@ -9579,11 +9579,11 @@
         "label": "Northumberland",
         "naming": {
           "contextCounts": {
-            "junctions": 980,
-            "landmarks": 1962,
-            "nearbyNodes": 119647,
+            "junctions": 981,
+            "landmarks": 1975,
+            "nearbyNodes": 119884,
             "places": 3494,
-            "roadSamples": 11184
+            "roadSamples": 11211
           },
           "counts": {
             "generic": 0,
@@ -9594,16 +9594,16 @@
             "street": 29
           }
         },
-        "pbfSha256": "6fd2cf439a82db5df433d299f53535034b790167e3434e34e1167db8a2dd43c0",
-        "retrievedAt": "2026-11-21T04:55:23.776Z",
-        "peakRssBytes": 1392984064,
+        "pbfSha256": "2ca4e5cab2c14f186f2118b2912e24791f9a2553772e4d37391209fa9c406acb",
+        "retrievedAt": "2026-12-02T17:34:46.102Z",
+        "peakRssBytes": 1820205056,
         "recordCount": 180,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northumberland-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northumberland/northumberland-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:23.557Z",
-        "publishedAt": "2026-11-21T00:34:28.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northumberland/northumberland-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:22.357Z",
+        "publishedAt": "2026-12-02T01:05:45.000Z"
       },
       {
         "completeness": {
@@ -9641,7 +9641,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 12.1,
+        "elapsedSeconds": 12.6,
         "geometryCounts": {
           "node": 802,
           "relation": 0,
@@ -9652,8 +9652,8 @@
         "naming": {
           "contextCounts": {
             "junctions": 5169,
-            "landmarks": 7612,
-            "nearbyNodes": 710367,
+            "landmarks": 7614,
+            "nearbyNodes": 710665,
             "places": 1001,
             "roadSamples": 59159
           },
@@ -9666,37 +9666,37 @@
             "street": 132
           }
         },
-        "pbfSha256": "de6ef75e3cf9c0ad9bbe8be9ade1cc5d9a9b4368584d05c624ea1467bf82205a",
-        "retrievedAt": "2026-11-21T04:55:34.216Z",
-        "peakRssBytes": 1443086336,
+        "pbfSha256": "1d9f29a2ff97e8ee1b796ffc60696695bbd6f885b93623bbb80faceba3d94513",
+        "retrievedAt": "2026-12-02T17:35:45.312Z",
+        "peakRssBytes": 1856270336,
         "recordCount": 884,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/nottinghamshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/nottinghamshire/nottinghamshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:24.129Z",
-        "publishedAt": "2026-11-21T00:34:15.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/nottinghamshire/nottinghamshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:24.146Z",
+        "publishedAt": "2026-12-02T01:04:41.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1371,
+            "count": 1373,
             "percent": 100
           },
           "capacity": {
-            "count": 1018,
-            "percent": 74.3
+            "count": 1019,
+            "percent": 74.2
           },
           "covered": {
-            "count": 973,
-            "percent": 71
+            "count": 976,
+            "percent": 71.1
           },
           "access": {
-            "count": 324,
-            "percent": 23.6
+            "count": 325,
+            "percent": 23.7
           },
           "bicycle_pa": {
-            "count": 1058,
+            "count": 1060,
             "percent": 77.2
           },
           "cargo_bike": {
@@ -9713,63 +9713,63 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 9.5,
+        "elapsedSeconds": 9.7,
         "geometryCounts": {
-          "node": 1159,
+          "node": 1160,
           "relation": 0,
-          "way": 212
+          "way": 213
         },
         "id": "oxfordshire",
         "label": "Oxfordshire",
         "naming": {
           "contextCounts": {
-            "junctions": 4295,
-            "landmarks": 5316,
-            "nearbyNodes": 637980,
+            "junctions": 4298,
+            "landmarks": 5320,
+            "nearbyNodes": 638840,
             "places": 842,
-            "roadSamples": 58226
+            "roadSamples": 58325
           },
           "counts": {
             "generic": 0,
-            "junction": 787,
-            "landmark": 320,
+            "junction": 788,
+            "landmark": 321,
             "place": 22,
             "source": 13,
             "street": 229
           }
         },
-        "pbfSha256": "30985bc1639004f894989bd7cc44474867bf69bf8a840875a450347cc88c2dcc",
-        "retrievedAt": "2026-11-21T04:55:49.811Z",
-        "peakRssBytes": 1448493056,
-        "recordCount": 1371,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "9a3661fb6f011b0ee51005a40768413bf8d0d5dfc7c65d28de13ebbc3ac8fb2d",
+        "retrievedAt": "2026-12-02T17:36:37.306Z",
+        "peakRssBytes": 1872367616,
+        "recordCount": 1373,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/oxfordshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/oxfordshire/oxfordshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:24.714Z",
-        "publishedAt": "2026-11-21T00:33:42.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/oxfordshire/oxfordshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:25.888Z",
+        "publishedAt": "2026-12-02T01:05:11.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 8,
+            "count": 13,
             "percent": 100
           },
           "capacity": {
-            "count": 4,
-            "percent": 50
+            "count": 9,
+            "percent": 69.2
           },
           "covered": {
-            "count": 5,
-            "percent": 62.5
+            "count": 10,
+            "percent": 76.9
           },
           "access": {
             "count": 1,
-            "percent": 12.5
+            "percent": 7.7
           },
           "bicycle_pa": {
-            "count": 3,
-            "percent": 37.5
+            "count": 9,
+            "percent": 69.2
           },
           "cargo_bike": {
             "count": 0,
@@ -9787,7 +9787,7 @@
         },
         "elapsedSeconds": 0.4,
         "geometryCounts": {
-          "node": 8,
+          "node": 13,
           "relation": 0,
           "way": 0
         },
@@ -9795,53 +9795,53 @@
         "label": "Rutland",
         "naming": {
           "contextCounts": {
-            "junctions": 65,
-            "landmarks": 204,
-            "nearbyNodes": 4383,
+            "junctions": 74,
+            "landmarks": 227,
+            "nearbyNodes": 5487,
             "places": 349,
-            "roadSamples": 777
+            "roadSamples": 905
           },
           "counts": {
             "generic": 0,
-            "junction": 5,
+            "junction": 10,
             "landmark": 2,
             "place": 0,
             "source": 0,
             "street": 1
           }
         },
-        "pbfSha256": "6cd740d67ae55d1e53e6e3fe7033b4b5ec67d01a9d77a7a5f29a2fb91d0885b8",
-        "retrievedAt": "2026-11-21T04:56:00.288Z",
-        "peakRssBytes": 1417674752,
-        "recordCount": 8,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "aa043f55ab93ea63ca7edfc97d71fa8fb66346cf8d21de3782c9eddf3699a1ca",
+        "retrievedAt": "2026-12-02T17:36:52.418Z",
+        "peakRssBytes": 1846857728,
+        "recordCount": 13,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/rutland-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/rutland/rutland-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:25.295Z",
-        "publishedAt": "2026-11-21T00:33:32.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/rutland/rutland-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:27.664Z",
+        "publishedAt": "2026-12-02T01:04:58.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 250,
+            "count": 251,
             "percent": 100
           },
           "capacity": {
-            "count": 190,
-            "percent": 76
+            "count": 191,
+            "percent": 76.1
           },
           "covered": {
-            "count": 213,
-            "percent": 85.2
+            "count": 214,
+            "percent": 85.3
           },
           "access": {
             "count": 124,
-            "percent": 49.6
+            "percent": 49.4
           },
           "bicycle_pa": {
-            "count": 213,
-            "percent": 85.2
+            "count": 214,
+            "percent": 85.3
           },
           "cargo_bike": {
             "count": 2,
@@ -9857,9 +9857,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 7,
+        "elapsedSeconds": 7.3,
         "geometryCounts": {
-          "node": 237,
+          "node": 238,
           "relation": 0,
           "way": 13
         },
@@ -9867,52 +9867,52 @@
         "label": "Shropshire",
         "naming": {
           "contextCounts": {
-            "junctions": 1471,
-            "landmarks": 2589,
-            "nearbyNodes": 168183,
-            "places": 1335,
-            "roadSamples": 18686
+            "junctions": 1473,
+            "landmarks": 2591,
+            "nearbyNodes": 168802,
+            "places": 1340,
+            "roadSamples": 18757
           },
           "counts": {
             "generic": 0,
-            "junction": 128,
+            "junction": 129,
             "landmark": 85,
             "place": 3,
             "source": 9,
             "street": 25
           }
         },
-        "pbfSha256": "f6667f0c9c5984976a7dee436cd4227d9aab59ecd141a3050c42c67497a94128",
-        "retrievedAt": "2026-11-21T04:56:01.892Z",
-        "peakRssBytes": 1400487936,
-        "recordCount": 250,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "15a7f86c5133476ba188eb723d9493dbd5a06a32d5636053365cd8fbda942954",
+        "retrievedAt": "2026-12-02T17:37:23.722Z",
+        "peakRssBytes": 1827733504,
+        "recordCount": 251,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/shropshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/shropshire/shropshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:25.888Z",
-        "publishedAt": "2026-11-21T00:34:11.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/shropshire/shropshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:29.578Z",
+        "publishedAt": "2026-12-02T01:05:26.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 827,
+            "count": 828,
             "percent": 100
           },
           "capacity": {
-            "count": 717,
+            "count": 718,
             "percent": 86.7
           },
           "covered": {
-            "count": 645,
+            "count": 646,
             "percent": 78
           },
           "access": {
-            "count": 164,
-            "percent": 19.8
+            "count": 165,
+            "percent": 19.9
           },
           "bicycle_pa": {
-            "count": 678,
+            "count": 679,
             "percent": 82
           },
           "cargo_bike": {
@@ -9929,9 +9929,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 15.4,
+        "elapsedSeconds": 15.8,
         "geometryCounts": {
-          "node": 754,
+          "node": 755,
           "relation": 0,
           "way": 73
         },
@@ -9939,53 +9939,53 @@
         "label": "Somerset",
         "naming": {
           "contextCounts": {
-            "junctions": 3841,
-            "landmarks": 5707,
-            "nearbyNodes": 598968,
+            "junctions": 3857,
+            "landmarks": 5702,
+            "nearbyNodes": 600574,
             "places": 1989,
-            "roadSamples": 54321
+            "roadSamples": 54498
           },
           "counts": {
             "generic": 0,
-            "junction": 493,
-            "landmark": 186,
+            "junction": 494,
+            "landmark": 185,
             "place": 26,
             "source": 5,
-            "street": 117
+            "street": 118
           }
         },
-        "pbfSha256": "808d15c68467855d23697718d67200a4041036f09da83088490312d86824cc41",
-        "retrievedAt": "2026-11-21T04:56:11.603Z",
-        "peakRssBytes": 1443987456,
-        "recordCount": 827,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "14af01ba76e8643955a0aaff8a669ab1376789600469902fe386a3c77ec2ec88",
+        "retrievedAt": "2026-12-02T17:38:14.920Z",
+        "peakRssBytes": 1868627968,
+        "recordCount": 828,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/somerset-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/somerset/somerset-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:26.465Z",
-        "publishedAt": "2026-11-21T00:34:29.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/somerset/somerset-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:31.387Z",
+        "publishedAt": "2026-12-02T01:04:53.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 975,
+            "count": 978,
             "percent": 100
           },
           "capacity": {
-            "count": 846,
-            "percent": 86.8
+            "count": 848,
+            "percent": 86.7
           },
           "covered": {
-            "count": 843,
+            "count": 846,
             "percent": 86.5
           },
           "access": {
-            "count": 501,
+            "count": 503,
             "percent": 51.4
           },
           "bicycle_pa": {
-            "count": 872,
-            "percent": 89.4
+            "count": 875,
+            "percent": 89.5
           },
           "cargo_bike": {
             "count": 5,
@@ -10003,7 +10003,7 @@
         },
         "elapsedSeconds": 9.3,
         "geometryCounts": {
-          "node": 941,
+          "node": 944,
           "relation": 0,
           "way": 34
         },
@@ -10011,31 +10011,31 @@
         "label": "South Yorkshire",
         "naming": {
           "contextCounts": {
-            "junctions": 5280,
-            "landmarks": 7401,
-            "nearbyNodes": 521951,
-            "places": 939,
-            "roadSamples": 58242
+            "junctions": 5297,
+            "landmarks": 7420,
+            "nearbyNodes": 524687,
+            "places": 941,
+            "roadSamples": 58549
           },
           "counts": {
             "generic": 0,
-            "junction": 681,
-            "landmark": 164,
+            "junction": 683,
+            "landmark": 165,
             "place": 5,
             "source": 7,
             "street": 118
           }
         },
-        "pbfSha256": "85ca996a952898b9637179f62132ba8c14646e37691b407d31706d5a96462535",
-        "retrievedAt": "2026-11-21T04:56:29.480Z",
-        "peakRssBytes": 1411530752,
-        "recordCount": 975,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "76f57f47b4af6612bc96fde1ba893f2c2ab1ebdb887baef9bba81ba97edaa207",
+        "retrievedAt": "2026-12-02T17:39:08.749Z",
+        "peakRssBytes": 1876418560,
+        "recordCount": 978,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/south-yorkshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/south-yorkshire/south-yorkshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:27.041Z",
-        "publishedAt": "2026-11-21T00:34:04.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/south-yorkshire/south-yorkshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:33.110Z",
+        "publishedAt": "2026-12-02T01:05:34.000Z"
       },
       {
         "completeness": {
@@ -10073,7 +10073,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 8.4,
+        "elapsedSeconds": 8.6,
         "geometryCounts": {
           "node": 267,
           "relation": 0,
@@ -10083,11 +10083,11 @@
         "label": "Staffordshire",
         "naming": {
           "contextCounts": {
-            "junctions": 2323,
-            "landmarks": 3200,
-            "nearbyNodes": 188106,
-            "places": 856,
-            "roadSamples": 23153
+            "junctions": 2324,
+            "landmarks": 3202,
+            "nearbyNodes": 188181,
+            "places": 859,
+            "roadSamples": 23166
           },
           "counts": {
             "generic": 0,
@@ -10098,16 +10098,16 @@
             "street": 45
           }
         },
-        "pbfSha256": "48d679f7075d183c59abea27ce5d497368345ff5b379ab1117b375a4580cb547",
-        "retrievedAt": "2026-11-21T04:56:40.751Z",
-        "peakRssBytes": 1402339328,
+        "pbfSha256": "68df76715a13dff4ca677496cf44a3948315a0105f51459b3ebf7c80a244f760",
+        "retrievedAt": "2026-12-02T17:39:57.573Z",
+        "peakRssBytes": 1831137280,
         "recordCount": 283,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/staffordshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/staffordshire/staffordshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:27.530Z",
-        "publishedAt": "2026-11-21T00:34:30.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/staffordshire/staffordshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:34.875Z",
+        "publishedAt": "2026-12-02T01:04:14.000Z"
       },
       {
         "completeness": {
@@ -10145,7 +10145,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 9.6,
+        "elapsedSeconds": 10.2,
         "geometryCounts": {
           "node": 441,
           "relation": 0,
@@ -10155,11 +10155,11 @@
         "label": "Suffolk",
         "naming": {
           "contextCounts": {
-            "junctions": 2668,
-            "landmarks": 4522,
-            "nearbyNodes": 336723,
+            "junctions": 2676,
+            "landmarks": 4518,
+            "nearbyNodes": 337308,
             "places": 1055,
-            "roadSamples": 32999
+            "roadSamples": 33141
           },
           "counts": {
             "generic": 0,
@@ -10170,37 +10170,37 @@
             "street": 63
           }
         },
-        "pbfSha256": "8b4145d968577ab18b01153ceb0bec0ddd6f326f4073e07d71e0421edd049315",
-        "retrievedAt": "2026-11-21T04:56:51.116Z",
-        "peakRssBytes": 1416871936,
+        "pbfSha256": "6e7a2ecfe03d4ec638c246c6f0c9dd2fb21485180ceca00aac5c6a9786558452",
+        "retrievedAt": "2026-12-02T17:40:44.089Z",
+        "peakRssBytes": 1843908608,
         "recordCount": 475,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/suffolk-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/suffolk/suffolk-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:28.027Z",
-        "publishedAt": "2026-11-21T00:34:25.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/suffolk/suffolk-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:36.706Z",
+        "publishedAt": "2026-12-02T01:06:12.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 731,
+            "count": 732,
             "percent": 100
           },
           "capacity": {
-            "count": 546,
+            "count": 547,
             "percent": 74.7
           },
           "covered": {
-            "count": 528,
-            "percent": 72.2
+            "count": 529,
+            "percent": 72.3
           },
           "access": {
-            "count": 146,
-            "percent": 20
+            "count": 147,
+            "percent": 20.1
           },
           "bicycle_pa": {
-            "count": 568,
+            "count": 569,
             "percent": 77.7
           },
           "cargo_bike": {
@@ -10217,9 +10217,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 12.4,
+        "elapsedSeconds": 12.9,
         "geometryCounts": {
-          "node": 658,
+          "node": 659,
           "relation": 0,
           "way": 73
         },
@@ -10228,30 +10228,30 @@
         "naming": {
           "contextCounts": {
             "junctions": 4049,
-            "landmarks": 6358,
-            "nearbyNodes": 574115,
+            "landmarks": 6357,
+            "nearbyNodes": 574255,
             "places": 1385,
-            "roadSamples": 59508
+            "roadSamples": 59521
           },
           "counts": {
             "generic": 0,
-            "junction": 424,
+            "junction": 425,
             "landmark": 199,
             "place": 7,
             "source": 9,
             "street": 92
           }
         },
-        "pbfSha256": "2092d51de4dd39559989e29acc706b010100909933e93c0f0d6e569421cb8bf0",
-        "retrievedAt": "2026-11-21T04:57:03.016Z",
-        "peakRssBytes": 1443954688,
-        "recordCount": 731,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "fbdd5d167fa0424cb6ae735971916611c968ad333945d23e8ed5bf408cef28c1",
+        "retrievedAt": "2026-12-02T17:42:49.335Z",
+        "peakRssBytes": 1847001088,
+        "recordCount": 732,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/surrey-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/surrey/surrey-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:28.525Z",
-        "publishedAt": "2026-11-21T00:34:15.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/surrey/surrey-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:38.411Z",
+        "publishedAt": "2026-12-02T01:06:03.000Z"
       },
       {
         "completeness": {
@@ -10289,7 +10289,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 6,
+        "elapsedSeconds": 6.1,
         "geometryCounts": {
           "node": 734,
           "relation": 0,
@@ -10300,10 +10300,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 4106,
-            "landmarks": 6308,
-            "nearbyNodes": 300482,
+            "landmarks": 6313,
+            "nearbyNodes": 300533,
             "places": 290,
-            "roadSamples": 39827
+            "roadSamples": 39830
           },
           "counts": {
             "generic": 0,
@@ -10314,38 +10314,38 @@
             "street": 102
           }
         },
-        "pbfSha256": "1ebcb68d99dd8dca447fb0efb53d81c6a87b1e8a41c584da0873fd758502d8b2",
-        "retrievedAt": "2026-11-21T04:57:17.333Z",
-        "peakRssBytes": 1417625600,
+        "pbfSha256": "8e339c0cc32bd256ea33ba27c7ed7983ddf9a24ddc1f26c3455f7c8add68bb4f",
+        "retrievedAt": "2026-12-02T17:43:23.322Z",
+        "peakRssBytes": 1841340416,
         "recordCount": 753,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/tyne-and-wear-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/tyne-and-wear/tyne-and-wear-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:29.019Z",
-        "publishedAt": "2026-11-21T00:34:21.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/tyne-and-wear/tyne-and-wear-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:40.261Z",
+        "publishedAt": "2026-12-02T01:06:14.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 370,
+            "count": 371,
             "percent": 100
           },
           "capacity": {
             "count": 310,
-            "percent": 83.8
+            "percent": 83.6
           },
           "covered": {
             "count": 319,
-            "percent": 86.2
+            "percent": 86
           },
           "access": {
             "count": 88,
-            "percent": 23.8
+            "percent": 23.7
           },
           "bicycle_pa": {
             "count": 317,
-            "percent": 85.7
+            "percent": 85.4
           },
           "cargo_bike": {
             "count": 2,
@@ -10361,9 +10361,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 7.1,
+        "elapsedSeconds": 7.3,
         "geometryCounts": {
-          "node": 330,
+          "node": 331,
           "relation": 0,
           "way": 40
         },
@@ -10371,31 +10371,31 @@
         "label": "Warwickshire",
         "naming": {
           "contextCounts": {
-            "junctions": 1788,
-            "landmarks": 3083,
-            "nearbyNodes": 266244,
+            "junctions": 1789,
+            "landmarks": 3088,
+            "nearbyNodes": 267091,
             "places": 509,
-            "roadSamples": 28069
+            "roadSamples": 28115
           },
           "counts": {
             "generic": 0,
             "junction": 159,
-            "landmark": 127,
+            "landmark": 128,
             "place": 22,
             "source": 11,
             "street": 51
           }
         },
-        "pbfSha256": "f3cba68e84f9c2c26d2b1fbf9ee83574befc9bbef3052a24975ed9550a8bc2ac",
-        "retrievedAt": "2026-11-21T04:57:25.027Z",
-        "peakRssBytes": 1413627904,
-        "recordCount": 370,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "42b90e2ca2d64dc309a4b4af37bef6f8b25d9e4353316a8679c7dc5475837a10",
+        "retrievedAt": "2026-12-02T17:43:52.841Z",
+        "peakRssBytes": 1843941376,
+        "recordCount": 371,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/warwickshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/warwickshire/warwickshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:29.514Z",
-        "publishedAt": "2026-11-21T00:34:38.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/warwickshire/warwickshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:42.058Z",
+        "publishedAt": "2026-12-02T01:05:58.000Z"
       },
       {
         "completeness": {
@@ -10408,8 +10408,8 @@
             "percent": 85.4
           },
           "covered": {
-            "count": 1174,
-            "percent": 73.3
+            "count": 1175,
+            "percent": 73.4
           },
           "access": {
             "count": 415,
@@ -10433,7 +10433,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 18.2,
+        "elapsedSeconds": 19.1,
         "geometryCounts": {
           "node": 1474,
           "relation": 0,
@@ -10443,11 +10443,11 @@
         "label": "West Midlands",
         "naming": {
           "contextCounts": {
-            "junctions": 8411,
+            "junctions": 8413,
             "landmarks": 14667,
-            "nearbyNodes": 1099167,
-            "places": 681,
-            "roadSamples": 100225
+            "nearbyNodes": 1099196,
+            "places": 682,
+            "roadSamples": 100247
           },
           "counts": {
             "generic": 0,
@@ -10458,16 +10458,16 @@
             "street": 209
           }
         },
-        "pbfSha256": "79395ca757a04d05bbb83a723dd6c05d7f6722fb236feae7087298c36d5d9cab",
-        "retrievedAt": "2026-11-21T04:57:34.950Z",
-        "peakRssBytes": 1453948928,
+        "pbfSha256": "b590e08e6a313f46a6ff4918edd1194a9fb81b402917c516a8ecdc508d909bbe",
+        "retrievedAt": "2026-12-02T17:44:58.008Z",
+        "peakRssBytes": 1910542336,
         "recordCount": 1601,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands/west-midlands-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:30.005Z",
-        "publishedAt": "2026-11-21T00:34:24.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands/west-midlands-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:43.852Z",
+        "publishedAt": "2026-12-02T01:05:02.000Z"
       },
       {
         "completeness": {
@@ -10476,20 +10476,20 @@
             "percent": 100
           },
           "capacity": {
-            "count": 776,
-            "percent": 76.5
+            "count": 777,
+            "percent": 76.6
           },
           "covered": {
-            "count": 783,
-            "percent": 77.1
+            "count": 785,
+            "percent": 77.3
           },
           "access": {
             "count": 244,
             "percent": 24
           },
           "bicycle_pa": {
-            "count": 852,
-            "percent": 83.9
+            "count": 853,
+            "percent": 84
           },
           "cargo_bike": {
             "count": 0,
@@ -10505,7 +10505,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 16.7,
+        "elapsedSeconds": 17.6,
         "geometryCounts": {
           "node": 868,
           "relation": 0,
@@ -10515,11 +10515,11 @@
         "label": "West Sussex",
         "naming": {
           "contextCounts": {
-            "junctions": 4999,
+            "junctions": 5000,
             "landmarks": 8969,
-            "nearbyNodes": 847431,
-            "places": 1906,
-            "roadSamples": 61203
+            "nearbyNodes": 849010,
+            "places": 1909,
+            "roadSamples": 61218
           },
           "counts": {
             "generic": 0,
@@ -10530,16 +10530,16 @@
             "street": 131
           }
         },
-        "pbfSha256": "4b943013a680aba7ccb87eb5efba96508d6d68a961109faad6100f5ac19bd95f",
-        "retrievedAt": "2026-11-21T04:57:55.843Z",
-        "peakRssBytes": 1449934848,
+        "pbfSha256": "93c20ef1678b712651203e44bbba72f35735a6eaf94a17f3760e895e84d46523",
+        "retrievedAt": "2026-12-02T17:46:03.839Z",
+        "peakRssBytes": 1877000192,
         "recordCount": 1015,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-sussex-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-sussex/west-sussex-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:30.579Z",
-        "publishedAt": "2026-11-21T00:34:17.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-sussex/west-sussex-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:45.615Z",
+        "publishedAt": "2026-12-02T01:04:48.000Z"
       },
       {
         "completeness": {
@@ -10577,7 +10577,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 18.6,
+        "elapsedSeconds": 19.4,
         "geometryCounts": {
           "node": 801,
           "relation": 1,
@@ -10587,31 +10587,31 @@
         "label": "West Yorkshire",
         "naming": {
           "contextCounts": {
-            "junctions": 9389,
-            "landmarks": 11690,
-            "nearbyNodes": 607745,
-            "places": 1817,
-            "roadSamples": 77163
+            "junctions": 9392,
+            "landmarks": 11688,
+            "nearbyNodes": 607978,
+            "places": 1819,
+            "roadSamples": 77181
           },
           "counts": {
             "generic": 0,
-            "junction": 625,
+            "junction": 626,
             "landmark": 193,
             "place": 7,
             "source": 23,
-            "street": 100
+            "street": 99
           }
         },
-        "pbfSha256": "3c92ce9b0a7cdb8bea6c8a5defe84f2e50225b58cda8ce37fd0e75bfa4503bb6",
-        "retrievedAt": "2026-11-21T04:58:15.301Z",
-        "peakRssBytes": 1432387584,
+        "pbfSha256": "b1815563a3a4ae0b556e6da6e17971be0c7f561ce55ca9886908a03698169cfb",
+        "retrievedAt": "2026-12-02T17:47:24.075Z",
+        "peakRssBytes": 1862934528,
         "recordCount": 948,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire/west-yorkshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:31.063Z",
-        "publishedAt": "2026-11-21T00:34:39.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire/west-yorkshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:47.344Z",
+        "publishedAt": "2026-12-02T01:05:50.000Z"
       },
       {
         "completeness": {
@@ -10632,8 +10632,8 @@
             "percent": 32.1
           },
           "bicycle_pa": {
-            "count": 282,
-            "percent": 73.6
+            "count": 283,
+            "percent": 73.9
           },
           "cargo_bike": {
             "count": 3,
@@ -10649,7 +10649,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 11,
+        "elapsedSeconds": 11.4,
         "geometryCounts": {
           "node": 337,
           "relation": 0,
@@ -10660,10 +10660,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 2554,
-            "landmarks": 3298,
-            "nearbyNodes": 382811,
+            "landmarks": 3300,
+            "nearbyNodes": 382924,
             "places": 1492,
-            "roadSamples": 46483
+            "roadSamples": 46481
           },
           "counts": {
             "generic": 0,
@@ -10674,16 +10674,16 @@
             "street": 64
           }
         },
-        "pbfSha256": "0aaa87313d7277c76b05d6f695f1cdafbc47f406f91e20d1074f6fec8cb31485",
-        "retrievedAt": "2026-11-21T04:58:36.324Z",
-        "peakRssBytes": 1422180352,
+        "pbfSha256": "a97890c526dcb37bc7e7f309c0ba0022150e7fe3a8909fcf27910255f58046bc",
+        "retrievedAt": "2026-12-02T17:48:19.650Z",
+        "peakRssBytes": 1846845440,
         "recordCount": 383,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/wiltshire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/wiltshire/wiltshire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:31.549Z",
-        "publishedAt": "2026-11-21T00:34:22.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/wiltshire/wiltshire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:49.110Z",
+        "publishedAt": "2026-12-02T01:03:55.000Z"
       },
       {
         "completeness": {
@@ -10733,9 +10733,9 @@
           "contextCounts": {
             "junctions": 1555,
             "landmarks": 2544,
-            "nearbyNodes": 160069,
+            "nearbyNodes": 160147,
             "places": 654,
-            "roadSamples": 17306
+            "roadSamples": 17327
           },
           "counts": {
             "generic": 0,
@@ -10746,38 +10746,38 @@
             "street": 42
           }
         },
-        "pbfSha256": "a5582e365df4e244c86b4e930f1095cc7cda55a1814101c51960e69c5f8cd14f",
-        "retrievedAt": "2026-11-21T04:58:51.347Z",
-        "peakRssBytes": 1401765888,
+        "pbfSha256": "10d2ef118c586f8a7e40d2dab6039a12185b870587628de42c0fc30518755643",
+        "retrievedAt": "2026-12-02T17:48:54.022Z",
+        "peakRssBytes": 1827983360,
         "recordCount": 263,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/worcestershire-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/worcestershire/worcestershire-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:32.043Z",
-        "publishedAt": "2026-11-21T00:34:39.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/worcestershire/worcestershire-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:50.853Z",
+        "publishedAt": "2026-12-02T01:05:49.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1271,
+            "count": 1275,
             "percent": 100
           },
           "capacity": {
-            "count": 926,
-            "percent": 72.9
+            "count": 934,
+            "percent": 73.3
           },
           "covered": {
-            "count": 803,
-            "percent": 63.2
+            "count": 826,
+            "percent": 64.8
           },
           "access": {
-            "count": 296,
-            "percent": 23.3
+            "count": 298,
+            "percent": 23.4
           },
           "bicycle_pa": {
-            "count": 892,
-            "percent": 70.2
+            "count": 914,
+            "percent": 71.7
           },
           "cargo_bike": {
             "count": 1,
@@ -10793,9 +10793,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 47.4,
+        "elapsedSeconds": 48.9,
         "geometryCounts": {
-          "node": 1129,
+          "node": 1133,
           "relation": 0,
           "way": 142
         },
@@ -10803,52 +10803,52 @@
         "label": "Wales",
         "naming": {
           "contextCounts": {
-            "junctions": 7242,
-            "landmarks": 13630,
-            "nearbyNodes": 1202135,
-            "places": 5308,
-            "roadSamples": 92081
+            "junctions": 7249,
+            "landmarks": 13655,
+            "nearbyNodes": 1224275,
+            "places": 5306,
+            "roadSamples": 92387
           },
           "counts": {
             "generic": 0,
             "junction": 619,
-            "landmark": 339,
-            "place": 27,
+            "landmark": 340,
+            "place": 29,
             "source": 82,
-            "street": 204
+            "street": 205
           }
         },
-        "pbfSha256": "0222367cecf46bf7041bc1b868f5a427dab37e227a6b5547560af477e681e214",
-        "retrievedAt": "2026-11-21T04:59:19.530Z",
-        "peakRssBytes": 1494499328,
-        "recordCount": 1271,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "9e9831ee24cfd659acf8faf8da04eabfc0c4ae6121fd944cb32da2505bc04947",
+        "retrievedAt": "2026-12-02T17:51:43.134Z",
+        "peakRssBytes": 1880907776,
+        "recordCount": 1275,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/wales-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/wales/wales-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:32.603Z",
-        "publishedAt": "2026-11-21T00:33:28.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/wales/wales-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:52.571Z",
+        "publishedAt": "2026-12-02T01:03:27.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 4585,
+            "count": 4596,
             "percent": 100
           },
           "capacity": {
-            "count": 3573,
+            "count": 3580,
             "percent": 77.9
           },
           "covered": {
-            "count": 3692,
+            "count": 3700,
             "percent": 80.5
           },
           "access": {
-            "count": 2034,
+            "count": 2039,
             "percent": 44.4
           },
           "bicycle_pa": {
-            "count": 3837,
+            "count": 3846,
             "percent": 83.7
           },
           "cargo_bike": {
@@ -10865,63 +10865,63 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 141.8,
+        "elapsedSeconds": 150.9,
         "geometryCounts": {
-          "node": 4141,
+          "node": 4147,
           "relation": 0,
-          "way": 444
+          "way": 449
         },
         "id": "ireland-and-northern-ireland",
         "label": "Ireland and Northern Ireland",
         "naming": {
           "contextCounts": {
-            "junctions": 18870,
-            "landmarks": 34766,
-            "nearbyNodes": 3836997,
-            "places": 18008,
-            "roadSamples": 268532
+            "junctions": 18895,
+            "landmarks": 34826,
+            "nearbyNodes": 3843972,
+            "places": 18014,
+            "roadSamples": 269233
           },
           "counts": {
             "generic": 0,
-            "junction": 2552,
-            "landmark": 1053,
+            "junction": 2555,
+            "landmark": 1055,
             "place": 110,
             "source": 40,
-            "street": 830
+            "street": 836
           }
         },
-        "pbfSha256": "28a45c647af58940a3992f1962681e4de4784ebfa9df6f57b61c3bf8fa92a4fb",
-        "retrievedAt": "2026-11-21T05:00:32.239Z",
-        "peakRssBytes": 1573191680,
-        "recordCount": 4585,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "e03b23f449181d843c3dae9ed6f98a5c60b27c0484768b1f792ed0dfee91fbfd",
+        "retrievedAt": "2026-12-02T18:00:30.594Z",
+        "peakRssBytes": 1226252288,
+        "recordCount": 4596,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/ireland-and-northern-ireland/ireland-and-northern-ireland-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:33.173Z",
-        "publishedAt": "2026-11-21T00:23:29.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/ireland-and-northern-ireland/ireland-and-northern-ireland-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:54.248Z",
+        "publishedAt": "2026-12-02T01:37:52.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 2117,
+            "count": 2121,
             "percent": 100
           },
           "capacity": {
-            "count": 1510,
-            "percent": 71.3
+            "count": 1514,
+            "percent": 71.4
           },
           "covered": {
-            "count": 1503,
-            "percent": 71
+            "count": 1508,
+            "percent": 71.1
           },
           "access": {
             "count": 944,
-            "percent": 44.6
+            "percent": 44.5
           },
           "bicycle_pa": {
-            "count": 1612,
-            "percent": 76.1
+            "count": 1620,
+            "percent": 76.4
           },
           "cargo_bike": {
             "count": 5,
@@ -10937,9 +10937,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 64.6,
+        "elapsedSeconds": 65.4,
         "geometryCounts": {
-          "node": 2042,
+          "node": 2046,
           "relation": 0,
           "way": 75
         },
@@ -10947,53 +10947,53 @@
         "label": "Andalucía",
         "naming": {
           "contextCounts": {
-            "junctions": 27106,
-            "landmarks": 26446,
-            "nearbyNodes": 2164422,
-            "places": 65975,
-            "roadSamples": 189703
+            "junctions": 27126,
+            "landmarks": 26537,
+            "nearbyNodes": 2171267,
+            "places": 65984,
+            "roadSamples": 190110
           },
           "counts": {
             "generic": 0,
-            "junction": 1470,
-            "landmark": 298,
+            "junction": 1471,
+            "landmark": 299,
             "place": 24,
             "source": 29,
-            "street": 296
+            "street": 298
           }
         },
-        "pbfSha256": "181d93382d9381bad3ec0e538fc4f105cf6d1412b9f7b11e2bfc8708fc76ba50",
-        "retrievedAt": "2026-11-21T05:03:03.412Z",
-        "peakRssBytes": 1556758528,
-        "recordCount": 2117,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "2415e6c4233eb529b19038789b19cee4c8aa92cedf03e5d1964db0634356864e",
+        "retrievedAt": "2026-12-02T18:06:26.163Z",
+        "peakRssBytes": 1307435008,
+        "recordCount": 2121,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/andalucia-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/andalucia/andalucia-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:33.661Z",
-        "publishedAt": "2026-11-21T00:41:38.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/andalucia/andalucia-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:55.928Z",
+        "publishedAt": "2026-12-02T01:39:19.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1197,
+            "count": 1198,
             "percent": 100
           },
           "capacity": {
-            "count": 951,
-            "percent": 79.4
+            "count": 953,
+            "percent": 79.5
           },
           "covered": {
-            "count": 766,
-            "percent": 64
+            "count": 769,
+            "percent": 64.2
           },
           "access": {
             "count": 380,
             "percent": 31.7
           },
           "bicycle_pa": {
-            "count": 1029,
-            "percent": 86
+            "count": 1031,
+            "percent": 86.1
           },
           "cargo_bike": {
             "count": 0,
@@ -11009,9 +11009,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 30.4,
+        "elapsedSeconds": 30.7,
         "geometryCounts": {
-          "node": 1190,
+          "node": 1191,
           "relation": 0,
           "way": 7
         },
@@ -11020,30 +11020,30 @@
         "naming": {
           "contextCounts": {
             "junctions": 9005,
-            "landmarks": 10058,
-            "nearbyNodes": 596379,
-            "places": 43469,
-            "roadSamples": 92679
+            "landmarks": 10085,
+            "nearbyNodes": 596735,
+            "places": 43487,
+            "roadSamples": 92737
           },
           "counts": {
             "generic": 0,
-            "junction": 958,
-            "landmark": 105,
+            "junction": 959,
+            "landmark": 107,
             "place": 17,
             "source": 2,
-            "street": 115
+            "street": 113
           }
         },
-        "pbfSha256": "b2974aaceb313d0630bc5e610c62339f9570c1562c5d906dee257a98bce10c80",
-        "retrievedAt": "2026-11-21T05:04:12.897Z",
-        "peakRssBytes": 1494433792,
-        "recordCount": 1197,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "ee958dc7d89cc483286f0886de6e3259225ed3f96267586629a81ecceea4ccdd",
+        "retrievedAt": "2026-12-02T18:09:08.288Z",
+        "peakRssBytes": 1185415168,
+        "recordCount": 1198,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/aragon-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/aragon/aragon-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:34.141Z",
-        "publishedAt": "2026-11-21T00:41:13.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/aragon/aragon-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:57.725Z",
+        "publishedAt": "2026-12-02T01:39:24.000Z"
       },
       {
         "completeness": {
@@ -11081,7 +11081,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 10.6,
+        "elapsedSeconds": 10.5,
         "geometryCounts": {
           "node": 360,
           "relation": 0,
@@ -11091,11 +11091,11 @@
         "label": "Asturias",
         "naming": {
           "contextCounts": {
-            "junctions": 4163,
-            "landmarks": 6137,
-            "nearbyNodes": 274450,
-            "places": 31145,
-            "roadSamples": 40745
+            "junctions": 4159,
+            "landmarks": 6166,
+            "nearbyNodes": 274563,
+            "places": 31137,
+            "roadSamples": 40746
           },
           "counts": {
             "generic": 0,
@@ -11106,16 +11106,16 @@
             "street": 43
           }
         },
-        "pbfSha256": "8bc435fcd2ad096c99b10a37cd15276d8c1be8c410e38ac477135102a109143f",
-        "retrievedAt": "2026-11-21T05:04:45.793Z",
-        "peakRssBytes": 1455063040,
+        "pbfSha256": "cb041c550ca1c005bcbee7da89c6eab84e1cd00474a6a67c9a6b7153919ee221",
+        "retrievedAt": "2026-12-02T18:10:16.627Z",
+        "peakRssBytes": 1111089152,
         "recordCount": 362,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/asturias-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/asturias/asturias-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:34.659Z",
-        "publishedAt": "2026-11-21T00:41:29.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/asturias/asturias-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:54:59.506Z",
+        "publishedAt": "2026-12-02T01:38:58.000Z"
       },
       {
         "completeness": {
@@ -11163,11 +11163,11 @@
         "label": "Cantabria",
         "naming": {
           "contextCounts": {
-            "junctions": 1966,
+            "junctions": 1968,
             "landmarks": 4315,
-            "nearbyNodes": 294593,
-            "places": 10547,
-            "roadSamples": 28278
+            "nearbyNodes": 294892,
+            "places": 10552,
+            "roadSamples": 28308
           },
           "counts": {
             "generic": 0,
@@ -11178,37 +11178,37 @@
             "street": 21
           }
         },
-        "pbfSha256": "47569d5cc60bbec473abdad0b715cd3e9e542da578054b25e6525e49cd25721e",
-        "retrievedAt": "2026-11-21T05:04:58.462Z",
-        "peakRssBytes": 1453195264,
+        "pbfSha256": "6e1a2bd4f214b443bb1dbf0f92cd387e4916be04ce03d76601b1293912dcf540",
+        "retrievedAt": "2026-12-02T18:10:49.125Z",
+        "peakRssBytes": 1103982592,
         "recordCount": 177,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/cantabria-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/cantabria/cantabria-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:35.253Z",
-        "publishedAt": "2026-11-21T00:41:21.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/cantabria/cantabria-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:01.158Z",
+        "publishedAt": "2026-12-02T01:39:36.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 414,
+            "count": 415,
             "percent": 100
           },
           "capacity": {
-            "count": 371,
+            "count": 372,
             "percent": 89.6
           },
           "covered": {
-            "count": 367,
-            "percent": 88.6
+            "count": 368,
+            "percent": 88.7
           },
           "access": {
             "count": 69,
-            "percent": 16.7
+            "percent": 16.6
           },
           "bicycle_pa": {
-            "count": 381,
+            "count": 382,
             "percent": 92
           },
           "cargo_bike": {
@@ -11225,9 +11225,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 34.5,
+        "elapsedSeconds": 36.5,
         "geometryCounts": {
-          "node": 404,
+          "node": 405,
           "relation": 0,
           "way": 10
         },
@@ -11235,31 +11235,31 @@
         "label": "Castilla-La Mancha",
         "naming": {
           "contextCounts": {
-            "junctions": 5197,
-            "landmarks": 5427,
-            "nearbyNodes": 326296,
-            "places": 78779,
-            "roadSamples": 38564
+            "junctions": 5308,
+            "landmarks": 5432,
+            "nearbyNodes": 328335,
+            "places": 78773,
+            "roadSamples": 39107
           },
           "counts": {
             "generic": 0,
-            "junction": 322,
-            "landmark": 36,
+            "junction": 325,
+            "landmark": 35,
             "place": 1,
             "source": 7,
-            "street": 48
+            "street": 47
           }
         },
-        "pbfSha256": "e9495ac976d1428c809fe3a849ac60ddf4604aeb5cf560dead556564cfb40227",
-        "retrievedAt": "2026-11-21T05:05:13.001Z",
-        "peakRssBytes": 1458388992,
-        "recordCount": 414,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "e3e3801be737bb116efd486b205316ff6554176258051fa606e1f7c189069f10",
+        "retrievedAt": "2026-12-02T18:12:54.396Z",
+        "peakRssBytes": 1129533440,
+        "recordCount": 415,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/castilla-la-mancha-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-la-mancha/castilla-la-mancha-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:35.774Z",
-        "publishedAt": "2026-11-21T00:41:36.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-la-mancha/castilla-la-mancha-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:03.020Z",
+        "publishedAt": "2026-12-02T01:39:14.000Z"
       },
       {
         "completeness": {
@@ -11272,8 +11272,8 @@
             "percent": 88.9
           },
           "covered": {
-            "count": 1434,
-            "percent": 79.1
+            "count": 1435,
+            "percent": 79.2
           },
           "access": {
             "count": 487,
@@ -11297,7 +11297,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 56.8,
+        "elapsedSeconds": 60,
         "geometryCounts": {
           "node": 1786,
           "relation": 0,
@@ -11307,53 +11307,53 @@
         "label": "Castilla y León",
         "naming": {
           "contextCounts": {
-            "junctions": 15865,
-            "landmarks": 17618,
-            "nearbyNodes": 1181043,
-            "places": 172477,
-            "roadSamples": 144484
+            "junctions": 15866,
+            "landmarks": 17630,
+            "nearbyNodes": 1182206,
+            "places": 172490,
+            "roadSamples": 144536
           },
           "counts": {
             "generic": 0,
-            "junction": 1167,
-            "landmark": 316,
+            "junction": 1166,
+            "landmark": 317,
             "place": 22,
             "source": 45,
             "street": 262
           }
         },
-        "pbfSha256": "2a7544107af4fe2646d8d0adcb49ae095fe5bd572efcd92f3b16f06a8fb83ca2",
-        "retrievedAt": "2026-11-21T05:05:54.676Z",
-        "peakRssBytes": 1495269376,
+        "pbfSha256": "d20980a44caf52bd9eedd5f5568600fdd090b23235e2a11e48f51e925e3941e4",
+        "retrievedAt": "2026-12-02T18:15:42.945Z",
+        "peakRssBytes": 1189969920,
         "recordCount": 1812,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/castilla-y-leon-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-y-leon/castilla-y-leon-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:36.295Z",
-        "publishedAt": "2026-11-21T00:41:10.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-y-leon/castilla-y-leon-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:04.749Z",
+        "publishedAt": "2026-12-02T01:39:28.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 5770,
+            "count": 5789,
             "percent": 100
           },
           "capacity": {
-            "count": 3848,
-            "percent": 66.7
+            "count": 3882,
+            "percent": 67.1
           },
           "covered": {
-            "count": 3878,
-            "percent": 67.2
+            "count": 3910,
+            "percent": 67.5
           },
           "access": {
-            "count": 1404,
+            "count": 1405,
             "percent": 24.3
           },
           "bicycle_pa": {
-            "count": 4156,
-            "percent": 72
+            "count": 4190,
+            "percent": 72.4
           },
           "cargo_bike": {
             "count": 41,
@@ -11369,41 +11369,41 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 124.2,
+        "elapsedSeconds": 138.6,
         "geometryCounts": {
-          "node": 5667,
+          "node": 5683,
           "relation": 1,
-          "way": 102
+          "way": 105
         },
         "id": "spain-cataluna",
         "label": "Cataluña",
         "naming": {
           "contextCounts": {
-            "junctions": 68589,
-            "landmarks": 50401,
-            "nearbyNodes": 3524610,
-            "places": 53431,
-            "roadSamples": 572966
+            "junctions": 68752,
+            "landmarks": 50550,
+            "nearbyNodes": 3534802,
+            "places": 53497,
+            "roadSamples": 574571
           },
           "counts": {
             "generic": 0,
-            "junction": 4701,
-            "landmark": 381,
+            "junction": 4717,
+            "landmark": 383,
             "place": 34,
             "source": 297,
-            "street": 357
+            "street": 358
           }
         },
-        "pbfSha256": "33f70f498ea13a8bc38eaccc6baae8d5ed4f8529c8cbfab613cf3b2448fba4c1",
-        "retrievedAt": "2026-11-21T05:07:06.307Z",
-        "peakRssBytes": 1425522688,
-        "recordCount": 5770,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "40ebfd20b38ada43c7af216f2eb61cbb4965cd6f428687828b55ecf983be8df3",
+        "retrievedAt": "2026-12-02T18:20:46.019Z",
+        "peakRssBytes": 1307992064,
+        "recordCount": 5789,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/cataluna/cataluna-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:36.834Z",
-        "publishedAt": "2026-11-21T00:41:26.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/cataluna/cataluna-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:06.391Z",
+        "publishedAt": "2026-12-02T01:38:36.000Z"
       },
       {
         "completeness": {
@@ -11466,16 +11466,16 @@
             "street": 0
           }
         },
-        "pbfSha256": "c5125e396e69e905e079b860e40a24605e8b34728773e92fcd8e008e35a4bd38",
-        "retrievedAt": "2026-11-21T05:09:12.899Z",
-        "peakRssBytes": 1204387840,
+        "pbfSha256": "e28baaed4156317ff0066fa27c5d495714a2fa80e0308886f8054e6722f19879",
+        "retrievedAt": "2026-12-02T18:23:08.405Z",
+        "peakRssBytes": 1076330496,
         "recordCount": 1,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/ceuta-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/ceuta/ceuta-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:37.348Z",
-        "publishedAt": "2026-11-21T00:41:17.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/ceuta/ceuta-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:08.079Z",
+        "publishedAt": "2026-12-02T01:38:42.000Z"
       },
       {
         "completeness": {
@@ -11513,7 +11513,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 11.4,
+        "elapsedSeconds": 12.1,
         "geometryCounts": {
           "node": 52,
           "relation": 0,
@@ -11524,10 +11524,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 959,
-            "landmarks": 690,
-            "nearbyNodes": 61872,
+            "landmarks": 694,
+            "nearbyNodes": 61905,
             "places": 29692,
-            "roadSamples": 6993
+            "roadSamples": 6994
           },
           "counts": {
             "generic": 0,
@@ -11538,16 +11538,16 @@
             "street": 11
           }
         },
-        "pbfSha256": "bc94c6d18391f118a319c1fa703a3a20337891171c30673eb690f7008024b98a",
-        "retrievedAt": "2026-11-21T05:09:14.671Z",
-        "peakRssBytes": 1205108736,
+        "pbfSha256": "bedbba81805c1146544ff239ed8d57046ae3ce42f34c0b357a84df9ba1116b26",
+        "retrievedAt": "2026-12-02T18:23:44.364Z",
+        "peakRssBytes": 1087266816,
         "recordCount": 56,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/extremadura-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/extremadura/extremadura-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:37.874Z",
-        "publishedAt": "2026-11-21T00:41:23.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/extremadura/extremadura-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:09.760Z",
+        "publishedAt": "2026-12-02T01:39:31.000Z"
       },
       {
         "completeness": {
@@ -11585,7 +11585,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 34.1,
+        "elapsedSeconds": 36.8,
         "geometryCounts": {
           "node": 1211,
           "relation": 0,
@@ -11595,31 +11595,31 @@
         "label": "Galicia",
         "naming": {
           "contextCounts": {
-            "junctions": 11017,
-            "landmarks": 16315,
-            "nearbyNodes": 883451,
-            "places": 104282,
-            "roadSamples": 114488
+            "junctions": 11019,
+            "landmarks": 16370,
+            "nearbyNodes": 885105,
+            "places": 104297,
+            "roadSamples": 114536
           },
           "counts": {
             "generic": 0,
-            "junction": 782,
-            "landmark": 208,
+            "junction": 783,
+            "landmark": 207,
             "place": 16,
             "source": 42,
             "street": 186
           }
         },
-        "pbfSha256": "7b3ea84778cbe74bb488d2e5f9f596fbe667c9ad5fc8c5120a4f48a30efd1cad",
-        "retrievedAt": "2026-11-21T05:09:31.399Z",
-        "peakRssBytes": 1260896256,
+        "pbfSha256": "4c67ba36a803729101b321516f2d2e0c991a8abfc06700e1baf85df1f130c26e",
+        "retrievedAt": "2026-12-02T18:25:25.686Z",
+        "peakRssBytes": 1140199424,
         "recordCount": 1234,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/galicia-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/galicia/galicia-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:38.380Z",
-        "publishedAt": "2026-11-21T00:41:12.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/galicia/galicia-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:11.482Z",
+        "publishedAt": "2026-12-02T01:37:59.000Z"
       },
       {
         "completeness": {
@@ -11632,8 +11632,8 @@
             "percent": 68
           },
           "covered": {
-            "count": 297,
-            "percent": 80.5
+            "count": 298,
+            "percent": 80.8
           },
           "access": {
             "count": 118,
@@ -11657,7 +11657,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 13.4,
+        "elapsedSeconds": 13.8,
         "geometryCounts": {
           "node": 349,
           "relation": 0,
@@ -11668,10 +11668,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 5052,
-            "landmarks": 5737,
-            "nearbyNodes": 409306,
-            "places": 7918,
-            "roadSamples": 31700
+            "landmarks": 5771,
+            "nearbyNodes": 410312,
+            "places": 7920,
+            "roadSamples": 31705
           },
           "counts": {
             "generic": 0,
@@ -11682,16 +11682,16 @@
             "street": 31
           }
         },
-        "pbfSha256": "6a37a88c1f4eae9e150597461e8c85b24ee88d04c28bd4141317ccb6f8265510",
-        "retrievedAt": "2026-11-21T05:10:08.476Z",
-        "peakRssBytes": 1220755456,
+        "pbfSha256": "8ac46d49355eeca81996d3e03eb2efec21371a75776db1d4b50802d32cf6bd02",
+        "retrievedAt": "2026-12-02T18:26:36.536Z",
+        "peakRssBytes": 1105182720,
         "recordCount": 369,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/islas-baleares-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/islas-baleares/islas-baleares-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:38.975Z",
-        "publishedAt": "2026-11-21T00:41:37.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/islas-baleares/islas-baleares-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:13.168Z",
+        "publishedAt": "2026-12-02T01:39:19.000Z"
       },
       {
         "completeness": {
@@ -11729,7 +11729,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 4.7,
+        "elapsedSeconds": 4.9,
         "geometryCounts": {
           "node": 226,
           "relation": 0,
@@ -11741,9 +11741,9 @@
           "contextCounts": {
             "junctions": 968,
             "landmarks": 1185,
-            "nearbyNodes": 94540,
-            "places": 7071,
-            "roadSamples": 9685
+            "nearbyNodes": 94938,
+            "places": 7096,
+            "roadSamples": 9687
           },
           "counts": {
             "generic": 0,
@@ -11754,37 +11754,37 @@
             "street": 33
           }
         },
-        "pbfSha256": "85a3a65f1a73ac40d0fce1722134734a6fb4dbb04662e24e7e0eb9a32210122b",
-        "retrievedAt": "2026-11-21T05:10:23.439Z",
-        "peakRssBytes": 1205764096,
+        "pbfSha256": "fafd60926fde4dee4726873c0687a6f07008aa3b520c05c3e5f038722c6118f9",
+        "retrievedAt": "2026-12-02T18:27:05.231Z",
+        "peakRssBytes": 1091129344,
         "recordCount": 233,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/la-rioja-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/la-rioja/la-rioja-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:39.465Z",
-        "publishedAt": "2026-11-21T00:41:16.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/la-rioja/la-rioja-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:14.859Z",
+        "publishedAt": "2026-12-02T01:39:28.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 2067,
+            "count": 2066,
             "percent": 100
           },
           "capacity": {
-            "count": 1732,
+            "count": 1731,
             "percent": 83.8
           },
           "covered": {
-            "count": 1158,
-            "percent": 56
+            "count": 1159,
+            "percent": 56.1
           },
           "access": {
             "count": 502,
             "percent": 24.3
           },
           "bicycle_pa": {
-            "count": 1724,
+            "count": 1723,
             "percent": 83.4
           },
           "cargo_bike": {
@@ -11801,9 +11801,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 28.1,
+        "elapsedSeconds": 29.4,
         "geometryCounts": {
-          "node": 2033,
+          "node": 2032,
           "relation": 0,
           "way": 34
         },
@@ -11811,31 +11811,31 @@
         "label": "Madrid",
         "naming": {
           "contextCounts": {
-            "junctions": 21475,
-            "landmarks": 31996,
-            "nearbyNodes": 1897483,
+            "junctions": 21472,
+            "landmarks": 32017,
+            "nearbyNodes": 1900209,
             "places": 11849,
-            "roadSamples": 199591
+            "roadSamples": 199725
           },
           "counts": {
             "generic": 0,
-            "junction": 1376,
+            "junction": 1374,
             "landmark": 293,
             "place": 21,
             "source": 48,
-            "street": 329
+            "street": 330
           }
         },
-        "pbfSha256": "718d5746af79cca4aad69bc621c777c19395d0fd88fad5946439eb2a09876073",
-        "retrievedAt": "2026-11-21T05:10:31.764Z",
-        "peakRssBytes": 1254998016,
-        "recordCount": 2067,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "80ab5a3210fd8a9d98e0c66abf9d4aa995167bb31600efeeeb13b62d4579c955",
+        "retrievedAt": "2026-12-02T18:28:19.386Z",
+        "peakRssBytes": 1199910912,
+        "recordCount": 2066,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/madrid-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/madrid/madrid-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:39.985Z",
-        "publishedAt": "2026-11-21T00:41:07.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/madrid/madrid-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:16.538Z",
+        "publishedAt": "2026-12-02T01:38:54.000Z"
       },
       {
         "completeness": {
@@ -11898,38 +11898,38 @@
             "street": 0
           }
         },
-        "pbfSha256": "62b2810614f811c15dd7235528032b7685cd1478a99f32a757411307cc051f58",
-        "retrievedAt": "2026-11-21T05:11:00.974Z",
-        "peakRssBytes": 1255505920,
+        "pbfSha256": "5544d09ab706f5c82a121bce1987d1d46a37568245d276c64ac0c4fdde012a1e",
+        "retrievedAt": "2026-12-02T18:28:50.804Z",
+        "peakRssBytes": 1162715136,
         "recordCount": 18,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/melilla-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/melilla/melilla-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:40.519Z",
-        "publishedAt": "2026-11-21T00:41:31.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/melilla/melilla-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:18.358Z",
+        "publishedAt": "2026-12-02T01:39:09.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 451,
+            "count": 453,
             "percent": 100
           },
           "capacity": {
-            "count": 377,
-            "percent": 83.6
+            "count": 378,
+            "percent": 83.4
           },
           "covered": {
-            "count": 319,
-            "percent": 70.7
+            "count": 321,
+            "percent": 70.9
           },
           "access": {
-            "count": 183,
-            "percent": 40.6
+            "count": 185,
+            "percent": 40.8
           },
           "bicycle_pa": {
-            "count": 429,
-            "percent": 95.1
+            "count": 430,
+            "percent": 94.9
           },
           "cargo_bike": {
             "count": 0,
@@ -11945,9 +11945,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 11.5,
+        "elapsedSeconds": 12.1,
         "geometryCounts": {
-          "node": 448,
+          "node": 450,
           "relation": 0,
           "way": 3
         },
@@ -11955,53 +11955,53 @@
         "label": "Murcia",
         "naming": {
           "contextCounts": {
-            "junctions": 5411,
-            "landmarks": 3509,
-            "nearbyNodes": 207595,
+            "junctions": 5447,
+            "landmarks": 3515,
+            "nearbyNodes": 207816,
             "places": 7607,
-            "roadSamples": 36623
+            "roadSamples": 36756
           },
           "counts": {
             "generic": 0,
-            "junction": 329,
+            "junction": 331,
             "landmark": 76,
             "place": 3,
             "source": 2,
             "street": 41
           }
         },
-        "pbfSha256": "36107e7b838de5753755d87c12d745c091848b980b215939f4a14fe746355f43",
-        "retrievedAt": "2026-11-21T05:11:02.364Z",
-        "peakRssBytes": 1192837120,
-        "recordCount": 451,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "97e10ff21cb395ddc7278cbfbde73bb032d50874eface8dfd524af45ec1f27e7",
+        "retrievedAt": "2026-12-02T18:29:19.991Z",
+        "peakRssBytes": 1099616256,
+        "recordCount": 453,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/murcia-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/murcia/murcia-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:41.009Z",
-        "publishedAt": "2026-11-21T00:41:13.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/murcia/murcia-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:20.169Z",
+        "publishedAt": "2026-12-02T01:38:18.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 245,
+            "count": 246,
             "percent": 100
           },
           "capacity": {
-            "count": 189,
-            "percent": 77.1
+            "count": 191,
+            "percent": 77.6
           },
           "covered": {
-            "count": 196,
-            "percent": 80
+            "count": 197,
+            "percent": 80.1
           },
           "access": {
             "count": 52,
-            "percent": 21.2
+            "percent": 21.1
           },
           "bicycle_pa": {
-            "count": 193,
-            "percent": 78.8
+            "count": 194,
+            "percent": 78.9
           },
           "cargo_bike": {
             "count": 0,
@@ -12017,9 +12017,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 11.1,
+        "elapsedSeconds": 11.7,
         "geometryCounts": {
-          "node": 236,
+          "node": 237,
           "relation": 0,
           "way": 9
         },
@@ -12027,53 +12027,53 @@
         "label": "Navarra",
         "naming": {
           "contextCounts": {
-            "junctions": 2325,
-            "landmarks": 2494,
-            "nearbyNodes": 136646,
+            "junctions": 2402,
+            "landmarks": 2508,
+            "nearbyNodes": 138034,
             "places": 20408,
-            "roadSamples": 24044
+            "roadSamples": 24505
           },
           "counts": {
             "generic": 0,
-            "junction": 152,
-            "landmark": 40,
+            "junction": 154,
+            "landmark": 39,
             "place": 1,
             "source": 14,
             "street": 38
           }
         },
-        "pbfSha256": "b29378d05f6bf8bd284f5244407cdf3e44de73be2c422ab30f8298e55b70427a",
-        "retrievedAt": "2026-11-21T05:11:15.971Z",
-        "peakRssBytes": 1193656320,
-        "recordCount": 245,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "a3c718c3a1ce3f380d1627909fd1bef4825afc6f43dda5bee833271ee6653972",
+        "retrievedAt": "2026-12-02T18:29:59.490Z",
+        "peakRssBytes": 1089208320,
+        "recordCount": 246,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/navarra-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/navarra/navarra-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:41.518Z",
-        "publishedAt": "2026-11-21T00:41:15.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/navarra/navarra-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:21.851Z",
+        "publishedAt": "2026-12-02T01:38:09.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1149,
+            "count": 1154,
             "percent": 100
           },
           "capacity": {
             "count": 703,
-            "percent": 61.2
+            "percent": 60.9
           },
           "covered": {
-            "count": 810,
+            "count": 813,
             "percent": 70.5
           },
           "access": {
             "count": 328,
-            "percent": 28.5
+            "percent": 28.4
           },
           "bicycle_pa": {
             "count": 835,
-            "percent": 72.7
+            "percent": 72.4
           },
           "cargo_bike": {
             "count": 4,
@@ -12089,9 +12089,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 21.9,
+        "elapsedSeconds": 23.2,
         "geometryCounts": {
-          "node": 1089,
+          "node": 1094,
           "relation": 0,
           "way": 60
         },
@@ -12099,57 +12099,57 @@
         "label": "País Vasco",
         "naming": {
           "contextCounts": {
-            "junctions": 7149,
-            "landmarks": 16687,
-            "nearbyNodes": 708647,
-            "places": 17584,
-            "roadSamples": 96549
+            "junctions": 7213,
+            "landmarks": 16871,
+            "nearbyNodes": 714759,
+            "places": 17822,
+            "roadSamples": 97460
           },
           "counts": {
             "generic": 0,
-            "junction": 778,
+            "junction": 782,
             "landmark": 186,
             "place": 5,
             "source": 38,
-            "street": 142
+            "street": 143
           }
         },
-        "pbfSha256": "6849e7fa0920e19db5bf8804666361d2031e692c6a9a88d20506ab88031a9a12",
-        "retrievedAt": "2026-11-21T05:11:30.135Z",
-        "peakRssBytes": 1241972736,
-        "recordCount": 1149,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "454a57244bda0880afe0d0f1c81e58569545385a3ccb0377cf2d912fd04cdd03",
+        "retrievedAt": "2026-12-02T18:31:04.360Z",
+        "peakRssBytes": 1151078400,
+        "recordCount": 1154,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/pais-vasco-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/pais-vasco/pais-vasco-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:42.030Z",
-        "publishedAt": "2026-11-21T00:41:39.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/pais-vasco/pais-vasco-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:23.506Z",
+        "publishedAt": "2026-12-02T01:39:07.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 1503,
+            "count": 1511,
             "percent": 100
           },
           "capacity": {
-            "count": 1199,
-            "percent": 79.8
+            "count": 1204,
+            "percent": 79.7
           },
           "covered": {
-            "count": 1054,
+            "count": 1059,
             "percent": 70.1
           },
           "access": {
-            "count": 570,
+            "count": 572,
             "percent": 37.9
           },
           "bicycle_pa": {
-            "count": 1248,
-            "percent": 83
+            "count": 1253,
+            "percent": 82.9
           },
           "cargo_bike": {
             "count": 40,
-            "percent": 2.7
+            "percent": 2.6
           },
           "capacity_cargo_bike": {
             "count": 2,
@@ -12161,9 +12161,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 45.5,
+        "elapsedSeconds": 48.9,
         "geometryCounts": {
-          "node": 1475,
+          "node": 1483,
           "relation": 0,
           "way": 28
         },
@@ -12171,53 +12171,53 @@
         "label": "Valencia",
         "naming": {
           "contextCounts": {
-            "junctions": 16624,
-            "landmarks": 15822,
-            "nearbyNodes": 1289418,
-            "places": 27897,
-            "roadSamples": 121412
+            "junctions": 16634,
+            "landmarks": 15875,
+            "nearbyNodes": 1291682,
+            "places": 27920,
+            "roadSamples": 121587
           },
           "counts": {
             "generic": 0,
-            "junction": 1142,
-            "landmark": 185,
+            "junction": 1146,
+            "landmark": 187,
             "place": 13,
             "source": 17,
-            "street": 146
+            "street": 148
           }
         },
-        "pbfSha256": "72035e29235ba06143271058f531adcecc9d9ea0fb0f9902724ba4e185f7cc9d",
-        "retrievedAt": "2026-11-21T05:11:58.504Z",
-        "peakRssBytes": 1231454208,
-        "recordCount": 1503,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "ac0959b9ec79fd317e3349edca0687445a90d7bd13fc0e0a6fc52c7c0fc8bc27",
+        "retrievedAt": "2026-12-02T18:33:13.823Z",
+        "peakRssBytes": 1200545792,
+        "recordCount": 1511,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/europe/spain/valencia-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/europe/spain/valencia/valencia-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:42.523Z",
-        "publishedAt": "2026-11-21T00:41:33.000Z"
+        "downloadUrl": "https://download.geofabrik.de/europe/spain/valencia/valencia-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:25.207Z",
+        "publishedAt": "2026-12-02T01:39:34.000Z"
       },
       {
         "completeness": {
           "name": {
-            "count": 208,
+            "count": 209,
             "percent": 100
           },
           "capacity": {
-            "count": 141,
-            "percent": 67.8
+            "count": 142,
+            "percent": 67.9
           },
           "covered": {
-            "count": 152,
-            "percent": 73.1
+            "count": 155,
+            "percent": 74.2
           },
           "access": {
             "count": 61,
-            "percent": 29.3
+            "percent": 29.2
           },
           "bicycle_pa": {
-            "count": 150,
-            "percent": 72.1
+            "count": 151,
+            "percent": 72.2
           },
           "cargo_bike": {
             "count": 0,
@@ -12233,9 +12233,9 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 17.5,
+        "elapsedSeconds": 18,
         "geometryCounts": {
-          "node": 206,
+          "node": 207,
           "relation": 0,
           "way": 2
         },
@@ -12244,30 +12244,30 @@
         "naming": {
           "contextCounts": {
             "junctions": 2843,
-            "landmarks": 5718,
-            "nearbyNodes": 255133,
-            "places": 4910,
-            "roadSamples": 23224
+            "landmarks": 5734,
+            "nearbyNodes": 255499,
+            "places": 4913,
+            "roadSamples": 23249
           },
           "counts": {
             "generic": 0,
             "junction": 116,
-            "landmark": 50,
+            "landmark": 51,
             "place": 9,
             "source": 0,
             "street": 33
           }
         },
-        "pbfSha256": "14d3b91ab34c26f0d2943f27f45551565d7afccf7f0b11a953a58c3344994b69",
-        "retrievedAt": "2026-11-21T05:12:47.647Z",
-        "peakRssBytes": 1125040128,
-        "recordCount": 208,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "pbfSha256": "af86ad24eecb6504a1f47629e5a7f6d0251e0d49b078d81b6b27da34e5ad604a",
+        "retrievedAt": "2026-12-02T18:34:52.876Z",
+        "peakRssBytes": 1097531392,
+        "recordCount": 209,
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/africa/canary-islands-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/africa/canary-islands/canary-islands-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:43.020Z",
-        "publishedAt": "2026-11-20T23:53:53.000Z"
+        "downloadUrl": "https://download.geofabrik.de/africa/canary-islands/canary-islands-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:26.912Z",
+        "publishedAt": "2026-12-02T00:55:07.000Z"
       },
       {
         "completeness": {
@@ -12276,20 +12276,20 @@
             "percent": 100
           },
           "capacity": {
-            "count": 40,
-            "percent": 74.1
+            "count": 41,
+            "percent": 75.9
           },
           "covered": {
-            "count": 42,
-            "percent": 77.8
+            "count": 43,
+            "percent": 79.6
           },
           "access": {
             "count": 14,
             "percent": 25.9
           },
           "bicycle_pa": {
-            "count": 45,
-            "percent": 83.3
+            "count": 46,
+            "percent": 85.2
           },
           "cargo_bike": {
             "count": 0,
@@ -12305,7 +12305,7 @@
           "relation": 0,
           "way": 0
         },
-        "elapsedSeconds": 13.3,
+        "elapsedSeconds": 14.5,
         "geometryCounts": {
           "node": 54,
           "relation": 0,
@@ -12316,10 +12316,10 @@
         "naming": {
           "contextCounts": {
             "junctions": 325,
-            "landmarks": 2728,
-            "nearbyNodes": 69721,
-            "places": 1197,
-            "roadSamples": 4100
+            "landmarks": 2740,
+            "nearbyNodes": 69879,
+            "places": 1214,
+            "roadSamples": 4101
           },
           "counts": {
             "generic": 0,
@@ -12330,25 +12330,25 @@
             "street": 7
           }
         },
-        "pbfSha256": "a55667676f33857a9b4a595533edf607034aa07468442c9ed4396c334fae5282",
-        "retrievedAt": "2026-11-21T05:13:07.987Z",
-        "peakRssBytes": 1109049344,
+        "pbfSha256": "91626f7eedbd3eaad00eb8e1ee5a60ddfccad26d21e120851914951a08bdeded",
+        "retrievedAt": "2026-12-02T18:35:55.798Z",
+        "peakRssBytes": 1074184192,
         "recordCount": 54,
-        "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+        "sourceTimestamp": "2026-12-01T20:58:13.000Z",
         "sourceUrl": "https://download.geofabrik.de/asia/armenia-latest.osm.pbf",
-        "downloadUrl": "https://download.geofabrik.de/asia/armenia/armenia-261120.osm.pbf",
-        "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-        "publicationValidatedAt": "2026-11-21T04:33:43.566Z",
-        "publishedAt": "2026-11-21T00:04:21.000Z"
+        "downloadUrl": "https://download.geofabrik.de/asia/armenia/armenia-261201.osm.pbf",
+        "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+        "publicationValidatedAt": "2026-12-02T16:55:28.544Z",
+        "publishedAt": "2026-12-02T01:02:26.000Z"
       }
     ],
-    "recordCount": 89756
+    "recordCount": 89915
   },
-  "releaseId": "sha256-eca87b73f57cf7674e345f660983e852042017e1ce2cd54aff406b068f059448",
-  "refreshedAt": "2026-11-21T04:33:43.747Z",
+  "releaseId": "sha256-c5b9d4f8567bc72b90dbbe06f9f7c57fdece0c4743f0eccc1f274cf7e03611bc",
+  "refreshedAt": "2026-12-02T16:55:28.590Z",
   "resourceUsage": {
-    "elapsedSeconds": 2381.7,
-    "peakRssBytes": 1842380800
+    "elapsedSeconds": 6046.4,
+    "peakRssBytes": 2223611904
   },
   "schemaVersion": 2
 }

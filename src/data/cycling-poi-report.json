@@ -1,9 +1,9 @@
 {
   "categoryCounts": {
-    "shop": 4135,
-    "repair": 2716,
-    "hire": 8161,
-    "water": 55420
+    "shop": 4131,
+    "repair": 2726,
+    "hire": 8167,
+    "water": 55532
   },
   "chunkZoom": 12,
   "chunks": {
@@ -267,9 +267,9 @@
         "south": 28.07198030177985,
         "west": -17.40234375
       },
-      "byteLength": 1903,
-      "count": 9,
-      "path": "chunks/12/1850/1714.977a854a96f1cc59.json"
+      "byteLength": 2059,
+      "count": 10,
+      "path": "chunks/12/1850/1714.750089c258dd38dd.json"
     },
     "12/1851/1713": {
       "bounds": {
@@ -289,9 +289,9 @@
         "south": 28.07198030177985,
         "west": -17.314453125
       },
-      "byteLength": 1905,
+      "byteLength": 1926,
       "count": 11,
-      "path": "chunks/12/1851/1714.01bbf50f3bfdd387.json"
+      "path": "chunks/12/1851/1714.5a3f24de3664c9b5.json"
     },
     "12/1851/1715": {
       "bounds": {
@@ -368,7 +368,7 @@
       },
       "byteLength": 2058,
       "count": 13,
-      "path": "chunks/12/1856/1711.b33aeed4e5a60777.json"
+      "path": "chunks/12/1856/1711.b9edc156f2c3b744.json"
     },
     "12/1856/1712": {
       "bounds": {
@@ -443,9 +443,9 @@
         "south": 27.99440141104614,
         "west": -16.787109375
       },
-      "byteLength": 2615,
+      "byteLength": 2616,
       "count": 11,
-      "path": "chunks/12/1857/1715.c23d05c2a3ed1454.json"
+      "path": "chunks/12/1857/1715.084b378079c3dbe4.json"
     },
     "12/1858/1711": {
       "bounds": {
@@ -960,9 +960,9 @@
         "south": 28.07198030177985,
         "west": -15.46875
       },
-      "byteLength": 15183,
-      "count": 60,
-      "path": "chunks/12/1872/1714.90ce676d679057dc.json"
+      "byteLength": 14893,
+      "count": 59,
+      "path": "chunks/12/1872/1714.726309ea36c47bba.json"
     },
     "12/1872/1715": {
       "bounds": {
@@ -3459,7 +3459,7 @@
       },
       "byteLength": 3465,
       "count": 22,
-      "path": "chunks/12/1949/1506.4670bf0cb234c4ac.json"
+      "path": "chunks/12/1949/1506.92595b483cd3f7cd.json"
     },
     "12/1949/1507": {
       "bounds": {
@@ -3468,9 +3468,9 @@
         "south": 42.81152174509789,
         "west": -8.701171875
       },
-      "byteLength": 8016,
-      "count": 50,
-      "path": "chunks/12/1949/1507.4c04957c9053aa2a.json"
+      "byteLength": 8173,
+      "count": 51,
+      "path": "chunks/12/1949/1507.e9886a996c247ea1.json"
     },
     "12/1949/1508": {
       "bounds": {
@@ -3567,9 +3567,9 @@
         "south": 42.2285173562085,
         "west": -8.701171875
       },
-      "byteLength": 10502,
+      "byteLength": 10506,
       "count": 66,
-      "path": "chunks/12/1949/1516.11066d76a4c359bf.json"
+      "path": "chunks/12/1949/1516.24f1456434fc3363.json"
     },
     "12/1949/1517": {
       "bounds": {
@@ -3765,9 +3765,9 @@
         "south": 42.81152174509789,
         "west": -8.61328125
       },
-      "byteLength": 19403,
+      "byteLength": 19481,
       "count": 116,
-      "path": "chunks/12/1950/1507.977fe3ff99e3f8b6.json"
+      "path": "chunks/12/1950/1507.e5ed76801a97a8be.json"
     },
     "12/1950/1508": {
       "bounds": {
@@ -3853,9 +3853,9 @@
         "south": 42.29356419217008,
         "west": -8.61328125
       },
-      "byteLength": 4238,
-      "count": 26,
-      "path": "chunks/12/1950/1515.016af7d99c7b5e6a.json"
+      "byteLength": 4393,
+      "count": 27,
+      "path": "chunks/12/1950/1515.c1b3a2def65ad69c.json"
     },
     "12/1950/1516": {
       "bounds": {
@@ -3864,9 +3864,9 @@
         "south": 42.2285173562085,
         "west": -8.61328125
       },
-      "byteLength": 4892,
-      "count": 30,
-      "path": "chunks/12/1950/1516.d9338f789e8a4224.json"
+      "byteLength": 5210,
+      "count": 32,
+      "path": "chunks/12/1950/1516.c687e4081e7b4578.json"
     },
     "12/1950/1517": {
       "bounds": {
@@ -4196,7 +4196,7 @@
       },
       "byteLength": 1453,
       "count": 9,
-      "path": "chunks/12/1951/1515.432097fac5fd5ed5.json"
+      "path": "chunks/12/1951/1515.f8a9359c5ee67b67.json"
     },
     "12/1951/1516": {
       "bounds": {
@@ -4227,9 +4227,9 @@
         "south": 42.098222411189745,
         "west": -8.525390625
       },
-      "byteLength": 2534,
-      "count": 16,
-      "path": "chunks/12/1951/1518.7f2029298c17cf2a.json"
+      "byteLength": 2844,
+      "count": 18,
+      "path": "chunks/12/1951/1518.3bca3f8c65d01c5e.json"
     },
     "12/1951/1519": {
       "bounds": {
@@ -4425,9 +4425,9 @@
         "south": 42.87596410238253,
         "west": -8.4375
       },
-      "byteLength": 1133,
+      "byteLength": 1143,
       "count": 7,
-      "path": "chunks/12/1952/1506.25d695739bea9c62.json"
+      "path": "chunks/12/1952/1506.6337a18c2e34c3f3.json"
     },
     "12/1952/1508": {
       "bounds": {
@@ -4788,9 +4788,9 @@
         "south": 42.682435398386225,
         "west": -8.349609375
       },
-      "byteLength": 364,
-      "count": 2,
-      "path": "chunks/12/1953/1509.a0c68fd094f2e372.json"
+      "byteLength": 519,
+      "count": 3,
+      "path": "chunks/12/1953/1509.bf664697cef045c6.json"
     },
     "12/1953/1510": {
       "bounds": {
@@ -4799,9 +4799,9 @@
         "south": 42.61779143282346,
         "west": -8.349609375
       },
-      "byteLength": 207,
-      "count": 1,
-      "path": "chunks/12/1953/1510.fe3daebdf3680593.json"
+      "byteLength": 518,
+      "count": 3,
+      "path": "chunks/12/1953/1510.e84703facf727f26.json"
     },
     "12/1953/1511": {
       "bounds": {
@@ -4902,6 +4902,17 @@
       "count": 1,
       "path": "chunks/12/1954/1290.2b43652faea55401.json"
     },
+    "12/1954/1292": {
+      "bounds": {
+        "east": -8.173828125,
+        "north": 55.17886766328199,
+        "south": 55.128649068488784,
+        "west": -8.26171875
+      },
+      "byteLength": 206,
+      "count": 1,
+      "path": "chunks/12/1954/1292.6490b893298dc752.json"
+    },
     "12/1954/1304": {
       "bounds": {
         "east": -8.173828125,
@@ -4986,9 +4997,9 @@
         "south": 43.45291889355465,
         "west": -8.26171875
       },
-      "byteLength": 11666,
-      "count": 70,
-      "path": "chunks/12/1954/1497.c77f70934159e5ae.json"
+      "byteLength": 11512,
+      "count": 69,
+      "path": "chunks/12/1954/1497.c7b6b6c40138b588.json"
     },
     "12/1954/1498": {
       "bounds": {
@@ -5085,9 +5096,20 @@
         "south": 42.682435398386225,
         "west": -8.26171875
       },
-      "byteLength": 1650,
-      "count": 10,
-      "path": "chunks/12/1954/1509.e5d372a9e1bd1263.json"
+      "byteLength": 2118,
+      "count": 13,
+      "path": "chunks/12/1954/1509.e56c0e2e00c231d3.json"
+    },
+    "12/1954/1510": {
+      "bounds": {
+        "east": -8.173828125,
+        "north": 42.682435398386225,
+        "south": 42.61779143282346,
+        "west": -8.26171875
+      },
+      "byteLength": 207,
+      "count": 1,
+      "path": "chunks/12/1954/1510.9f319fa15217d928.json"
     },
     "12/1954/1514": {
       "bounds": {
@@ -6922,9 +6944,9 @@
         "south": 43.644025847699496,
         "west": -7.646484375
       },
-      "byteLength": 6962,
-      "count": 44,
-      "path": "chunks/12/1961/1494.3f13f7308356ceb4.json"
+      "byteLength": 7117,
+      "count": 45,
+      "path": "chunks/12/1961/1494.d7e0195d0520cfc5.json"
     },
     "12/1961/1495": {
       "bounds": {
@@ -8363,9 +8385,9 @@
         "south": 52.643063436658906,
         "west": -7.294921875
       },
-      "byteLength": 7183,
-      "count": 37,
-      "path": "chunks/12/1965/1340.1f3ca886212e93c9.json"
+      "byteLength": 6995,
+      "count": 36,
+      "path": "chunks/12/1965/1340.3cd9db5f4d1c7a0c.json"
     },
     "12/1965/1341": {
       "bounds": {
@@ -9804,9 +9826,9 @@
         "south": 37.370157184057504,
         "west": -7.03125
       },
-      "byteLength": 784,
-      "count": 4,
-      "path": "chunks/12/1968/1588.86c64a2f84c77bc3.json"
+      "byteLength": 630,
+      "count": 3,
+      "path": "chunks/12/1968/1588.68bf49f4f4389601.json"
     },
     "12/1968/1590": {
       "bounds": {
@@ -12360,6 +12382,17 @@
       "count": 2,
       "path": "chunks/12/1973/1584.540c8bc415ca002f.json"
     },
+    "12/1973/1585": {
+      "bounds": {
+        "east": -6.50390625,
+        "north": 37.64903402157865,
+        "south": 37.579412513438385,
+        "west": -6.591796875
+      },
+      "byteLength": 220,
+      "count": 1,
+      "path": "chunks/12/1973/1585.d95af7f704b2d614.json"
+    },
     "12/1973/1588": {
       "bounds": {
         "east": -6.50390625,
@@ -13555,9 +13588,9 @@
         "south": 38.89103282648846,
         "west": -6.416015625
       },
-      "byteLength": 5027,
+      "byteLength": 5054,
       "count": 30,
-      "path": "chunks/12/1975/1566.2cc1955df98cd181.json"
+      "path": "chunks/12/1975/1566.c9265c8545ae65b9.json"
     },
     "12/1975/1569": {
       "bounds": {
@@ -14259,9 +14292,9 @@
         "south": 40.24599150419902,
         "west": -6.328125
       },
-      "byteLength": 361,
-      "count": 2,
-      "path": "chunks/12/1976/1546.bea54c05541e861e.json"
+      "byteLength": 516,
+      "count": 3,
+      "path": "chunks/12/1976/1546.c873e1ec7601d128.json"
     },
     "12/1976/1551": {
       "bounds": {
@@ -15161,9 +15194,9 @@
         "south": 36.38591277287651,
         "west": -6.240234375
       },
-      "byteLength": 676,
-      "count": 4,
-      "path": "chunks/12/1977/1602.6a1950db8d5178ce.json"
+      "byteLength": 830,
+      "count": 5,
+      "path": "chunks/12/1977/1602.2c2e6fb0dd55c106.json"
     },
     "12/1977/1603": {
       "bounds": {
@@ -15249,9 +15282,9 @@
         "south": 53.2257684357902,
         "west": -6.15234375
       },
-      "byteLength": 1253,
-      "count": 7,
-      "path": "chunks/12/1978/1329.e25924e74b439093.json"
+      "byteLength": 1416,
+      "count": 8,
+      "path": "chunks/12/1978/1329.b3e25fedca00a452.json"
     },
     "12/1978/1330": {
       "bounds": {
@@ -16287,6 +16320,17 @@
       "count": 2,
       "path": "chunks/12/1979/1547.d910a46737b36a56.json"
     },
+    "12/1979/1548": {
+      "bounds": {
+        "east": -5.9765625,
+        "north": 40.17887331434695,
+        "south": 40.11168866559596,
+        "west": -6.064453125
+      },
+      "byteLength": 826,
+      "count": 5,
+      "path": "chunks/12/1979/1548.8d1e6989ce027d26.json"
+    },
     "12/1979/1552": {
       "bounds": {
         "east": -5.9765625,
@@ -16362,7 +16406,7 @@
       },
       "byteLength": 61615,
       "count": 330,
-      "path": "chunks/12/1979/1588.e2d4a539e82f3465.json"
+      "path": "chunks/12/1979/1588.052bdfa4b7d6c94e.json"
     },
     "12/1979/1589": {
       "bounds": {
@@ -16998,9 +17042,9 @@
         "south": 37.23032838760387,
         "west": -5.9765625
       },
-      "byteLength": 3201,
-      "count": 18,
-      "path": "chunks/12/1980/1590.5b513648f6a6cd17.json"
+      "byteLength": 3408,
+      "count": 19,
+      "path": "chunks/12/1980/1590.920f829f41774974.json"
     },
     "12/1980/1591": {
       "bounds": {
@@ -17174,9 +17218,9 @@
         "south": 43.32517767999294,
         "west": -5.888671875
       },
-      "byteLength": 15305,
-      "count": 95,
-      "path": "chunks/12/1981/1499.f50941200ca9862e.json"
+      "byteLength": 15924,
+      "count": 99,
+      "path": "chunks/12/1981/1499.779c51e46df5d1d1.json"
     },
     "12/1981/1500": {
       "bounds": {
@@ -18494,9 +18538,9 @@
         "south": 43.516688535029076,
         "west": -5.712890625
       },
-      "byteLength": 32627,
-      "count": 181,
-      "path": "chunks/12/1983/1496.6ee789e670f07089.json"
+      "byteLength": 32381,
+      "count": 180,
+      "path": "chunks/12/1983/1496.59f5e4a5c28f979d.json"
     },
     "12/1983/1497": {
       "bounds": {
@@ -18615,9 +18659,9 @@
         "south": 42.81152174509789,
         "west": -5.712890625
       },
-      "byteLength": 2772,
-      "count": 17,
-      "path": "chunks/12/1983/1507.84987317c1cbd285.json"
+      "byteLength": 2925,
+      "count": 18,
+      "path": "chunks/12/1983/1507.ca1f4fd947b104ab.json"
     },
     "12/1983/1508": {
       "bounds": {
@@ -18848,7 +18892,7 @@
       },
       "byteLength": 45854,
       "count": 251,
-      "path": "chunks/12/1983/1536.7d37f7bd1d0eafc4.json"
+      "path": "chunks/12/1983/1536.e554bff9465df886.json"
     },
     "12/1983/1537": {
       "bounds": {
@@ -22234,9 +22278,9 @@
         "south": 40.51379915504414,
         "west": -5.2734375
       },
-      "byteLength": 364,
-      "count": 2,
-      "path": "chunks/12/1988/1542.2676e10dacf0d59d.json"
+      "byteLength": 519,
+      "count": 3,
+      "path": "chunks/12/1988/1542.4a3c9da1e94861a3.json"
     },
     "12/1988/1545": {
       "bounds": {
@@ -23237,7 +23281,7 @@
       },
       "byteLength": 2015,
       "count": 12,
-      "path": "chunks/12/1989/1590.8574032f5e568955.json"
+      "path": "chunks/12/1989/1590.4a608ed4d7fe14c3.json"
     },
     "12/1989/1592": {
       "bounds": {
@@ -23488,9 +23532,9 @@
         "south": 43.45291889355465,
         "west": -5.09765625
       },
-      "byteLength": 2193,
-      "count": 13,
-      "path": "chunks/12/1990/1497.3c9bcef54d4ce518.json"
+      "byteLength": 2348,
+      "count": 14,
+      "path": "chunks/12/1990/1497.5a3b7ab76c509445.json"
     },
     "12/1990/1499": {
       "bounds": {
@@ -26251,7 +26295,7 @@
       },
       "byteLength": 536,
       "count": 3,
-      "path": "chunks/12/1993/1599.ab8ea5e8e4c5d8bd.json"
+      "path": "chunks/12/1993/1599.c03fdc64e4124fa9.json"
     },
     "12/1993/1601": {
       "bounds": {
@@ -26766,9 +26810,9 @@
         "south": 41.64007838467891,
         "west": -4.74609375
       },
-      "byteLength": 45822,
-      "count": 250,
-      "path": "chunks/12/1994/1525.16cc205a0e5f4fc4.json"
+      "byteLength": 45668,
+      "count": 249,
+      "path": "chunks/12/1994/1525.0eacf642a0b2f5ef.json"
     },
     "12/1994/1526": {
       "bounds": {
@@ -30308,9 +30352,9 @@
         "south": 36.66841891894785,
         "west": -4.39453125
       },
-      "byteLength": 6784,
-      "count": 38,
-      "path": "chunks/12/1998/1598.80925c8446112c57.json"
+      "byteLength": 7026,
+      "count": 39,
+      "path": "chunks/12/1998/1598.f51ca131ed9f768c.json"
     },
     "12/1999/1221": {
       "bounds": {
@@ -30616,9 +30660,9 @@
         "south": 43.133061162406136,
         "west": -4.306640625
       },
-      "byteLength": 978,
-      "count": 6,
-      "path": "chunks/12/1999/1502.e44e387f12afa5b8.json"
+      "byteLength": 825,
+      "count": 5,
+      "path": "chunks/12/1999/1502.89e046988fac6100.json"
     },
     "12/1999/1503": {
       "bounds": {
@@ -32728,9 +32772,9 @@
         "south": 43.32517767999294,
         "west": -4.130859375
       },
-      "byteLength": 28286,
-      "count": 139,
-      "path": "chunks/12/2001/1499.dafdd720196b2a2e.json"
+      "byteLength": 28597,
+      "count": 141,
+      "path": "chunks/12/2001/1499.c5c8cb24e58aa5f6.json"
     },
     "12/2001/1500": {
       "bounds": {
@@ -33069,9 +33113,9 @@
         "south": 40.91351257612757,
         "west": -4.130859375
       },
-      "byteLength": 14430,
-      "count": 84,
-      "path": "chunks/12/2001/1536.93d6bc2ab830e3fd.json"
+      "byteLength": 14585,
+      "count": 85,
+      "path": "chunks/12/2001/1536.9477841ec6f90124.json"
     },
     "12/2001/1537": {
       "bounds": {
@@ -34070,9 +34114,9 @@
         "south": 40.847060356071225,
         "west": -4.04296875
       },
-      "byteLength": 8519,
+      "byteLength": 8529,
       "count": 51,
-      "path": "chunks/12/2002/1537.391311d77e4351ac.json"
+      "path": "chunks/12/2002/1537.8ef909a3b1908ee4.json"
     },
     "12/2002/1538": {
       "bounds": {
@@ -35621,9 +35665,9 @@
         "south": 36.73888412439432,
         "west": -3.955078125
       },
-      "byteLength": 3912,
+      "byteLength": 3922,
       "count": 24,
-      "path": "chunks/12/2003/1597.31b429d01c6bb229.json"
+      "path": "chunks/12/2003/1597.59f38bac3721fd35.json"
     },
     "12/2003/1598": {
       "bounds": {
@@ -36736,6 +36780,17 @@
       "count": 6,
       "path": "chunks/12/2004/1593.044fe80896ae8c34.json"
     },
+    "12/2004/1594": {
+      "bounds": {
+        "east": -3.779296875,
+        "north": 37.020098201368114,
+        "south": 36.949891786813275,
+        "west": -3.8671875
+      },
+      "byteLength": 207,
+      "count": 1,
+      "path": "chunks/12/2004/1594.35962785c1ea0c78.json"
+    },
     "12/2004/1596": {
       "bounds": {
         "east": -3.779296875,
@@ -37128,9 +37183,9 @@
         "south": 42.29356419217008,
         "west": -3.779296875
       },
-      "byteLength": 41828,
+      "byteLength": 41929,
       "count": 247,
-      "path": "chunks/12/2005/1515.f60cd81f1afc2295.json"
+      "path": "chunks/12/2005/1515.73f892e70e2979cf.json"
     },
     "12/2005/1516": {
       "bounds": {
@@ -37238,9 +37293,9 @@
         "south": 41.64007838467891,
         "west": -3.779296875
       },
-      "byteLength": 2668,
-      "count": 17,
-      "path": "chunks/12/2005/1525.7421271e1db1b942.json"
+      "byteLength": 2823,
+      "count": 18,
+      "path": "chunks/12/2005/1525.05a265820d63d6ff.json"
     },
     "12/2005/1526": {
       "bounds": {
@@ -37414,9 +37469,9 @@
         "south": 40.4469470596005,
         "west": -3.779296875
       },
-      "byteLength": 63737,
-      "count": 324,
-      "path": "chunks/12/2005/1543.184c5bb81b65e2df.json"
+      "byteLength": 63582,
+      "count": 323,
+      "path": "chunks/12/2005/1543.42959fb662fff3d9.json"
     },
     "12/2005/1544": {
       "bounds": {
@@ -37425,9 +37480,9 @@
         "south": 40.38002840251182,
         "west": -3.779296875
       },
-      "byteLength": 131300,
-      "count": 647,
-      "path": "chunks/12/2005/1544.161b1fb333c7d358.json"
+      "byteLength": 131620,
+      "count": 649,
+      "path": "chunks/12/2005/1544.345e69558ff2cffd.json"
     },
     "12/2005/1545": {
       "bounds": {
@@ -37601,9 +37656,9 @@
         "south": 37.71859032558813,
         "west": -3.779296875
       },
-      "byteLength": 2845,
-      "count": 16,
-      "path": "chunks/12/2005/1583.4595205dd87a6b78.json"
+      "byteLength": 3000,
+      "count": 17,
+      "path": "chunks/12/2005/1583.b4652f1dbe5c3c92.json"
     },
     "12/2005/1584": {
       "bounds": {
@@ -37711,9 +37766,9 @@
         "south": 57.61010702068388,
         "west": -3.69140625
       },
-      "byteLength": 582,
-      "count": 3,
-      "path": "chunks/12/2006/1241.4e238a413350a7fe.json"
+      "byteLength": 384,
+      "count": 2,
+      "path": "chunks/12/2006/1241.cf6107b39d4d18aa.json"
     },
     "12/2006/1248": {
       "bounds": {
@@ -38426,9 +38481,9 @@
         "south": 40.38002840251182,
         "west": -3.69140625
       },
-      "byteLength": 153064,
-      "count": 785,
-      "path": "chunks/12/2006/1544.a6eb759fec8c09f3.json"
+      "byteLength": 153219,
+      "count": 786,
+      "path": "chunks/12/2006/1544.53f651b6bde5beb1.json"
     },
     "12/2006/1545": {
       "bounds": {
@@ -39814,7 +39869,7 @@
       },
       "byteLength": 21780,
       "count": 135,
-      "path": "chunks/12/2007/1591.283227250228ca5e.json"
+      "path": "chunks/12/2007/1591.9fc08f93f4df6bc8.json"
     },
     "12/2007/1592": {
       "bounds": {
@@ -39847,7 +39902,7 @@
       },
       "byteLength": 3829,
       "count": 24,
-      "path": "chunks/12/2007/1594.9e7f378fc84b23c2.json"
+      "path": "chunks/12/2007/1594.d4a029a840e78246.json"
     },
     "12/2007/1595": {
       "bounds": {
@@ -39878,9 +39933,9 @@
         "south": 36.73888412439432,
         "west": -3.603515625
       },
-      "byteLength": 7459,
-      "count": 42,
-      "path": "chunks/12/2007/1597.ca3857d671af566b.json"
+      "byteLength": 7809,
+      "count": 44,
+      "path": "chunks/12/2007/1597.ea4586de81f7aae5.json"
     },
     "12/2007/1598": {
       "bounds": {
@@ -39889,9 +39944,9 @@
         "south": 36.66841891894785,
         "west": -3.603515625
       },
-      "byteLength": 4104,
-      "count": 24,
-      "path": "chunks/12/2007/1598.2c01360ef0b5fa71.json"
+      "byteLength": 5633,
+      "count": 33,
+      "path": "chunks/12/2007/1598.ffc3672d675029ab.json"
     },
     "12/2008/1266": {
       "bounds": {
@@ -41220,9 +41275,9 @@
         "south": 51.89005393521691,
         "west": -3.427734375
       },
-      "byteLength": 360,
-      "count": 2,
-      "path": "chunks/12/2009/1354.39dab5060c163844.json"
+      "byteLength": 515,
+      "count": 3,
+      "path": "chunks/12/2009/1354.aad4249599745714.json"
     },
     "12/2009/1357": {
       "bounds": {
@@ -42353,9 +42408,9 @@
         "south": 51.45400691005982,
         "west": -3.33984375
       },
-      "byteLength": 768,
-      "count": 4,
-      "path": "chunks/12/2010/1362.ec625d4391b389a3.json"
+      "byteLength": 971,
+      "count": 5,
+      "path": "chunks/12/2010/1362.3e28f0befbc6c7d6.json"
     },
     "12/2010/1363": {
       "bounds": {
@@ -43387,9 +43442,9 @@
         "south": 51.45400691005982,
         "west": -3.251953125
       },
-      "byteLength": 6565,
-      "count": 30,
-      "path": "chunks/12/2011/1362.4cb6aea066110bce.json"
+      "byteLength": 6372,
+      "count": 29,
+      "path": "chunks/12/2011/1362.baae727d718a20b1.json"
     },
     "12/2011/1363": {
       "bounds": {
@@ -44212,9 +44267,9 @@
         "south": 54.57206165565853,
         "west": -3.1640625
       },
-      "byteLength": 1434,
+      "byteLength": 1515,
       "count": 7,
-      "path": "chunks/12/2012/1303.5529f70a07577d35.json"
+      "path": "chunks/12/2012/1303.edee6295bfecb5de.json"
     },
     "12/2012/1305": {
       "bounds": {
@@ -45213,9 +45268,9 @@
         "south": 56.170022982932046,
         "west": -3.076171875
       },
-      "byteLength": 428,
-      "count": 2,
-      "path": "chunks/12/2013/1271.4d658b877d8f1772.json"
+      "byteLength": 592,
+      "count": 3,
+      "path": "chunks/12/2013/1271.704bcda302322ae5.json"
     },
     "12/2013/1276": {
       "bounds": {
@@ -45939,9 +45994,9 @@
         "south": 41.836827860727134,
         "west": -3.076171875
       },
-      "byteLength": 845,
-      "count": 5,
-      "path": "chunks/12/2013/1522.f85130ea4d01d787.json"
+      "byteLength": 998,
+      "count": 6,
+      "path": "chunks/12/2013/1522.09711bf9e897e82f.json"
     },
     "12/2013/1523": {
       "bounds": {
@@ -45950,9 +46005,9 @@
         "south": 41.77131167976407,
         "west": -3.076171875
       },
-      "byteLength": 1784,
-      "count": 11,
-      "path": "chunks/12/2013/1523.a120c34c4e2cadd0.json"
+      "byteLength": 2107,
+      "count": 13,
+      "path": "chunks/12/2013/1523.6d1078756ce82f9e.json"
     },
     "12/2013/1524": {
       "bounds": {
@@ -46951,9 +47006,9 @@
         "south": 41.77131167976407,
         "west": -2.98828125
       },
-      "byteLength": 1603,
-      "count": 10,
-      "path": "chunks/12/2014/1523.adabb441035a5c29.json"
+      "byteLength": 2407,
+      "count": 15,
+      "path": "chunks/12/2014/1523.4ed862ee364bb836.json"
     },
     "12/2014/1524": {
       "bounds": {
@@ -47985,9 +48040,9 @@
         "south": 41.77131167976407,
         "west": -2.900390625
       },
-      "byteLength": 837,
+      "byteLength": 859,
       "count": 5,
-      "path": "chunks/12/2015/1523.c82f3b07d77db2d9.json"
+      "path": "chunks/12/2015/1523.3a1196ed89cdeaa9.json"
     },
     "12/2015/1524": {
       "bounds": {
@@ -48275,6 +48330,17 @@
       "count": 2,
       "path": "chunks/12/2015/1583.36116d17f6d70fd8.json"
     },
+    "12/2015/1585": {
+      "bounds": {
+        "east": -2.8125,
+        "north": 37.64903402157865,
+        "south": 37.579412513438385,
+        "west": -2.900390625
+      },
+      "byteLength": 196,
+      "count": 1,
+      "path": "chunks/12/2015/1585.5d68921ee4411eb2.json"
+    },
     "12/2015/1586": {
       "bounds": {
         "east": -2.8125,
@@ -48392,9 +48458,9 @@
         "south": 56.316536722113,
         "west": -2.8125
       },
-      "byteLength": 1114,
-      "count": 5,
-      "path": "chunks/12/2016/1268.5c2699bd369f7e32.json"
+      "byteLength": 1318,
+      "count": 6,
+      "path": "chunks/12/2016/1268.fbe0707c44150ec0.json"
     },
     "12/2016/1271": {
       "bounds": {
@@ -49470,9 +49536,9 @@
         "south": 36.66841891894785,
         "west": -2.8125
       },
-      "byteLength": 513,
-      "count": 3,
-      "path": "chunks/12/2016/1598.1b375cb04c2e0853.json"
+      "byteLength": 715,
+      "count": 4,
+      "path": "chunks/12/2016/1598.36464dae2d91630a.json"
     },
     "12/2017/1240": {
       "bounds": {
@@ -50790,9 +50856,9 @@
         "south": 51.45400691005982,
         "west": -2.63671875
       },
-      "byteLength": 8877,
+      "byteLength": 8897,
       "count": 41,
-      "path": "chunks/12/2018/1362.dc64ae7417313422.json"
+      "path": "chunks/12/2018/1362.3beb0c02d98fa182.json"
     },
     "12/2018/1363": {
       "bounds": {
@@ -52099,9 +52165,9 @@
         "south": 43.133061162406136,
         "west": -2.548828125
       },
-      "byteLength": 14547,
+      "byteLength": 14546,
       "count": 93,
-      "path": "chunks/12/2019/1502.7af9884ad6c5c22b.json"
+      "path": "chunks/12/2019/1502.acbf4411db7c1b5b.json"
     },
     "12/2019/1503": {
       "bounds": {
@@ -52330,9 +52396,9 @@
         "south": 41.70572851523752,
         "west": -2.548828125
       },
-      "byteLength": 6549,
-      "count": 42,
-      "path": "chunks/12/2019/1524.6c0d0d8a423bdce6.json"
+      "byteLength": 6725,
+      "count": 43,
+      "path": "chunks/12/2019/1524.9f628fd4b2d2f280.json"
     },
     "12/2019/1526": {
       "bounds": {
@@ -52649,9 +52715,9 @@
         "south": 36.80928470205938,
         "west": -2.548828125
       },
-      "byteLength": 1013,
-      "count": 6,
-      "path": "chunks/12/2019/1596.c3dd3453a428ac57.json"
+      "byteLength": 1178,
+      "count": 7,
+      "path": "chunks/12/2019/1596.4b26bff687b1c5be.json"
     },
     "12/2020/1203": {
       "bounds": {
@@ -53100,9 +53166,9 @@
         "south": 43.133061162406136,
         "west": -2.4609375
       },
-      "byteLength": 11025,
+      "byteLength": 11143,
       "count": 68,
-      "path": "chunks/12/2020/1502.c3a14aae0fd1abd3.json"
+      "path": "chunks/12/2020/1502.d89a1f846219ae30.json"
     },
     "12/2020/1503": {
       "bounds": {
@@ -53551,9 +53617,9 @@
         "south": 38.479394673276424,
         "west": -2.4609375
       },
-      "byteLength": 2208,
-      "count": 14,
-      "path": "chunks/12/2020/1572.679c7741309ee177.json"
+      "byteLength": 2363,
+      "count": 15,
+      "path": "chunks/12/2020/1572.4e3f185b58a28b6e.json"
     },
     "12/2020/1573": {
       "bounds": {
@@ -53672,9 +53738,9 @@
         "south": 36.80928470205938,
         "west": -2.4609375
       },
-      "byteLength": 11508,
-      "count": 74,
-      "path": "chunks/12/2020/1596.f7e1cfcf3f3a27c0.json"
+      "byteLength": 11683,
+      "count": 75,
+      "path": "chunks/12/2020/1596.d16f21f44a848fd3.json"
     },
     "12/2021/1259": {
       "bounds": {
@@ -53870,9 +53936,9 @@
         "south": 53.4357192066942,
         "west": -2.373046875
       },
-      "byteLength": 3934,
+      "byteLength": 3960,
       "count": 16,
-      "path": "chunks/12/2021/1325.dcdc39e584f54df9.json"
+      "path": "chunks/12/2021/1325.5d2f512869df3aac.json"
     },
     "12/2021/1326": {
       "bounds": {
@@ -54071,6 +54137,17 @@
       "byteLength": 367,
       "count": 1,
       "path": "chunks/12/2021/1367.cd4e9964a628ea58.json"
+    },
+    "12/2021/1369": {
+      "bounds": {
+        "east": -2.28515625,
+        "north": 51.124212757826875,
+        "south": 51.06901665960391,
+        "west": -2.373046875
+      },
+      "byteLength": 207,
+      "count": 1,
+      "path": "chunks/12/2021/1369.2e8a07380e5e1425.json"
     },
     "12/2021/1376": {
       "bounds": {
@@ -54829,7 +54906,7 @@
       },
       "byteLength": 52662,
       "count": 206,
-      "path": "chunks/12/2022/1325.e7463ee2d3a52aad.json"
+      "path": "chunks/12/2022/1325.bb9859f903238325.json"
     },
     "12/2022/1326": {
       "bounds": {
@@ -54904,9 +54981,9 @@
         "south": 53.01478324585923,
         "west": -2.28515625
       },
-      "byteLength": 947,
+      "byteLength": 1055,
       "count": 5,
-      "path": "chunks/12/2022/1333.3115788456c8ae43.json"
+      "path": "chunks/12/2022/1333.8b1e9e5d54cc9c89.json"
     },
     "12/2022/1334": {
       "bounds": {
@@ -55245,9 +55322,9 @@
         "south": 42.87596410238253,
         "west": -2.28515625
       },
-      "byteLength": 1430,
+      "byteLength": 1428,
       "count": 9,
-      "path": "chunks/12/2022/1506.8fb2941f85da3a1f.json"
+      "path": "chunks/12/2022/1506.00bd2929f087dcd4.json"
     },
     "12/2022/1507": {
       "bounds": {
@@ -56094,7 +56171,7 @@
       },
       "byteLength": 904,
       "count": 4,
-      "path": "chunks/12/2023/1343.c5afa237123d2edb.json"
+      "path": "chunks/12/2023/1343.9b9c618a5fcb8d4e.json"
     },
     "12/2023/1344": {
       "bounds": {
@@ -56367,9 +56444,9 @@
         "south": 42.61779143282346,
         "west": -2.197265625
       },
-      "byteLength": 1695,
-      "count": 10,
-      "path": "chunks/12/2023/1510.ff97f21bde4f40ea.json"
+      "byteLength": 2016,
+      "count": 12,
+      "path": "chunks/12/2023/1510.a0d6700b3a541526.json"
     },
     "12/2023/1511": {
       "bounds": {
@@ -57368,9 +57445,9 @@
         "south": 43.133061162406136,
         "west": -2.109375
       },
-      "byteLength": 9104,
-      "count": 58,
-      "path": "chunks/12/2024/1502.35182c585c2cb0c0.json"
+      "byteLength": 8950,
+      "count": 57,
+      "path": "chunks/12/2024/1502.9d78f8b4e2961c41.json"
     },
     "12/2024/1503": {
       "bounds": {
@@ -58039,9 +58116,9 @@
         "south": 54.92714186454644,
         "west": -2.021484375
       },
-      "byteLength": 718,
-      "count": 3,
-      "path": "chunks/12/2025/1296.21a1795632d90d25.json"
+      "byteLength": 524,
+      "count": 2,
+      "path": "chunks/12/2025/1296.7ffe7738f1e9e864.json"
     },
     "12/2025/1300": {
       "bounds": {
@@ -58380,9 +58457,9 @@
         "south": 51.67255514839676,
         "west": -2.021484375
       },
-      "byteLength": 1112,
-      "count": 4,
-      "path": "chunks/12/2025/1358.9afee07efcb22687.json"
+      "byteLength": 908,
+      "count": 3,
+      "path": "chunks/12/2025/1358.d08e1eb724b62223.json"
     },
     "12/2025/1363": {
       "bounds": {
@@ -60492,9 +60569,9 @@
         "south": 43.32517767999294,
         "west": -1.845703125
       },
-      "byteLength": 25030,
-      "count": 159,
-      "path": "chunks/12/2027/1499.648a396b3176e6a0.json"
+      "byteLength": 25184,
+      "count": 160,
+      "path": "chunks/12/2027/1499.28fa3c103ea574d3.json"
     },
     "12/2027/1500": {
       "bounds": {
@@ -60866,9 +60943,9 @@
         "south": 38.95940879245422,
         "west": -1.845703125
       },
-      "byteLength": 1906,
-      "count": 11,
-      "path": "chunks/12/2027/1565.f3c6869fe0e6f435.json"
+      "byteLength": 2061,
+      "count": 12,
+      "path": "chunks/12/2027/1565.81d409f14f84a6fd.json"
     },
     "12/2027/1569": {
       "bounds": {
@@ -60954,9 +61031,9 @@
         "south": 37.16031654673676,
         "west": -1.845703125
       },
-      "byteLength": 1258,
+      "byteLength": 1380,
       "count": 7,
-      "path": "chunks/12/2027/1591.7fb9084fa06e21dd.json"
+      "path": "chunks/12/2027/1591.3f69cf79bcf6adeb.json"
     },
     "12/2027/1592": {
       "bounds": {
@@ -62232,7 +62309,7 @@
       },
       "byteLength": 849,
       "count": 3,
-      "path": "chunks/12/2029/1325.88804061b0cc07d7.json"
+      "path": "chunks/12/2029/1325.b1140de10b81b980.json"
     },
     "12/2029/1328": {
       "bounds": {
@@ -62571,9 +62648,9 @@
         "south": 42.74701217318065,
         "west": -1.669921875
       },
-      "byteLength": 19734,
-      "count": 113,
-      "path": "chunks/12/2029/1508.0c444e81bfa128b1.json"
+      "byteLength": 20208,
+      "count": 116,
+      "path": "chunks/12/2029/1508.9502133175437819.json"
     },
     "12/2029/1509": {
       "bounds": {
@@ -63365,7 +63442,7 @@
       },
       "byteLength": 14436,
       "count": 57,
-      "path": "chunks/12/2030/1345.ee197f47608db22a.json"
+      "path": "chunks/12/2030/1345.3cdcea0c79da1848.json"
     },
     "12/2030/1346": {
       "bounds": {
@@ -63605,9 +63682,9 @@
         "south": 42.81152174509789,
         "west": -1.58203125
       },
-      "byteLength": 1132,
-      "count": 7,
-      "path": "chunks/12/2030/1507.04cc712af959627c.json"
+      "byteLength": 1297,
+      "count": 8,
+      "path": "chunks/12/2030/1507.11c8f60319e4dc79.json"
     },
     "12/2030/1508": {
       "bounds": {
@@ -64199,9 +64276,9 @@
         "south": 53.33087298301704,
         "west": -1.494140625
       },
-      "byteLength": 6634,
+      "byteLength": 6654,
       "count": 25,
-      "path": "chunks/12/2031/1327.26600cdf08740f86.json"
+      "path": "chunks/12/2031/1327.56d7898f462e68ae.json"
     },
     "12/2031/1329": {
       "bounds": {
@@ -64749,9 +64826,9 @@
         "south": 40.38002840251182,
         "west": -1.494140625
       },
-      "byteLength": 1224,
-      "count": 7,
-      "path": "chunks/12/2031/1544.53023e548bd66b6e.json"
+      "byteLength": 1379,
+      "count": 8,
+      "path": "chunks/12/2031/1544.f26fbb369ddf1c76.json"
     },
     "12/2031/1547": {
       "bounds": {
@@ -66355,9 +66432,9 @@
         "south": 42.5530802889558,
         "west": -1.318359375
       },
-      "byteLength": 2216,
-      "count": 14,
-      "path": "chunks/12/2033/1511.dabc24aca5bca2e8.json"
+      "byteLength": 2836,
+      "count": 18,
+      "path": "chunks/12/2033/1511.fef31dbca069fd99.json"
     },
     "12/2033/1513": {
       "bounds": {
@@ -66982,9 +67059,9 @@
         "south": 52.74959372674114,
         "west": -1.23046875
       },
-      "byteLength": 1507,
+      "byteLength": 1568,
       "count": 8,
-      "path": "chunks/12/2034/1338.5f32d5f3c36902bb.json"
+      "path": "chunks/12/2034/1338.50de7e183d3c09ba.json"
     },
     "12/2034/1339": {
       "bounds": {
@@ -67257,9 +67334,9 @@
         "south": 50.62507306341437,
         "west": -1.23046875
       },
-      "byteLength": 2337,
-      "count": 13,
-      "path": "chunks/12/2034/1377.c3d3188633a1d685.json"
+      "byteLength": 2492,
+      "count": 14,
+      "path": "chunks/12/2034/1377.76dc6d8a83083af8.json"
     },
     "12/2034/1378": {
       "bounds": {
@@ -67579,6 +67656,17 @@
       "byteLength": 360,
       "count": 2,
       "path": "chunks/12/2034/1576.d77cd2c722f0d2f1.json"
+    },
+    "12/2034/1577": {
+      "bounds": {
+        "east": -1.142578125,
+        "north": 38.2036553180715,
+        "south": 38.13455657705412,
+        "west": -1.23046875
+      },
+      "byteLength": 207,
+      "count": 1,
+      "path": "chunks/12/2034/1577.bd29b68ed85d498c.json"
     },
     "12/2034/1578": {
       "bounds": {
@@ -68038,9 +68126,9 @@
         "south": 50.73645513701065,
         "west": -1.142578125
       },
-      "byteLength": 2165,
-      "count": 11,
-      "path": "chunks/12/2035/1375.0a8834556ac632bb.json"
+      "byteLength": 1900,
+      "count": 10,
+      "path": "chunks/12/2035/1375.d6b3aab7118bc897.json"
     },
     "12/2035/1376": {
       "bounds": {
@@ -68467,9 +68555,9 @@
         "south": 37.92686760148134,
         "west": -1.142578125
       },
-      "byteLength": 14528,
-      "count": 72,
-      "path": "chunks/12/2035/1580.527171cba791a643.json"
+      "byteLength": 15458,
+      "count": 78,
+      "path": "chunks/12/2035/1580.ad0e7db2046c6b94.json"
     },
     "12/2035/1581": {
       "bounds": {
@@ -69325,9 +69413,9 @@
         "south": 37.579412513438385,
         "west": -1.0546875
       },
-      "byteLength": 7483,
-      "count": 47,
-      "path": "chunks/12/2036/1585.bd15611eaaa00c71.json"
+      "byteLength": 7633,
+      "count": 48,
+      "path": "chunks/12/2036/1585.7c2753d7482fac52.json"
     },
     "12/2037/1173": {
       "bounds": {
@@ -69611,9 +69699,9 @@
         "south": 50.73645513701065,
         "west": -0.966796875
       },
-      "byteLength": 669,
-      "count": 4,
-      "path": "chunks/12/2037/1375.a28bfaa6df7ba153.json"
+      "byteLength": 824,
+      "count": 5,
+      "path": "chunks/12/2037/1375.31d6d21c2ba26359.json"
     },
     "12/2037/1506": {
       "bounds": {
@@ -69732,9 +69820,9 @@
         "south": 41.57436130598913,
         "west": -0.966796875
       },
-      "byteLength": 31042,
+      "byteLength": 31040,
       "count": 167,
-      "path": "chunks/12/2037/1526.81c14f9f3cf0af1b.json"
+      "path": "chunks/12/2037/1526.0cccb5bdbafc1f18.json"
     },
     "12/2037/1527": {
       "bounds": {
@@ -70678,9 +70766,9 @@
         "south": 40.044437584608566,
         "west": -0.87890625
       },
-      "byteLength": 1453,
+      "byteLength": 1466,
       "count": 9,
-      "path": "chunks/12/2038/1549.f91c895747a30e51.json"
+      "path": "chunks/12/2038/1549.7eeae2c27cc74af2.json"
     },
     "12/2038/1550": {
       "bounds": {
@@ -71932,9 +72020,9 @@
         "south": 52.643063436658906,
         "west": -0.703125
       },
-      "byteLength": 399,
-      "count": 2,
-      "path": "chunks/12/2040/1340.5ccd8bd69b4bb8a4.json"
+      "byteLength": 554,
+      "count": 3,
+      "path": "chunks/12/2040/1340.d62dcda1f8354b99.json"
     },
     "12/2040/1341": {
       "bounds": {
@@ -73265,7 +73353,7 @@
       },
       "byteLength": 2686,
       "count": 17,
-      "path": "chunks/12/2041/1551.c579cbc87025a933.json"
+      "path": "chunks/12/2041/1551.6d1ed6bae13ece5a.json"
     },
     "12/2041/1552": {
       "bounds": {
@@ -73307,9 +73395,9 @@
         "south": 39.6395375643667,
         "west": -0.615234375
       },
-      "byteLength": 1439,
+      "byteLength": 1440,
       "count": 9,
-      "path": "chunks/12/2041/1555.3fde7cce32df7a3a.json"
+      "path": "chunks/12/2041/1555.740ac93860301e66.json"
     },
     "12/2041/1556": {
       "bounds": {
@@ -74429,9 +74517,9 @@
         "south": 38.27268853598097,
         "west": -0.52734375
       },
-      "byteLength": 2217,
-      "count": 13,
-      "path": "chunks/12/2042/1575.c53f899fae25fa92.json"
+      "byteLength": 2020,
+      "count": 12,
+      "path": "chunks/12/2042/1575.cbc1c12788c64a59.json"
     },
     "12/2042/1576": {
       "bounds": {
@@ -75166,9 +75254,9 @@
         "south": 39.43619299931408,
         "west": -0.439453125
       },
-      "byteLength": 210426,
-      "count": 1006,
-      "path": "chunks/12/2043/1558.c7d94666592814a1.json"
+      "byteLength": 210581,
+      "count": 1007,
+      "path": "chunks/12/2043/1558.1473f76d1d5bec11.json"
     },
     "12/2043/1559": {
       "bounds": {
@@ -75331,9 +75419,9 @@
         "south": 38.34165619279593,
         "west": -0.439453125
       },
-      "byteLength": 1791,
+      "byteLength": 1875,
       "count": 10,
-      "path": "chunks/12/2043/1574.a23259f659502b04.json"
+      "path": "chunks/12/2043/1574.67aba02dce61a517.json"
     },
     "12/2044/1310": {
       "bounds": {
@@ -75762,7 +75850,7 @@
       },
       "byteLength": 1287,
       "count": 8,
-      "path": "chunks/12/2044/1512.6be3479e634acff9.json"
+      "path": "chunks/12/2044/1512.9926e775c2429d44.json"
     },
     "12/2044/1513": {
       "bounds": {
@@ -76321,9 +76409,9 @@
         "south": 51.944264879028765,
         "west": -0.263671875
       },
-      "byteLength": 997,
-      "count": 4,
-      "path": "chunks/12/2045/1353.334573558c7b2b05.json"
+      "byteLength": 843,
+      "count": 3,
+      "path": "chunks/12/2045/1353.3b90b403c45cc58a.json"
     },
     "12/2045/1354": {
       "bounds": {
@@ -76409,9 +76497,9 @@
         "south": 51.50874245880333,
         "west": -0.263671875
       },
-      "byteLength": 18202,
+      "byteLength": 18213,
       "count": 90,
-      "path": "chunks/12/2045/1361.a601bf7720f18541.json"
+      "path": "chunks/12/2045/1361.e88e3c6c59606ea7.json"
     },
     "12/2045/1362": {
       "bounds": {
@@ -76873,7 +76961,7 @@
       },
       "byteLength": 2150,
       "count": 13,
-      "path": "chunks/12/2045/1562.bf1736c91d019d77.json"
+      "path": "chunks/12/2045/1562.64d4fcefe76f14d5.json"
     },
     "12/2045/1563": {
       "bounds": {
@@ -77179,9 +77267,9 @@
         "south": 51.50874245880333,
         "west": -0.17578125
       },
-      "byteLength": 79108,
-      "count": 383,
-      "path": "chunks/12/2046/1361.824a16a83634aae0.json"
+      "byteLength": 79285,
+      "count": 384,
+      "path": "chunks/12/2046/1361.819ead532e4d2a50.json"
     },
     "12/2046/1362": {
       "bounds": {
@@ -77916,9 +78004,9 @@
         "south": 51.50874245880333,
         "west": -0.087890625
       },
-      "byteLength": 82094,
+      "byteLength": 82241,
       "count": 424,
-      "path": "chunks/12/2047/1361.85de2b4b74cf05cb.json"
+      "path": "chunks/12/2047/1361.432d409f98d86312.json"
     },
     "12/2047/1362": {
       "bounds": {
@@ -77927,9 +78015,9 @@
         "south": 51.45400691005982,
         "west": -0.087890625
       },
-      "byteLength": 25244,
-      "count": 124,
-      "path": "chunks/12/2047/1362.7438afc05f01f281.json"
+      "byteLength": 25598,
+      "count": 125,
+      "path": "chunks/12/2047/1362.6e38de1690c0ad85.json"
     },
     "12/2047/1363": {
       "bounds": {
@@ -79469,7 +79557,7 @@
       },
       "byteLength": 509,
       "count": 3,
-      "path": "chunks/12/2049/1569.9c1d03d73a31bac3.json"
+      "path": "chunks/12/2049/1569.a2833e27979f793c.json"
     },
     "12/2049/1570": {
       "bounds": {
@@ -79929,9 +80017,9 @@
         "south": 40.91351257612757,
         "west": 0.17578125
       },
-      "byteLength": 874,
-      "count": 5,
-      "path": "chunks/12/2050/1536.28d5cd6e56cb2c72.json"
+      "byteLength": 1181,
+      "count": 7,
+      "path": "chunks/12/2050/1536.52022e164abea890.json"
     },
     "12/2050/1537": {
       "bounds": {
@@ -80809,9 +80897,9 @@
         "south": 40.847060356071225,
         "west": 0.3515625
       },
-      "byteLength": 349,
-      "count": 2,
-      "path": "chunks/12/2052/1537.cd41849472ab087b.json"
+      "byteLength": 502,
+      "count": 3,
+      "path": "chunks/12/2052/1537.7862646eaa48cd16.json"
     },
     "12/2052/1538": {
       "bounds": {
@@ -81095,9 +81183,9 @@
         "south": 42.48830197960226,
         "west": 0.439453125
       },
-      "byteLength": 2841,
+      "byteLength": 2842,
       "count": 18,
-      "path": "chunks/12/2053/1512.ea037c108a1c932d.json"
+      "path": "chunks/12/2053/1512.11c20701cf7f2866.json"
     },
     "12/2053/1513": {
       "bounds": {
@@ -81942,9 +82030,9 @@
         "south": 41.70572851523752,
         "west": 0.615234375
       },
-      "byteLength": 380,
-      "count": 2,
-      "path": "chunks/12/2055/1524.c0ed8e26da605fd2.json"
+      "byteLength": 534,
+      "count": 3,
+      "path": "chunks/12/2055/1524.36399ec3963f3396.json"
     },
     "12/2055/1525": {
       "bounds": {
@@ -82165,17 +82253,6 @@
       "byteLength": 462,
       "count": 2,
       "path": "chunks/12/2056/1361.3b22daf61da2579b.json"
-    },
-    "12/2056/1363": {
-      "bounds": {
-        "east": 0.791015625,
-        "north": 51.45400691005982,
-        "south": 51.39920565355378,
-        "west": 0.703125
-      },
-      "byteLength": 203,
-      "count": 1,
-      "path": "chunks/12/2056/1363.639dad3bc807871d.json"
     },
     "12/2056/1364": {
       "bounds": {
@@ -83882,6 +83959,17 @@
       "count": 3,
       "path": "chunks/12/2060/1518.dcd109b5a1ecf684.json"
     },
+    "12/2060/1521": {
+      "bounds": {
+        "east": 1.142578125,
+        "north": 41.96765920367817,
+        "south": 41.902277040963696,
+        "west": 1.0546875
+      },
+      "byteLength": 206,
+      "count": 1,
+      "path": "chunks/12/2060/1521.f9fea8c2c54334f9.json"
+    },
     "12/2060/1522": {
       "bounds": {
         "east": 1.142578125,
@@ -84439,9 +84527,9 @@
         "south": 51.944264879028765,
         "west": 1.23046875
       },
-      "byteLength": 603,
-      "count": 3,
-      "path": "chunks/12/2062/1353.07113ae481a82f08.json"
+      "byteLength": 432,
+      "count": 2,
+      "path": "chunks/12/2062/1353.92df80bee597b0ad.json"
     },
     "12/2062/1354": {
       "bounds": {
@@ -85352,9 +85440,9 @@
         "south": 41.17865397233169,
         "west": 1.40625
       },
-      "byteLength": 841,
-      "count": 5,
-      "path": "chunks/12/2064/1532.6ece2dd79b4fb3ed.json"
+      "byteLength": 995,
+      "count": 6,
+      "path": "chunks/12/2064/1532.5f41cca26c8e4956.json"
     },
     "12/2064/1533": {
       "bounds": {
@@ -85682,9 +85770,9 @@
         "south": 41.17865397233169,
         "west": 1.494140625
       },
-      "byteLength": 13285,
-      "count": 85,
-      "path": "chunks/12/2065/1532.fb3cfb5c9a06801e.json"
+      "byteLength": 13439,
+      "count": 86,
+      "path": "chunks/12/2065/1532.460652e1e3a8df48.json"
     },
     "12/2065/1533": {
       "bounds": {
@@ -86771,9 +86859,9 @@
         "south": 41.64007838467891,
         "west": 1.93359375
       },
-      "byteLength": 360,
+      "byteLength": 362,
       "count": 2,
-      "path": "chunks/12/2070/1525.416e07fa72c9dce8.json"
+      "path": "chunks/12/2070/1525.8d9f4132a0947aeb.json"
     },
     "12/2070/1526": {
       "bounds": {
@@ -86793,9 +86881,9 @@
         "south": 41.50857729743934,
         "west": 1.93359375
       },
-      "byteLength": 12075,
-      "count": 69,
-      "path": "chunks/12/2070/1527.936456e2a9e8a121.json"
+      "byteLength": 12397,
+      "count": 71,
+      "path": "chunks/12/2070/1527.154a88d3f77e88ca.json"
     },
     "12/2070/1528": {
       "bounds": {
@@ -87002,9 +87090,9 @@
         "south": 41.37680856570235,
         "west": 2.021484375
       },
-      "byteLength": 34876,
-      "count": 184,
-      "path": "chunks/12/2071/1529.ac601fbd8d03a473.json"
+      "byteLength": 35183,
+      "count": 186,
+      "path": "chunks/12/2071/1529.7c82afc37fc23f9d.json"
     },
     "12/2071/1530": {
       "bounds": {
@@ -87167,9 +87255,9 @@
         "south": 41.50857729743934,
         "west": 2.109375
       },
-      "byteLength": 13647,
-      "count": 88,
-      "path": "chunks/12/2072/1527.6c0508613e5869a1.json"
+      "byteLength": 13494,
+      "count": 87,
+      "path": "chunks/12/2072/1527.eb379091dcf72dc6.json"
     },
     "12/2072/1528": {
       "bounds": {
@@ -87178,9 +87266,9 @@
         "south": 41.44272637767211,
         "west": 2.109375
       },
-      "byteLength": 52217,
-      "count": 284,
-      "path": "chunks/12/2072/1528.fedbbfcd0303d954.json"
+      "byteLength": 52535,
+      "count": 286,
+      "path": "chunks/12/2072/1528.402dda959b9982ae.json"
     },
     "12/2072/1529": {
       "bounds": {
@@ -87189,9 +87277,9 @@
         "south": 41.37680856570235,
         "west": 2.109375
       },
-      "byteLength": 358269,
-      "count": 1700,
-      "path": "chunks/12/2072/1529.a596cbd563c98daf.json"
+      "byteLength": 359119,
+      "count": 1704,
+      "path": "chunks/12/2072/1529.a16afaf15229e705.json"
     },
     "12/2072/1530": {
       "bounds": {
@@ -87200,9 +87288,9 @@
         "south": 41.310823880918186,
         "west": 2.109375
       },
-      "byteLength": 97201,
-      "count": 474,
-      "path": "chunks/12/2072/1530.97c3bd890b3a6bcd.json"
+      "byteLength": 97601,
+      "count": 476,
+      "path": "chunks/12/2072/1530.49850e1c1a3cc791.json"
     },
     "12/2072/1531": {
       "bounds": {
@@ -87277,9 +87365,9 @@
         "south": 42.03297433244139,
         "west": 2.197265625
       },
-      "byteLength": 2432,
+      "byteLength": 2431,
       "count": 15,
-      "path": "chunks/12/2073/1519.7267f52a66d4b587.json"
+      "path": "chunks/12/2073/1519.153e374a4a9bfe47.json"
     },
     "12/2073/1520": {
       "bounds": {
@@ -87288,9 +87376,9 @@
         "south": 41.96765920367817,
         "west": 2.197265625
       },
-      "byteLength": 1464,
-      "count": 9,
-      "path": "chunks/12/2073/1520.9a6fb3219492bc48.json"
+      "byteLength": 2446,
+      "count": 15,
+      "path": "chunks/12/2073/1520.1593fbbeede8f768.json"
     },
     "12/2073/1521": {
       "bounds": {
@@ -87541,9 +87629,9 @@
         "south": 41.50857729743934,
         "west": 2.28515625
       },
-      "byteLength": 6078,
-      "count": 38,
-      "path": "chunks/12/2074/1527.8987351b1b6f7d28.json"
+      "byteLength": 6242,
+      "count": 39,
+      "path": "chunks/12/2074/1527.ff55761f79f3b229.json"
     },
     "12/2074/1528": {
       "bounds": {
@@ -87717,9 +87805,9 @@
         "south": 41.50857729743934,
         "west": 2.373046875
       },
-      "byteLength": 20697,
-      "count": 129,
-      "path": "chunks/12/2075/1527.f79681b65fc44f00.json"
+      "byteLength": 20850,
+      "count": 130,
+      "path": "chunks/12/2075/1527.9c959d1bdf32f1b3.json"
     },
     "12/2075/1528": {
       "bounds": {
@@ -88289,9 +88377,9 @@
         "south": 39.57182223734374,
         "west": 2.63671875
       },
-      "byteLength": 20571,
-      "count": 98,
-      "path": "chunks/12/2078/1556.1414565c1563b314.json"
+      "byteLength": 20718,
+      "count": 99,
+      "path": "chunks/12/2078/1556.e1c878d48b52a8a8.json"
     },
     "12/2078/1557": {
       "bounds": {
@@ -89972,9 +90060,9 @@
         "south": 40.044437584608566,
         "west": 43.9453125
       },
-      "byteLength": 668,
-      "count": 4,
-      "path": "chunks/12/2548/1549.02e2a3bb1e248e62.json"
+      "byteLength": 1000,
+      "count": 6,
+      "path": "chunks/12/2548/1549.f32643e0882188c5.json"
     },
     "12/2549/1534": {
       "bounds": {
@@ -90346,9 +90434,9 @@
         "south": 40.780541431860314,
         "west": 44.296875
       },
-      "byteLength": 361,
-      "count": 2,
-      "path": "chunks/12/2552/1538.7d4eb44a87f6a5dc.json"
+      "byteLength": 668,
+      "count": 4,
+      "path": "chunks/12/2552/1538.a85ed5d5029736ae.json"
     },
     "12/2552/1541": {
       "bounds": {
@@ -90489,9 +90577,9 @@
         "south": 40.780541431860314,
         "west": 44.384765625
       },
-      "byteLength": 1754,
-      "count": 11,
-      "path": "chunks/12/2553/1538.210e00b6b50977b6.json"
+      "byteLength": 1908,
+      "count": 12,
+      "path": "chunks/12/2553/1538.fd95fd9c7830397c.json"
     },
     "12/2553/1539": {
       "bounds": {
@@ -90566,9 +90654,9 @@
         "south": 40.11168866559596,
         "west": 44.384765625
       },
-      "byteLength": 11897,
-      "count": 76,
-      "path": "chunks/12/2553/1548.b4aced48378b3ac7.json"
+      "byteLength": 12056,
+      "count": 77,
+      "path": "chunks/12/2553/1548.686d208fe3c6bd05.json"
     },
     "12/2553/1549": {
       "bounds": {
@@ -90610,9 +90698,9 @@
         "south": 40.780541431860314,
         "west": 44.47265625
       },
-      "byteLength": 10225,
-      "count": 65,
-      "path": "chunks/12/2554/1538.57309d7874056685.json"
+      "byteLength": 10534,
+      "count": 67,
+      "path": "chunks/12/2554/1538.6bb36add9d293ea8.json"
     },
     "12/2554/1539": {
       "bounds": {
@@ -90698,9 +90786,9 @@
         "south": 40.17887331434695,
         "west": 44.47265625
       },
-      "byteLength": 90394,
+      "byteLength": 90392,
       "count": 569,
-      "path": "chunks/12/2554/1547.b8902c418f02c5da.json"
+      "path": "chunks/12/2554/1547.3db6764b09cd0987.json"
     },
     "12/2554/1548": {
       "bounds": {
@@ -90731,9 +90819,9 @@
         "south": 39.97712009843962,
         "west": 44.47265625
       },
-      "byteLength": 515,
-      "count": 3,
-      "path": "chunks/12/2554/1550.d692717380981e05.json"
+      "byteLength": 824,
+      "count": 5,
+      "path": "chunks/12/2554/1550.05315e57ffda300e.json"
     },
     "12/2554/1551": {
       "bounds": {
@@ -91358,9 +91446,9 @@
         "south": 40.71395582628603,
         "west": 44.82421875
       },
-      "byteLength": 10990,
-      "count": 70,
-      "path": "chunks/12/2558/1539.467cecf3e87b64e5.json"
+      "byteLength": 11145,
+      "count": 71,
+      "path": "chunks/12/2558/1539.326b40ed94efdd9a.json"
     },
     "12/2558/1540": {
       "bounds": {
@@ -100346,28 +100434,28 @@
                 40.71972
               ],
               [
-                45.40649,
-                40.69821
+                45.39757,
+                40.66528
               ],
               [
-                45.38774,
-                40.68574
+                45.5143,
+                40.68012
               ],
               [
-                45.37676,
-                40.65786
+                45.56477,
+                40.65981
               ],
               [
-                45.40696,
-                40.63378
+                45.56065,
+                40.62229
               ],
               [
-                45.40178,
-                40.6164
+                45.51945,
+                40.58867
               ],
               [
-                45.46969,
-                40.58289
+                45.45475,
+                40.56933
               ],
               [
                 45.44839,
@@ -100753,10 +100841,10 @@
     ],
     "label": "UK, Ireland, Spain and Armenia"
   },
-  "pointIndexPath": "indexes/point-index.513bc978e4784ea0.json",
-  "recordCount": 68886,
-  "refreshedAt": "2026-11-21T05:13:27.961Z",
-  "releaseId": "sha256-13876960eb8e381b3ffeb5b9c2bad083afc3f3e5ea76fb9e1fc24ff96f40bafc",
+  "pointIndexPath": "indexes/point-index.d03d5a955ffaf559.json",
+  "recordCount": 69006,
+  "refreshedAt": "2026-12-02T18:36:17.705Z",
+  "releaseId": "sha256-55c81ea740efa5872308a660943d10194f047229a3745b93e3efa77cdd50b9c7",
   "schemaVersion": 2,
   "sources": [
     {
@@ -100765,12 +100853,12 @@
       "label": "OpenStreetMap",
       "licenceName": "Open Database Licence 1.0",
       "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "recordCount": 68886,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "recordCount": 69006,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de"
     }
   ],
-  "chunkCount": 8451,
+  "chunkCount": 8459,
   "discarded": {
     "relation": 0,
     "way": 0
@@ -100881,23 +100969,23 @@
     ]
   },
   "generatedAssets": {
-    "cyclingPoiDataBytes": 16692788,
-    "fileCount": 8453,
-    "largestAssetBytes": 2563739,
-    "manifestBytes": 1702266,
-    "maximumInitialCompressedBytes": 82281,
-    "pointIndexBytes": 2563739
+    "cyclingPoiDataBytes": 16719677,
+    "fileCount": 8461,
+    "largestAssetBytes": 2568291,
+    "manifestBytes": 1703848,
+    "maximumInitialCompressedBytes": 82545,
+    "pointIndexBytes": 2568291
   },
   "geometryCounts": {
-    "node": 66684,
+    "node": 66796,
     "relation": 32,
-    "way": 2646
+    "way": 2654
   },
   "inputs": [
     {
       "categoryCounts": {
-        "shop": 247,
-        "repair": 299,
+        "shop": 246,
+        "repair": 301,
         "hire": 212,
         "water": 757
       },
@@ -100906,24 +100994,24 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 69.8,
+      "elapsedSeconds": 78.6,
       "geometryCounts": {
-        "node": 1009,
+        "node": 1010,
         "relation": 3,
         "way": 384
       },
       "id": "scotland",
       "label": "Scotland",
-      "pbfSha256": "f1da1f7b0edd9a4dc23ced265fd7774ed004916b3df3aac8d57cc4c2c1af3e38",
-      "retrievedAt": "2026-11-21T04:34:01.951Z",
-      "peakRssBytes": 517390336,
-      "recordCount": 1396,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "8022f11e71f0437b4b046f9a59cee7c33eae5bae5b407344acad89c3ab147ef4",
+      "retrievedAt": "2026-12-02T17:00:25.702Z",
+      "peakRssBytes": 399618048,
+      "recordCount": 1397,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/scotland-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/scotland/scotland-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:31:53.448Z",
-      "publishedAt": "2026-11-21T00:33:19.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/scotland/scotland-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:27.465Z",
+      "publishedAt": "2026-12-02T01:06:27.000Z"
     },
     {
       "categoryCounts": {
@@ -100937,7 +101025,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2,
+      "elapsedSeconds": 2.1,
       "geometryCounts": {
         "node": 30,
         "relation": 0,
@@ -100945,16 +101033,16 @@
       },
       "id": "bedfordshire",
       "label": "Bedfordshire",
-      "pbfSha256": "43a844bbfedf9669b2d381c0623698322a17ffd97e9e3c4de0ff3f80c15a12b6",
-      "retrievedAt": "2026-11-21T04:45:19.371Z",
-      "peakRssBytes": 516030464,
+      "pbfSha256": "208f114dd10b703b95b8e5a8b8fb2dfafece666a46ee1a2af68ade85b54b2392",
+      "retrievedAt": "2026-12-02T17:03:12.953Z",
+      "peakRssBytes": 393842688,
       "recordCount": 35,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bedfordshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bedfordshire/bedfordshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:31:54.691Z",
-      "publishedAt": "2026-11-21T00:33:48.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bedfordshire/bedfordshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:29.156Z",
+      "publishedAt": "2026-12-02T01:06:00.000Z"
     },
     {
       "categoryCounts": {
@@ -100968,7 +101056,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.8,
+      "elapsedSeconds": 3,
       "geometryCounts": {
         "node": 62,
         "relation": 0,
@@ -100976,16 +101064,16 @@
       },
       "id": "berkshire",
       "label": "Berkshire",
-      "pbfSha256": "ca9a561d9205fd7bf6b1603ed534a3c678f5bd17277db4c8d04a8ae4424007de",
-      "retrievedAt": "2026-11-21T04:45:25.388Z",
-      "peakRssBytes": 516440064,
+      "pbfSha256": "ce27e3697d3ed70dac7d2734a001500d8018a1d319000df88054a4a38dc87b2e",
+      "retrievedAt": "2026-12-02T17:03:52.829Z",
+      "peakRssBytes": 392097792,
       "recordCount": 74,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/berkshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/berkshire/berkshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:31:55.981Z",
-      "publishedAt": "2026-11-21T00:34:36.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/berkshire/berkshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:30.922Z",
+      "publishedAt": "2026-12-02T01:04:30.000Z"
     },
     {
       "categoryCounts": {
@@ -100999,7 +101087,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 1.7,
+      "elapsedSeconds": 1.9,
       "geometryCounts": {
         "node": 38,
         "relation": 0,
@@ -101007,16 +101095,16 @@
       },
       "id": "bristol",
       "label": "Bristol",
-      "pbfSha256": "eec4559748f73c0aecc36a87f14d3d38b7c905280611c21fb9dfd405ab7598d8",
-      "retrievedAt": "2026-11-21T04:45:33.716Z",
-      "peakRssBytes": 516046848,
+      "pbfSha256": "95809744c0be6e73c827d4e70b13da72d58e0584cc2246405c1d4486cd3c2f44",
+      "retrievedAt": "2026-12-02T17:04:31.933Z",
+      "peakRssBytes": 393740288,
       "recordCount": 82,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bristol-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:31:57.198Z",
-      "publishedAt": "2026-11-21T00:34:36.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:32.599Z",
+      "publishedAt": "2026-12-02T01:06:15.000Z"
     },
     {
       "categoryCounts": {
@@ -101030,7 +101118,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.8,
+      "elapsedSeconds": 3.1,
       "geometryCounts": {
         "node": 78,
         "relation": 0,
@@ -101038,16 +101126,16 @@
       },
       "id": "buckinghamshire",
       "label": "Buckinghamshire",
-      "pbfSha256": "2a6b2bdf6cde8160fec1fd345e16174fecb54d48caca74b815b2bf8049ded3f8",
-      "retrievedAt": "2026-11-21T04:45:42.766Z",
-      "peakRssBytes": 516767744,
+      "pbfSha256": "d3b9702181970b3a5066d516d3a49f017899202b8cb54ace84a9cca309baed43",
+      "retrievedAt": "2026-12-02T17:05:02.904Z",
+      "peakRssBytes": 395022336,
       "recordCount": 84,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/buckinghamshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/buckinghamshire/buckinghamshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:31:58.482Z",
-      "publishedAt": "2026-11-21T00:34:18.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/buckinghamshire/buckinghamshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:34.478Z",
+      "publishedAt": "2026-12-02T01:05:32.000Z"
     },
     {
       "categoryCounts": {
@@ -101061,7 +101149,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.3,
+      "elapsedSeconds": 4.7,
       "geometryCounts": {
         "node": 141,
         "relation": 0,
@@ -101069,16 +101157,16 @@
       },
       "id": "cambridgeshire",
       "label": "Cambridgeshire",
-      "pbfSha256": "17a689e3b4fda282e993f424fa42ef86dcb55abf058b0419d04278f1a6551ea3",
-      "retrievedAt": "2026-11-21T04:45:51.462Z",
-      "peakRssBytes": 518569984,
+      "pbfSha256": "b043eeaf00b8917203c0a5762d4c7e3d3ef7683ea6bf91207e4fbb54c3c69550",
+      "retrievedAt": "2026-12-02T17:05:47.971Z",
+      "peakRssBytes": 392704000,
       "recordCount": 166,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cambridgeshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cambridgeshire/cambridgeshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:31:59.837Z",
-      "publishedAt": "2026-11-21T00:34:08.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cambridgeshire/cambridgeshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:36.302Z",
+      "publishedAt": "2026-12-02T01:05:43.000Z"
     },
     {
       "categoryCounts": {
@@ -101092,7 +101180,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.9,
+      "elapsedSeconds": 5.5,
       "geometryCounts": {
         "node": 74,
         "relation": 0,
@@ -101100,16 +101188,16 @@
       },
       "id": "cheshire",
       "label": "Cheshire",
-      "pbfSha256": "7e1a7fba233c4966da26d39f77eb1229d54f13c6aca7cdab202928eae4fde7e6",
-      "retrievedAt": "2026-11-21T04:46:37.945Z",
-      "peakRssBytes": 521093120,
+      "pbfSha256": "ad01e56c39cb6cc2a669d402bac734fc58b80e731f48fb779b0ada65e235a7fa",
+      "retrievedAt": "2026-12-02T17:06:42.833Z",
+      "peakRssBytes": 397967360,
       "recordCount": 88,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cheshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cheshire/cheshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:02.146Z",
-      "publishedAt": "2026-11-21T00:34:11.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cheshire/cheshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:38.078Z",
+      "publishedAt": "2026-12-02T01:05:39.000Z"
     },
     {
       "categoryCounts": {
@@ -101123,7 +101211,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.7,
+      "elapsedSeconds": 5.4,
       "geometryCounts": {
         "node": 146,
         "relation": 0,
@@ -101131,16 +101219,16 @@
       },
       "id": "cornwall",
       "label": "Cornwall",
-      "pbfSha256": "e29fa8384f7c50148a1c4396d21bf427a62e24d21f146a47e98f8e4e684be785",
-      "retrievedAt": "2026-11-21T04:47:01.149Z",
-      "peakRssBytes": 518684672,
+      "pbfSha256": "eccd72ec68e8ed465252f514cebc257ad5d84aaacc74f8479b1727748c3afd9e",
+      "retrievedAt": "2026-12-02T17:07:30.263Z",
+      "peakRssBytes": 394133504,
       "recordCount": 188,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cornwall-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cornwall/cornwall-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:03.401Z",
-      "publishedAt": "2026-11-21T00:34:40.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cornwall/cornwall-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:39.855Z",
+      "publishedAt": "2026-12-02T01:05:18.000Z"
     },
     {
       "categoryCounts": {
@@ -101154,24 +101242,24 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6.4,
+      "elapsedSeconds": 7.3,
       "geometryCounts": {
-        "node": 102,
+        "node": 101,
         "relation": 0,
-        "way": 34
+        "way": 35
       },
       "id": "cumbria",
       "label": "Cumbria",
-      "pbfSha256": "2c6210874d709b31de15dc97c4f52616512118ded9a9e4cae69059d797ca3f7a",
-      "retrievedAt": "2026-11-21T04:47:19.225Z",
-      "peakRssBytes": 516489216,
+      "pbfSha256": "b687c0a7fc514c5fe859bdf99159aef169f73e87ffb446c7ff811f95d8297744",
+      "retrievedAt": "2026-12-02T17:08:47.623Z",
+      "peakRssBytes": 393318400,
       "recordCount": 136,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cumbria-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cumbria/cumbria-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:04.693Z",
-      "publishedAt": "2026-11-21T00:33:59.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/cumbria/cumbria-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:41.626Z",
+      "publishedAt": "2026-12-02T01:06:04.000Z"
     },
     {
       "categoryCounts": {
@@ -101185,7 +101273,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.5,
+      "elapsedSeconds": 6,
       "geometryCounts": {
         "node": 109,
         "relation": 0,
@@ -101193,16 +101281,16 @@
       },
       "id": "derbyshire",
       "label": "Derbyshire",
-      "pbfSha256": "67dbeeb599f29aca439bfaa175d5eac12f62dc5b08512dd875f5f12624b25cd0",
-      "retrievedAt": "2026-11-21T04:47:42.477Z",
-      "peakRssBytes": 519389184,
+      "pbfSha256": "dc5bd647997e2779284a236ec4a20889422d2e163213cd1e43128961cb894415",
+      "retrievedAt": "2026-12-02T17:11:02.334Z",
+      "peakRssBytes": 397746176,
       "recordCount": 138,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/derbyshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/derbyshire/derbyshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:05.978Z",
-      "publishedAt": "2026-11-21T00:34:12.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/derbyshire/derbyshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:43.431Z",
+      "publishedAt": "2026-12-02T01:05:07.000Z"
     },
     {
       "categoryCounts": {
@@ -101216,7 +101304,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 7.6,
+      "elapsedSeconds": 8.4,
       "geometryCounts": {
         "node": 222,
         "relation": 0,
@@ -101224,16 +101312,16 @@
       },
       "id": "devon",
       "label": "Devon",
-      "pbfSha256": "f4bd2090ca7b549463d86c14b10e0bf163682b785c2b59906ed143974981d4d6",
-      "retrievedAt": "2026-11-21T04:48:06.002Z",
-      "peakRssBytes": 519782400,
+      "pbfSha256": "acf8d53334d2dd14802a3526a72277ee5eca67bd9246a833b1ce1b7a649e5f6e",
+      "retrievedAt": "2026-12-02T17:12:15.570Z",
+      "peakRssBytes": 397348864,
       "recordCount": 262,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/devon-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/devon/devon-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:07.188Z",
-      "publishedAt": "2026-11-21T00:34:35.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/devon/devon-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:45.165Z",
+      "publishedAt": "2026-12-02T01:05:10.000Z"
     },
     {
       "categoryCounts": {
@@ -101247,7 +101335,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.6,
+      "elapsedSeconds": 6.3,
       "geometryCounts": {
         "node": 575,
         "relation": 1,
@@ -101255,16 +101343,16 @@
       },
       "id": "dorset",
       "label": "Dorset",
-      "pbfSha256": "e09acba9e03dd4497a2c0d2f37d41cb43dc941b4afb5ccfd55a54a06f84f75c2",
-      "retrievedAt": "2026-11-21T04:48:34.203Z",
-      "peakRssBytes": 517111808,
+      "pbfSha256": "a6bdd188245b6f16712a7bbb55b1db99662496570d03ffb1c6fd124253828d40",
+      "retrievedAt": "2026-12-02T17:13:12.817Z",
+      "peakRssBytes": 396226560,
       "recordCount": 609,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/dorset-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/dorset/dorset-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:08.466Z",
-      "publishedAt": "2026-11-21T00:33:52.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/dorset/dorset-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:46.930Z",
+      "publishedAt": "2026-12-02T01:04:22.000Z"
     },
     {
       "categoryCounts": {
@@ -101278,7 +101366,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.9,
+      "elapsedSeconds": 3.2,
       "geometryCounts": {
         "node": 35,
         "relation": 0,
@@ -101286,16 +101374,16 @@
       },
       "id": "durham",
       "label": "Durham",
-      "pbfSha256": "f40eb6936b2300582c6e0758fe7a889258150c9f30522a9b38e0e69f4ec26c61",
-      "retrievedAt": "2026-11-21T04:48:48.796Z",
-      "peakRssBytes": 521863168,
+      "pbfSha256": "a01321e8e358232ecdf6c5e0963dd80dbe51eb671865671dec77c9c46b94ab05",
+      "retrievedAt": "2026-12-02T17:13:46.409Z",
+      "peakRssBytes": 395096064,
       "recordCount": 45,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/durham-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/durham/durham-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:09.669Z",
-      "publishedAt": "2026-11-21T00:33:46.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/durham/durham-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:48.666Z",
+      "publishedAt": "2026-12-02T01:06:08.000Z"
     },
     {
       "categoryCounts": {
@@ -101309,7 +101397,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.8,
+      "elapsedSeconds": 3.1,
       "geometryCounts": {
         "node": 59,
         "relation": 0,
@@ -101317,16 +101405,16 @@
       },
       "id": "east-sussex",
       "label": "East Sussex",
-      "pbfSha256": "5d78a201a2b3a2b02fe136d9a9e117ddb70bbb2adb4f17eb449f59194dcdb31b",
-      "retrievedAt": "2026-11-21T04:48:59.082Z",
-      "peakRssBytes": 516390912,
+      "pbfSha256": "610a44f1d0785150c505bf69ee1780acf9fae8893379b736bc681beffeb1cc2a",
+      "retrievedAt": "2026-12-02T17:14:18.994Z",
+      "peakRssBytes": 391168000,
       "recordCount": 72,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-sussex-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-sussex/east-sussex-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:32.741Z",
-      "publishedAt": "2026-11-21T00:34:34.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-sussex/east-sussex-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:50.372Z",
+      "publishedAt": "2026-12-02T01:05:24.000Z"
     },
     {
       "categoryCounts": {
@@ -101340,7 +101428,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.5,
+      "elapsedSeconds": 2.8,
       "geometryCounts": {
         "node": 30,
         "relation": 0,
@@ -101348,20 +101436,20 @@
       },
       "id": "east-yorkshire-with-hull",
       "label": "East Yorkshire with Hull",
-      "pbfSha256": "23155ef32ad54d8848f55831558a30f5b453f792ca06ac4e9bee712c93835e00",
-      "retrievedAt": "2026-11-21T04:49:08.471Z",
-      "peakRssBytes": 517079040,
+      "pbfSha256": "80699c617951f77e14d142d448c8643966bf9fa436de011040a28a1bb70766fd",
+      "retrievedAt": "2026-12-02T17:15:04.211Z",
+      "peakRssBytes": 392880128,
       "recordCount": 44,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-yorkshire-with-hull-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-yorkshire-with-hull/east-yorkshire-with-hull-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:35.735Z",
-      "publishedAt": "2026-11-21T00:33:42.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/east-yorkshire-with-hull/east-yorkshire-with-hull-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:52.124Z",
+      "publishedAt": "2026-12-02T01:05:15.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 44,
+        "shop": 43,
         "repair": 26,
         "hire": 6,
         "water": 92
@@ -101371,28 +101459,28 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6.3,
+      "elapsedSeconds": 6.9,
       "geometryCounts": {
         "node": 119,
         "relation": 0,
-        "way": 35
+        "way": 34
       },
       "id": "essex",
       "label": "Essex",
-      "pbfSha256": "8f102f79ef158979bb10ab8402a050811568c640ca682cc38cacbe8c4b9416f7",
-      "retrievedAt": "2026-11-21T04:49:20.051Z",
-      "peakRssBytes": 519454720,
-      "recordCount": 154,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "52e05be07025bbb4a8a3bd4c070ae490f9a3bf316c20883aeadbdf089d834ee7",
+      "retrievedAt": "2026-12-02T17:15:58.973Z",
+      "peakRssBytes": 397348864,
+      "recordCount": 153,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/essex-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/essex/essex-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:38.765Z",
-      "publishedAt": "2026-11-21T00:34:31.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/essex/essex-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:53.890Z",
+      "publishedAt": "2026-12-02T01:05:55.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 45,
+        "shop": 44,
         "repair": 34,
         "hire": 6,
         "water": 93
@@ -101402,30 +101490,30 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 7.8,
+      "elapsedSeconds": 8.7,
       "geometryCounts": {
-        "node": 133,
+        "node": 132,
         "relation": 1,
         "way": 30
       },
       "id": "gloucestershire",
       "label": "Gloucestershire",
-      "pbfSha256": "18c591a611d22452759a795318b8c537997b25883f471c3497082d9bc9a44c57",
-      "retrievedAt": "2026-11-21T04:49:49.735Z",
-      "peakRssBytes": 527810560,
-      "recordCount": 164,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "0297a7ab1d442d2994efaf260055737882f0ed104ad48665bd98e350ea85472a",
+      "retrievedAt": "2026-12-02T17:17:05.203Z",
+      "peakRssBytes": 396341248,
+      "recordCount": 163,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/gloucestershire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/gloucestershire/gloucestershire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:39.480Z",
-      "publishedAt": "2026-11-21T00:34:24.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/gloucestershire/gloucestershire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:55.682Z",
+      "publishedAt": "2026-12-02T01:05:05.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 328,
-        "repair": 239,
-        "hire": 1270,
+        "shop": 329,
+        "repair": 240,
+        "hire": 1271,
         "water": 630
       },
       "countryId": "england",
@@ -101433,24 +101521,24 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 21.9,
+      "elapsedSeconds": 23.8,
       "geometryCounts": {
-        "node": 2182,
+        "node": 2184,
         "relation": 2,
         "way": 165
       },
       "id": "greater-london",
       "label": "Greater London",
-      "pbfSha256": "1de0354f13fe2d637e8aad677221c7d0062dfe174029a50dfdfad07cedec2a8d",
-      "retrievedAt": "2026-11-21T04:50:21.330Z",
-      "peakRssBytes": 536608768,
-      "recordCount": 2349,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "f9b77c6384007a86c2305417aad13bef781b6acc8920842274de5deb8d72b1f3",
+      "retrievedAt": "2026-12-02T17:19:06.016Z",
+      "peakRssBytes": 413143040,
+      "recordCount": 2351,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:40.684Z",
-      "publishedAt": "2026-11-21T00:33:36.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:57.421Z",
+      "publishedAt": "2026-12-02T01:05:16.000Z"
     },
     {
       "categoryCounts": {
@@ -101464,7 +101552,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6.8,
+      "elapsedSeconds": 7.4,
       "geometryCounts": {
         "node": 306,
         "relation": 0,
@@ -101472,21 +101560,21 @@
       },
       "id": "greater-manchester",
       "label": "Greater Manchester",
-      "pbfSha256": "a15828afddbb3ad905a80deb6f31542f8013e4a4793994a4f857dc8094597443",
-      "retrievedAt": "2026-11-21T04:52:19.369Z",
-      "peakRssBytes": 541327360,
+      "pbfSha256": "e0af565634b68ff8f6f57984b4b2926f8c05ac00f32d0b8ac64009abcf8044b5",
+      "retrievedAt": "2026-12-02T17:21:58.087Z",
+      "peakRssBytes": 411889664,
       "recordCount": 327,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester/greater-manchester-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:41.581Z",
-      "publishedAt": "2026-11-21T00:34:09.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester/greater-manchester-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:53:59.215Z",
+      "publishedAt": "2026-12-02T01:05:29.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 72,
-        "repair": 55,
+        "shop": 71,
+        "repair": 54,
         "hire": 90,
         "water": 138
       },
@@ -101495,24 +101583,24 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 8.2,
+      "elapsedSeconds": 9,
       "geometryCounts": {
-        "node": 280,
+        "node": 279,
         "relation": 0,
         "way": 48
       },
       "id": "hampshire",
       "label": "Hampshire",
-      "pbfSha256": "9df75dfb1b492ef7b70d3c3041202e8ba8e169344e8b4b75cdcc7328a0f77364",
-      "retrievedAt": "2026-11-21T04:52:41.414Z",
-      "peakRssBytes": 526516224,
-      "recordCount": 328,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "b8f3ec39ae64ddcde56f65f32823c1034744ce56bc24c59cce739706f381031e",
+      "retrievedAt": "2026-12-02T17:24:21.294Z",
+      "peakRssBytes": 403419136,
+      "recordCount": 327,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hampshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hampshire/hampshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:42.434Z",
-      "publishedAt": "2026-11-21T00:34:21.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hampshire/hampshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:00.915Z",
+      "publishedAt": "2026-12-02T01:05:57.000Z"
     },
     {
       "categoryCounts": {
@@ -101526,7 +101614,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 1.5,
+      "elapsedSeconds": 1.6,
       "geometryCounts": {
         "node": 80,
         "relation": 0,
@@ -101534,54 +101622,54 @@
       },
       "id": "herefordshire",
       "label": "Herefordshire",
-      "pbfSha256": "6d5c40f3fb4f55fcc12b145aa423cca4444644b4c243170746202bde773b91eb",
-      "retrievedAt": "2026-11-21T04:53:03.747Z",
-      "peakRssBytes": 527826944,
+      "pbfSha256": "51ebe5808d07f79139c79786c83fe2c4697d44c2538b5a240eb8c370b5c4e1e6",
+      "retrievedAt": "2026-12-02T17:24:55.770Z",
+      "peakRssBytes": 399785984,
       "recordCount": 87,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/herefordshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/herefordshire/herefordshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:43.755Z",
-      "publishedAt": "2026-11-21T00:34:10.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/herefordshire/herefordshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:02.690Z",
+      "publishedAt": "2026-12-02T01:05:30.000Z"
     },
     {
       "categoryCounts": {
         "shop": 33,
         "repair": 20,
         "hire": 80,
-        "water": 46
+        "water": 45
       },
       "countryId": "england",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.2,
+      "elapsedSeconds": 5.7,
       "geometryCounts": {
-        "node": 151,
+        "node": 150,
         "relation": 0,
         "way": 19
       },
       "id": "hertfordshire",
       "label": "Hertfordshire",
-      "pbfSha256": "b2daea57dd54f3dff5005876c94a702a1cab7b14f4914c394a41e6d2874aba6a",
-      "retrievedAt": "2026-11-21T04:53:08.717Z",
-      "peakRssBytes": 532381696,
-      "recordCount": 170,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "2f9ec5ffdaa61eaad62c07e8bb85024dabe70cdf831ef7f9c8be721399339c47",
+      "retrievedAt": "2026-12-02T17:25:48.481Z",
+      "peakRssBytes": 406339584,
+      "recordCount": 169,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hertfordshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hertfordshire/hertfordshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:44.719Z",
-      "publishedAt": "2026-11-21T00:34:31.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/hertfordshire/hertfordshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:04.476Z",
+      "publishedAt": "2026-12-02T01:04:03.000Z"
     },
     {
       "categoryCounts": {
         "shop": 6,
         "repair": 7,
         "hire": 7,
-        "water": 24
+        "water": 25
       },
       "countryId": "england",
       "discarded": {
@@ -101590,26 +101678,26 @@
       },
       "elapsedSeconds": 1.1,
       "geometryCounts": {
-        "node": 39,
+        "node": 40,
         "relation": 0,
         "way": 3
       },
       "id": "isle-of-wight",
       "label": "Isle of Wight",
-      "pbfSha256": "2d4977f1df279cc990f1d506102690a4c7a243b3c70abd3c2c6b9fa210876ab1",
-      "retrievedAt": "2026-11-21T04:53:22.499Z",
-      "peakRssBytes": 530923520,
-      "recordCount": 42,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "095c250698fc2d1c8223d2ce56c45f5a35344a3983c887a02784e1ed286c9712",
+      "retrievedAt": "2026-12-02T17:26:12.787Z",
+      "peakRssBytes": 401158144,
+      "recordCount": 43,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/isle-of-wight-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/isle-of-wight/isle-of-wight-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:45.578Z",
-      "publishedAt": "2026-11-21T00:34:31.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/isle-of-wight/isle-of-wight-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:06.200Z",
+      "publishedAt": "2026-12-02T01:05:20.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 48,
+        "shop": 47,
         "repair": 22,
         "hire": 25,
         "water": 65
@@ -101619,24 +101707,24 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 10,
+      "elapsedSeconds": 11.2,
       "geometryCounts": {
-        "node": 115,
+        "node": 114,
         "relation": 1,
         "way": 38
       },
       "id": "kent",
       "label": "Kent",
-      "pbfSha256": "308ce0758786b5062488c39b59166b55826e011d21c85ee112c89057c60193c0",
-      "retrievedAt": "2026-11-21T04:53:27.269Z",
-      "peakRssBytes": 530366464,
-      "recordCount": 154,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "584af0336489c902ed9d4fef56e55d2c93b541d09adaeb760048bc6629be12a1",
+      "retrievedAt": "2026-12-02T17:27:23.729Z",
+      "peakRssBytes": 410857472,
+      "recordCount": 153,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/kent-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/kent/kent-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:46.456Z",
-      "publishedAt": "2026-11-21T00:34:21.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/kent/kent-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:07.910Z",
+      "publishedAt": "2026-12-02T01:05:37.000Z"
     },
     {
       "categoryCounts": {
@@ -101650,7 +101738,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.5,
+      "elapsedSeconds": 6.1,
       "geometryCounts": {
         "node": 58,
         "relation": 0,
@@ -101658,16 +101746,16 @@
       },
       "id": "lancashire",
       "label": "Lancashire",
-      "pbfSha256": "1d075124e3781652e760b45f34a07cf39badb22151c79e34478c0e1c3e432b7b",
-      "retrievedAt": "2026-11-21T04:53:46.775Z",
-      "peakRssBytes": 526974976,
+      "pbfSha256": "48091ad01250a3000f3947e3f3df7bacb6ea1ceead90ebcaf64c1c1b8fdbb1dd",
+      "retrievedAt": "2026-12-02T17:28:23.351Z",
+      "peakRssBytes": 403402752,
       "recordCount": 75,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lancashire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lancashire/lancashire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:47.505Z",
-      "publishedAt": "2026-11-21T00:34:34.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lancashire/lancashire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:09.682Z",
+      "publishedAt": "2026-12-02T01:06:09.000Z"
     },
     {
       "categoryCounts": {
@@ -101681,7 +101769,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.6,
+      "elapsedSeconds": 2.9,
       "geometryCounts": {
         "node": 52,
         "relation": 0,
@@ -101689,16 +101777,16 @@
       },
       "id": "leicestershire",
       "label": "Leicestershire",
-      "pbfSha256": "385b30864f57ad5563e24cff46e6b5f7e83bed25af253c2eb3bb0fd01c09d880",
-      "retrievedAt": "2026-11-21T04:54:00.908Z",
-      "peakRssBytes": 530382848,
+      "pbfSha256": "6eebbd79c3935054952fd8fba8b13c92363ca072456f05ba3994e7a0ef1dd656",
+      "retrievedAt": "2026-12-02T17:28:55.076Z",
+      "peakRssBytes": 406147072,
       "recordCount": 62,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/leicestershire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/leicestershire/leicestershire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:49.248Z",
-      "publishedAt": "2026-11-21T00:34:14.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/leicestershire/leicestershire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:11.430Z",
+      "publishedAt": "2026-12-02T01:05:52.000Z"
     },
     {
       "categoryCounts": {
@@ -101712,7 +101800,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.8,
+      "elapsedSeconds": 6.5,
       "geometryCounts": {
         "node": 61,
         "relation": 0,
@@ -101720,16 +101808,16 @@
       },
       "id": "lincolnshire",
       "label": "Lincolnshire",
-      "pbfSha256": "fd235ddc7055cb1d1c1f50aa345ac081a6445384d3a916d63f0ad0d98ec0f964",
-      "retrievedAt": "2026-11-21T04:54:09.172Z",
-      "peakRssBytes": 531890176,
+      "pbfSha256": "99fcd8923338686ac692145c117df5e7193bf78d06a64a6efe208131bfdb5ef5",
+      "retrievedAt": "2026-12-02T17:29:42.719Z",
+      "peakRssBytes": 407928832,
       "recordCount": 79,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lincolnshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lincolnshire/lincolnshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:50.129Z",
-      "publishedAt": "2026-11-21T00:33:53.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/lincolnshire/lincolnshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:13.369Z",
+      "publishedAt": "2026-12-02T01:05:18.000Z"
     },
     {
       "categoryCounts": {
@@ -101743,7 +101831,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 3.5,
+      "elapsedSeconds": 3.9,
       "geometryCounts": {
         "node": 60,
         "relation": 0,
@@ -101751,16 +101839,16 @@
       },
       "id": "merseyside",
       "label": "Merseyside",
-      "pbfSha256": "d3af96e3640594d636f8715437b75798f6adcd40f49b883b82d5ec52c059836a",
-      "retrievedAt": "2026-11-21T04:54:23.196Z",
-      "peakRssBytes": 527056896,
+      "pbfSha256": "6dffc1eec78a7136fee76d7ebbcb34442a4f92938e4fccd72b6cf4cd399e3444",
+      "retrievedAt": "2026-12-02T17:30:22.486Z",
+      "peakRssBytes": 403247104,
       "recordCount": 75,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/merseyside-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/merseyside/merseyside-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:51.099Z",
-      "publishedAt": "2026-11-21T00:34:33.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/merseyside/merseyside-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:15.051Z",
+      "publishedAt": "2026-12-02T01:05:41.000Z"
     },
     {
       "categoryCounts": {
@@ -101774,7 +101862,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6,
+      "elapsedSeconds": 6.5,
       "geometryCounts": {
         "node": 238,
         "relation": 0,
@@ -101782,16 +101870,16 @@
       },
       "id": "norfolk",
       "label": "Norfolk",
-      "pbfSha256": "dac356111c53944dd986baa24179f79f315d0f9cbbf5f010e9db216d888fe560",
-      "retrievedAt": "2026-11-21T04:54:35.975Z",
-      "peakRssBytes": 526581760,
+      "pbfSha256": "b2e8d8c8b9472193670920fe648570c1633cd10dfcace9de692d6eee31a037c5",
+      "retrievedAt": "2026-12-02T17:31:30.340Z",
+      "peakRssBytes": 401059840,
       "recordCount": 271,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/norfolk-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/norfolk/norfolk-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:52.064Z",
-      "publishedAt": "2026-11-21T00:34:17.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/norfolk/norfolk-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:16.947Z",
+      "publishedAt": "2026-12-02T01:03:47.000Z"
     },
     {
       "categoryCounts": {
@@ -101805,7 +101893,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 11.3,
+      "elapsedSeconds": 12.5,
       "geometryCounts": {
         "node": 169,
         "relation": 1,
@@ -101813,16 +101901,16 @@
       },
       "id": "north-yorkshire",
       "label": "North Yorkshire",
-      "pbfSha256": "75d8900f5997ff4657e65a744847dbcb6c5f7a1608b647335c276f2f35f27c1c",
-      "retrievedAt": "2026-11-21T04:54:54.565Z",
-      "peakRssBytes": 526974976,
+      "pbfSha256": "4d5e808d55e4e9877ae8297b71181f1a4a235762a35a419e23e92b0c9bc07e84",
+      "retrievedAt": "2026-12-02T17:32:43.579Z",
+      "peakRssBytes": 397225984,
       "recordCount": 207,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/north-yorkshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/north-yorkshire/north-yorkshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:32:52.920Z",
-      "publishedAt": "2026-11-21T00:34:00.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/north-yorkshire/north-yorkshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:18.787Z",
+      "publishedAt": "2026-12-02T01:06:07.000Z"
     },
     {
       "categoryCounts": {
@@ -101836,7 +101924,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 3,
+      "elapsedSeconds": 3.4,
       "geometryCounts": {
         "node": 67,
         "relation": 0,
@@ -101844,20 +101932,20 @@
       },
       "id": "northamptonshire",
       "label": "Northamptonshire",
-      "pbfSha256": "62bbcd1dfab19aae223fdb7707e2d0203eea586a14554945fc89fc7ee0a2a6ba",
-      "retrievedAt": "2026-11-21T04:55:14.716Z",
-      "peakRssBytes": 527171584,
+      "pbfSha256": "8d6562e0dee1f9ef2eaff60dee37222c91860f1d2dcc67f7ef769a59b4b2c01d",
+      "retrievedAt": "2026-12-02T17:33:43.882Z",
+      "peakRssBytes": 400392192,
       "recordCount": 77,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northamptonshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northamptonshire/northamptonshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:22.726Z",
-      "publishedAt": "2026-11-21T00:34:38.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northamptonshire/northamptonshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:20.552Z",
+      "publishedAt": "2026-12-02T01:05:47.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 11,
+        "shop": 10,
         "repair": 10,
         "hire": 2,
         "water": 34
@@ -101867,24 +101955,24 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 3.4,
+      "elapsedSeconds": 3.7,
       "geometryCounts": {
-        "node": 39,
+        "node": 38,
         "relation": 0,
         "way": 16
       },
       "id": "northumberland",
       "label": "Northumberland",
-      "pbfSha256": "6fd2cf439a82db5df433d299f53535034b790167e3434e34e1167db8a2dd43c0",
-      "retrievedAt": "2026-11-21T04:55:23.776Z",
-      "peakRssBytes": 527089664,
-      "recordCount": 55,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "2ca4e5cab2c14f186f2118b2912e24791f9a2553772e4d37391209fa9c406acb",
+      "retrievedAt": "2026-12-02T17:34:46.102Z",
+      "peakRssBytes": 399851520,
+      "recordCount": 54,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northumberland-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northumberland/northumberland-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:23.557Z",
-      "publishedAt": "2026-11-21T00:34:28.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/northumberland/northumberland-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:22.357Z",
+      "publishedAt": "2026-12-02T01:05:45.000Z"
     },
     {
       "categoryCounts": {
@@ -101898,7 +101986,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5,
+      "elapsedSeconds": 5.4,
       "geometryCounts": {
         "node": 101,
         "relation": 0,
@@ -101906,16 +101994,16 @@
       },
       "id": "nottinghamshire",
       "label": "Nottinghamshire",
-      "pbfSha256": "de6ef75e3cf9c0ad9bbe8be9ade1cc5d9a9b4368584d05c624ea1467bf82205a",
-      "retrievedAt": "2026-11-21T04:55:34.216Z",
-      "peakRssBytes": 532889600,
+      "pbfSha256": "1d9f29a2ff97e8ee1b796ffc60696695bbd6f885b93623bbb80faceba3d94513",
+      "retrievedAt": "2026-12-02T17:35:45.312Z",
+      "peakRssBytes": 406831104,
       "recordCount": 126,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/nottinghamshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/nottinghamshire/nottinghamshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:24.129Z",
-      "publishedAt": "2026-11-21T00:34:15.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/nottinghamshire/nottinghamshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:24.146Z",
+      "publishedAt": "2026-12-02T01:04:41.000Z"
     },
     {
       "categoryCounts": {
@@ -101929,7 +102017,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.2,
+      "elapsedSeconds": 5.8,
       "geometryCounts": {
         "node": 98,
         "relation": 1,
@@ -101937,47 +102025,47 @@
       },
       "id": "oxfordshire",
       "label": "Oxfordshire",
-      "pbfSha256": "30985bc1639004f894989bd7cc44474867bf69bf8a840875a450347cc88c2dcc",
-      "retrievedAt": "2026-11-21T04:55:49.811Z",
-      "peakRssBytes": 529858560,
+      "pbfSha256": "9a3661fb6f011b0ee51005a40768413bf8d0d5dfc7c65d28de13ebbc3ac8fb2d",
+      "retrievedAt": "2026-12-02T17:36:37.306Z",
+      "peakRssBytes": 399364096,
       "recordCount": 112,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/oxfordshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/oxfordshire/oxfordshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:24.714Z",
-      "publishedAt": "2026-11-21T00:33:42.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/oxfordshire/oxfordshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:25.888Z",
+      "publishedAt": "2026-12-02T01:05:11.000Z"
     },
     {
       "categoryCounts": {
         "shop": 3,
         "repair": 0,
         "hire": 1,
-        "water": 3
+        "water": 4
       },
       "countryId": "england",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 0.2,
+      "elapsedSeconds": 0.3,
       "geometryCounts": {
-        "node": 4,
+        "node": 5,
         "relation": 0,
         "way": 3
       },
       "id": "rutland",
       "label": "Rutland",
-      "pbfSha256": "6cd740d67ae55d1e53e6e3fe7033b4b5ec67d01a9d77a7a5f29a2fb91d0885b8",
-      "retrievedAt": "2026-11-21T04:56:00.288Z",
-      "peakRssBytes": 527663104,
-      "recordCount": 7,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "aa043f55ab93ea63ca7edfc97d71fa8fb66346cf8d21de3782c9eddf3699a1ca",
+      "retrievedAt": "2026-12-02T17:36:52.418Z",
+      "peakRssBytes": 397271040,
+      "recordCount": 8,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/rutland-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/rutland/rutland-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:25.295Z",
-      "publishedAt": "2026-11-21T00:33:32.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/rutland/rutland-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:27.664Z",
+      "publishedAt": "2026-12-02T01:04:58.000Z"
     },
     {
       "categoryCounts": {
@@ -101991,7 +102079,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.8,
+      "elapsedSeconds": 5.3,
       "geometryCounts": {
         "node": 38,
         "relation": 1,
@@ -101999,16 +102087,16 @@
       },
       "id": "shropshire",
       "label": "Shropshire",
-      "pbfSha256": "f6667f0c9c5984976a7dee436cd4227d9aab59ecd141a3050c42c67497a94128",
-      "retrievedAt": "2026-11-21T04:56:01.892Z",
-      "peakRssBytes": 528252928,
+      "pbfSha256": "15a7f86c5133476ba188eb723d9493dbd5a06a32d5636053365cd8fbda942954",
+      "retrievedAt": "2026-12-02T17:37:23.722Z",
+      "peakRssBytes": 397389824,
       "recordCount": 51,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/shropshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/shropshire/shropshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:25.888Z",
-      "publishedAt": "2026-11-21T00:34:11.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/shropshire/shropshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:29.578Z",
+      "publishedAt": "2026-12-02T01:05:26.000Z"
     },
     {
       "categoryCounts": {
@@ -102022,7 +102110,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6.8,
+      "elapsedSeconds": 7.4,
       "geometryCounts": {
         "node": 79,
         "relation": 0,
@@ -102030,16 +102118,16 @@
       },
       "id": "somerset",
       "label": "Somerset",
-      "pbfSha256": "808d15c68467855d23697718d67200a4041036f09da83088490312d86824cc41",
-      "retrievedAt": "2026-11-21T04:56:11.603Z",
-      "peakRssBytes": 528564224,
+      "pbfSha256": "14af01ba76e8643955a0aaff8a669ab1376789600469902fe386a3c77ec2ec88",
+      "retrievedAt": "2026-12-02T17:38:14.920Z",
+      "peakRssBytes": 401457152,
       "recordCount": 122,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/somerset-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/somerset/somerset-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:26.465Z",
-      "publishedAt": "2026-11-21T00:34:29.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/somerset/somerset-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:31.387Z",
+      "publishedAt": "2026-12-02T01:04:53.000Z"
     },
     {
       "categoryCounts": {
@@ -102053,7 +102141,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 3.7,
+      "elapsedSeconds": 3.9,
       "geometryCounts": {
         "node": 50,
         "relation": 0,
@@ -102061,21 +102149,21 @@
       },
       "id": "south-yorkshire",
       "label": "South Yorkshire",
-      "pbfSha256": "85ca996a952898b9637179f62132ba8c14646e37691b407d31706d5a96462535",
-      "retrievedAt": "2026-11-21T04:56:29.480Z",
-      "peakRssBytes": 534249472,
+      "pbfSha256": "76f57f47b4af6612bc96fde1ba893f2c2ab1ebdb887baef9bba81ba97edaa207",
+      "retrievedAt": "2026-12-02T17:39:08.749Z",
+      "peakRssBytes": 404058112,
       "recordCount": 88,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/south-yorkshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/south-yorkshire/south-yorkshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:27.041Z",
-      "publishedAt": "2026-11-21T00:34:04.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/south-yorkshire/south-yorkshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:33.110Z",
+      "publishedAt": "2026-12-02T01:05:34.000Z"
     },
     {
       "categoryCounts": {
         "shop": 26,
-        "repair": 14,
+        "repair": 15,
         "hire": 3,
         "water": 61
       },
@@ -102084,7 +102172,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4,
+      "elapsedSeconds": 4.3,
       "geometryCounts": {
         "node": 82,
         "relation": 0,
@@ -102092,16 +102180,16 @@
       },
       "id": "staffordshire",
       "label": "Staffordshire",
-      "pbfSha256": "48d679f7075d183c59abea27ce5d497368345ff5b379ab1117b375a4580cb547",
-      "retrievedAt": "2026-11-21T04:56:40.751Z",
-      "peakRssBytes": 528285696,
+      "pbfSha256": "68df76715a13dff4ca677496cf44a3948315a0105f51459b3ebf7c80a244f760",
+      "retrievedAt": "2026-12-02T17:39:57.573Z",
+      "peakRssBytes": 406249472,
       "recordCount": 102,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/staffordshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/staffordshire/staffordshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:27.530Z",
-      "publishedAt": "2026-11-21T00:34:30.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/staffordshire/staffordshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:34.875Z",
+      "publishedAt": "2026-12-02T01:04:14.000Z"
     },
     {
       "categoryCounts": {
@@ -102115,7 +102203,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.5,
+      "elapsedSeconds": 4.9,
       "geometryCounts": {
         "node": 65,
         "relation": 0,
@@ -102123,16 +102211,16 @@
       },
       "id": "suffolk",
       "label": "Suffolk",
-      "pbfSha256": "8b4145d968577ab18b01153ceb0bec0ddd6f326f4073e07d71e0421edd049315",
-      "retrievedAt": "2026-11-21T04:56:51.116Z",
-      "peakRssBytes": 533037056,
+      "pbfSha256": "6e7a2ecfe03d4ec638c246c6f0c9dd2fb21485180ceca00aac5c6a9786558452",
+      "retrievedAt": "2026-12-02T17:40:44.089Z",
+      "peakRssBytes": 407965696,
       "recordCount": 92,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/suffolk-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/suffolk/suffolk-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:28.027Z",
-      "publishedAt": "2026-11-21T00:34:25.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/suffolk/suffolk-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:36.706Z",
+      "publishedAt": "2026-12-02T01:06:12.000Z"
     },
     {
       "categoryCounts": {
@@ -102146,7 +102234,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.6,
+      "elapsedSeconds": 6,
       "geometryCounts": {
         "node": 128,
         "relation": 0,
@@ -102154,16 +102242,16 @@
       },
       "id": "surrey",
       "label": "Surrey",
-      "pbfSha256": "2092d51de4dd39559989e29acc706b010100909933e93c0f0d6e569421cb8bf0",
-      "retrievedAt": "2026-11-21T04:57:03.016Z",
-      "peakRssBytes": 531529728,
+      "pbfSha256": "fbdd5d167fa0424cb6ae735971916611c968ad333945d23e8ed5bf408cef28c1",
+      "retrievedAt": "2026-12-02T17:42:49.335Z",
+      "peakRssBytes": 401207296,
       "recordCount": 145,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/surrey-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/surrey/surrey-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:28.525Z",
-      "publishedAt": "2026-11-21T00:34:15.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/surrey/surrey-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:38.411Z",
+      "publishedAt": "2026-12-02T01:06:03.000Z"
     },
     {
       "categoryCounts": {
@@ -102177,7 +102265,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.6,
+      "elapsedSeconds": 2.8,
       "geometryCounts": {
         "node": 37,
         "relation": 0,
@@ -102185,16 +102273,16 @@
       },
       "id": "tyne-and-wear",
       "label": "Tyne and Wear",
-      "pbfSha256": "1ebcb68d99dd8dca447fb0efb53d81c6a87b1e8a41c584da0873fd758502d8b2",
-      "retrievedAt": "2026-11-21T04:57:17.333Z",
-      "peakRssBytes": 531906560,
+      "pbfSha256": "8e339c0cc32bd256ea33ba27c7ed7983ddf9a24ddc1f26c3455f7c8add68bb4f",
+      "retrievedAt": "2026-12-02T17:43:23.322Z",
+      "peakRssBytes": 402976768,
       "recordCount": 49,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/tyne-and-wear-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/tyne-and-wear/tyne-and-wear-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:29.019Z",
-      "publishedAt": "2026-11-21T00:34:21.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/tyne-and-wear/tyne-and-wear-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:40.261Z",
+      "publishedAt": "2026-12-02T01:06:14.000Z"
     },
     {
       "categoryCounts": {
@@ -102208,7 +102296,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 3.2,
+      "elapsedSeconds": 3.5,
       "geometryCounts": {
         "node": 63,
         "relation": 0,
@@ -102216,16 +102304,16 @@
       },
       "id": "warwickshire",
       "label": "Warwickshire",
-      "pbfSha256": "f3cba68e84f9c2c26d2b1fbf9ee83574befc9bbef3052a24975ed9550a8bc2ac",
-      "retrievedAt": "2026-11-21T04:57:25.027Z",
-      "peakRssBytes": 529104896,
+      "pbfSha256": "42b90e2ca2d64dc309a4b4af37bef6f8b25d9e4353316a8679c7dc5475837a10",
+      "retrievedAt": "2026-12-02T17:43:52.841Z",
+      "peakRssBytes": 400728064,
       "recordCount": 71,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/warwickshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/warwickshire/warwickshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:29.514Z",
-      "publishedAt": "2026-11-21T00:34:38.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/warwickshire/warwickshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:42.058Z",
+      "publishedAt": "2026-12-02T01:05:58.000Z"
     },
     {
       "categoryCounts": {
@@ -102239,7 +102327,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 7.5,
+      "elapsedSeconds": 8,
       "geometryCounts": {
         "node": 301,
         "relation": 0,
@@ -102247,47 +102335,47 @@
       },
       "id": "west-midlands",
       "label": "West Midlands",
-      "pbfSha256": "79395ca757a04d05bbb83a723dd6c05d7f6722fb236feae7087298c36d5d9cab",
-      "retrievedAt": "2026-11-21T04:57:34.950Z",
-      "peakRssBytes": 551206912,
+      "pbfSha256": "b590e08e6a313f46a6ff4918edd1194a9fb81b402917c516a8ecdc508d909bbe",
+      "retrievedAt": "2026-12-02T17:44:58.008Z",
+      "peakRssBytes": 417923072,
       "recordCount": 331,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands/west-midlands-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:30.005Z",
-      "publishedAt": "2026-11-21T00:34:24.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-midlands/west-midlands-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:43.852Z",
+      "publishedAt": "2026-12-02T01:05:02.000Z"
     },
     {
       "categoryCounts": {
         "shop": 49,
         "repair": 46,
         "hire": 137,
-        "water": 110
+        "water": 111
       },
       "countryId": "england",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6.8,
+      "elapsedSeconds": 7.5,
       "geometryCounts": {
-        "node": 283,
+        "node": 284,
         "relation": 0,
         "way": 32
       },
       "id": "west-sussex",
       "label": "West Sussex",
-      "pbfSha256": "4b943013a680aba7ccb87eb5efba96508d6d68a961109faad6100f5ac19bd95f",
-      "retrievedAt": "2026-11-21T04:57:55.843Z",
-      "peakRssBytes": 527810560,
-      "recordCount": 315,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "93c20ef1678b712651203e44bbba72f35735a6eaf94a17f3760e895e84d46523",
+      "retrievedAt": "2026-12-02T17:46:03.839Z",
+      "peakRssBytes": 401588224,
+      "recordCount": 316,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-sussex-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-sussex/west-sussex-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:30.579Z",
-      "publishedAt": "2026-11-21T00:34:17.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-sussex/west-sussex-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:45.615Z",
+      "publishedAt": "2026-12-02T01:04:48.000Z"
     },
     {
       "categoryCounts": {
@@ -102301,7 +102389,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6.8,
+      "elapsedSeconds": 7.4,
       "geometryCounts": {
         "node": 94,
         "relation": 0,
@@ -102309,47 +102397,47 @@
       },
       "id": "west-yorkshire",
       "label": "West Yorkshire",
-      "pbfSha256": "3c92ce9b0a7cdb8bea6c8a5defe84f2e50225b58cda8ce37fd0e75bfa4503bb6",
-      "retrievedAt": "2026-11-21T04:58:15.301Z",
-      "peakRssBytes": 541884416,
+      "pbfSha256": "b1815563a3a4ae0b556e6da6e17971be0c7f561ce55ca9886908a03698169cfb",
+      "retrievedAt": "2026-12-02T17:47:24.075Z",
+      "peakRssBytes": 411484160,
       "recordCount": 126,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire/west-yorkshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:31.063Z",
-      "publishedAt": "2026-11-21T00:34:39.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/west-yorkshire/west-yorkshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:47.344Z",
+      "publishedAt": "2026-12-02T01:05:50.000Z"
     },
     {
       "categoryCounts": {
         "shop": 21,
         "repair": 13,
         "hire": 4,
-        "water": 31
+        "water": 32
       },
       "countryId": "england",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.9,
+      "elapsedSeconds": 5.5,
       "geometryCounts": {
-        "node": 49,
+        "node": 50,
         "relation": 0,
         "way": 16
       },
       "id": "wiltshire",
       "label": "Wiltshire",
-      "pbfSha256": "0aaa87313d7277c76b05d6f695f1cdafbc47f406f91e20d1074f6fec8cb31485",
-      "retrievedAt": "2026-11-21T04:58:36.324Z",
-      "peakRssBytes": 528580608,
-      "recordCount": 65,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "a97890c526dcb37bc7e7f309c0ba0022150e7fe3a8909fcf27910255f58046bc",
+      "retrievedAt": "2026-12-02T17:48:19.650Z",
+      "peakRssBytes": 398094336,
+      "recordCount": 66,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/wiltshire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/wiltshire/wiltshire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:31.549Z",
-      "publishedAt": "2026-11-21T00:34:22.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/wiltshire/wiltshire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:49.110Z",
+      "publishedAt": "2026-12-02T01:03:55.000Z"
     },
     {
       "categoryCounts": {
@@ -102363,7 +102451,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.7,
+      "elapsedSeconds": 2.9,
       "geometryCounts": {
         "node": 41,
         "relation": 0,
@@ -102371,21 +102459,21 @@
       },
       "id": "worcestershire",
       "label": "Worcestershire",
-      "pbfSha256": "a5582e365df4e244c86b4e930f1095cc7cda55a1814101c51960e69c5f8cd14f",
-      "retrievedAt": "2026-11-21T04:58:51.347Z",
-      "peakRssBytes": 530333696,
+      "pbfSha256": "10d2ef118c586f8a7e40d2dab6039a12185b870587628de42c0fc30518755643",
+      "retrievedAt": "2026-12-02T17:48:54.022Z",
+      "peakRssBytes": 403214336,
       "recordCount": 55,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/england/worcestershire-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/worcestershire/worcestershire-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:32.043Z",
-      "publishedAt": "2026-11-21T00:34:39.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/england/worcestershire/worcestershire-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:50.853Z",
+      "publishedAt": "2026-12-02T01:05:49.000Z"
     },
     {
       "categoryCounts": {
         "shop": 87,
-        "repair": 85,
+        "repair": 86,
         "hire": 32,
         "water": 364
       },
@@ -102394,272 +102482,272 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 21.4,
+      "elapsedSeconds": 23.5,
       "geometryCounts": {
-        "node": 400,
+        "node": 401,
         "relation": 0,
         "way": 141
       },
       "id": "wales",
       "label": "Wales",
-      "pbfSha256": "0222367cecf46bf7041bc1b868f5a427dab37e227a6b5547560af477e681e214",
-      "retrievedAt": "2026-11-21T04:59:19.530Z",
-      "peakRssBytes": 529465344,
-      "recordCount": 541,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "9e9831ee24cfd659acf8faf8da04eabfc0c4ae6121fd944cb32da2505bc04947",
+      "retrievedAt": "2026-12-02T17:51:43.134Z",
+      "peakRssBytes": 400392192,
+      "recordCount": 542,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/united-kingdom/wales-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/wales/wales-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:32.603Z",
-      "publishedAt": "2026-11-21T00:33:28.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/united-kingdom/wales/wales-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:52.571Z",
+      "publishedAt": "2026-12-02T01:03:27.000Z"
     },
     {
       "categoryCounts": {
         "shop": 235,
-        "repair": 194,
-        "hire": 410,
-        "water": 515
+        "repair": 195,
+        "hire": 409,
+        "water": 516
       },
       "countryId": "ireland",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 87.9,
+      "elapsedSeconds": 98.8,
       "geometryCounts": {
-        "node": 1142,
+        "node": 1143,
         "relation": 1,
         "way": 128
       },
       "id": "ireland-and-northern-ireland",
       "label": "Ireland and Northern Ireland",
-      "pbfSha256": "28a45c647af58940a3992f1962681e4de4784ebfa9df6f57b61c3bf8fa92a4fb",
-      "retrievedAt": "2026-11-21T05:00:32.239Z",
-      "peakRssBytes": 548798464,
-      "recordCount": 1271,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "e03b23f449181d843c3dae9ed6f98a5c60b27c0484768b1f792ed0dfee91fbfd",
+      "retrievedAt": "2026-12-02T18:00:30.594Z",
+      "peakRssBytes": 408838144,
+      "recordCount": 1272,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/ireland-and-northern-ireland/ireland-and-northern-ireland-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:33.173Z",
-      "publishedAt": "2026-11-21T00:23:29.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/ireland-and-northern-ireland/ireland-and-northern-ireland-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:54.248Z",
+      "publishedAt": "2026-12-02T01:37:52.000Z"
     },
     {
       "categoryCounts": {
         "shop": 229,
-        "repair": 93,
-        "hire": 365,
-        "water": 4591
+        "repair": 94,
+        "hire": 366,
+        "water": 4611
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 40.4,
+      "elapsedSeconds": 45.2,
       "geometryCounts": {
-        "node": 5060,
+        "node": 5076,
         "relation": 3,
-        "way": 112
+        "way": 116
       },
       "id": "spain-andalucia",
       "label": "Andalucía",
-      "pbfSha256": "181d93382d9381bad3ec0e538fc4f105cf6d1412b9f7b11e2bfc8708fc76ba50",
-      "retrievedAt": "2026-11-21T05:03:03.412Z",
-      "peakRssBytes": 547536896,
-      "recordCount": 5175,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "2415e6c4233eb529b19038789b19cee4c8aa92cedf03e5d1964db0634356864e",
+      "retrievedAt": "2026-12-02T18:06:26.163Z",
+      "peakRssBytes": 403820544,
+      "recordCount": 5195,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/andalucia-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/andalucia/andalucia-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:33.661Z",
-      "publishedAt": "2026-11-21T00:41:38.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/andalucia/andalucia-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:55.928Z",
+      "publishedAt": "2026-12-02T01:39:19.000Z"
     },
     {
       "categoryCounts": {
         "shop": 53,
         "repair": 44,
         "hire": 243,
-        "water": 2304
+        "water": 2307
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 19.7,
+      "elapsedSeconds": 22.2,
       "geometryCounts": {
-        "node": 2570,
+        "node": 2573,
         "relation": 2,
         "way": 53
       },
       "id": "spain-aragon",
       "label": "Aragón",
-      "pbfSha256": "b2974aaceb313d0630bc5e610c62339f9570c1562c5d906dee257a98bce10c80",
-      "retrievedAt": "2026-11-21T05:04:12.897Z",
-      "peakRssBytes": 565919744,
-      "recordCount": 2625,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "ee958dc7d89cc483286f0886de6e3259225ed3f96267586629a81ecceea4ccdd",
+      "retrievedAt": "2026-12-02T18:09:08.288Z",
+      "peakRssBytes": 405938176,
+      "recordCount": 2628,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/aragon-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/aragon/aragon-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:34.141Z",
-      "publishedAt": "2026-11-21T00:41:13.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/aragon/aragon-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:57.725Z",
+      "publishedAt": "2026-12-02T01:39:24.000Z"
     },
     {
       "categoryCounts": {
         "shop": 48,
         "repair": 17,
-        "hire": 60,
-        "water": 1736
+        "hire": 59,
+        "water": 1741
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.9,
+      "elapsedSeconds": 5.4,
       "geometryCounts": {
-        "node": 1825,
+        "node": 1829,
         "relation": 0,
         "way": 22
       },
       "id": "spain-asturias",
       "label": "Asturias",
-      "pbfSha256": "8bc435fcd2ad096c99b10a37cd15276d8c1be8c410e38ac477135102a109143f",
-      "retrievedAt": "2026-11-21T05:04:45.793Z",
-      "peakRssBytes": 561840128,
-      "recordCount": 1847,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "cb041c550ca1c005bcbee7da89c6eab84e1cd00474a6a67c9a6b7153919ee221",
+      "retrievedAt": "2026-12-02T18:10:16.627Z",
+      "peakRssBytes": 400539648,
+      "recordCount": 1851,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/asturias-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/asturias/asturias-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:34.659Z",
-      "publishedAt": "2026-11-21T00:41:29.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/asturias/asturias-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:54:59.506Z",
+      "publishedAt": "2026-12-02T01:38:58.000Z"
     },
     {
       "categoryCounts": {
         "shop": 22,
         "repair": 22,
         "hire": 122,
-        "water": 1395
+        "water": 1396
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 4.8,
+      "elapsedSeconds": 5.3,
       "geometryCounts": {
-        "node": 1533,
+        "node": 1534,
         "relation": 0,
         "way": 20
       },
       "id": "spain-cantabria",
       "label": "Cantabria",
-      "pbfSha256": "47569d5cc60bbec473abdad0b715cd3e9e542da578054b25e6525e49cd25721e",
-      "retrievedAt": "2026-11-21T05:04:58.462Z",
-      "peakRssBytes": 560349184,
-      "recordCount": 1553,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "6e1a2bd4f214b443bb1dbf0f92cd387e4916be04ce03d76601b1293912dcf540",
+      "retrievedAt": "2026-12-02T18:10:49.125Z",
+      "peakRssBytes": 404664320,
+      "recordCount": 1554,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/cantabria-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/cantabria/cantabria-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:35.253Z",
-      "publishedAt": "2026-11-21T00:41:21.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/cantabria/cantabria-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:01.158Z",
+      "publishedAt": "2026-12-02T01:39:36.000Z"
     },
     {
       "categoryCounts": {
         "shop": 44,
         "repair": 14,
         "hire": 28,
-        "water": 1909
+        "water": 1911
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 16,
+      "elapsedSeconds": 18.1,
       "geometryCounts": {
-        "node": 1954,
+        "node": 1956,
         "relation": 0,
         "way": 34
       },
       "id": "spain-castilla-la-mancha",
       "label": "Castilla-La Mancha",
-      "pbfSha256": "e9495ac976d1428c809fe3a849ac60ddf4604aeb5cf560dead556564cfb40227",
-      "retrievedAt": "2026-11-21T05:05:13.001Z",
-      "peakRssBytes": 564936704,
-      "recordCount": 1988,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "e3e3801be737bb116efd486b205316ff6554176258051fa606e1f7c189069f10",
+      "retrievedAt": "2026-12-02T18:12:54.396Z",
+      "peakRssBytes": 406343680,
+      "recordCount": 1990,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/castilla-la-mancha-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-la-mancha/castilla-la-mancha-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:35.774Z",
-      "publishedAt": "2026-11-21T00:41:36.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-la-mancha/castilla-la-mancha-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:03.020Z",
+      "publishedAt": "2026-12-02T01:39:14.000Z"
     },
     {
       "categoryCounts": {
         "shop": 134,
         "repair": 95,
         "hire": 252,
-        "water": 7862
+        "water": 7874
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 36.4,
+      "elapsedSeconds": 40.6,
       "geometryCounts": {
-        "node": 8160,
+        "node": 8172,
         "relation": 2,
         "way": 111
       },
       "id": "spain-castilla-y-leon",
       "label": "Castilla y León",
-      "pbfSha256": "2a7544107af4fe2646d8d0adcb49ae095fe5bd572efcd92f3b16f06a8fb83ca2",
-      "retrievedAt": "2026-11-21T05:05:54.676Z",
-      "peakRssBytes": 565854208,
-      "recordCount": 8273,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "d20980a44caf52bd9eedd5f5568600fdd090b23235e2a11e48f51e925e3941e4",
+      "retrievedAt": "2026-12-02T18:15:42.945Z",
+      "peakRssBytes": 413716480,
+      "recordCount": 8285,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/castilla-y-leon-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-y-leon/castilla-y-leon-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:36.295Z",
-      "publishedAt": "2026-11-21T00:41:10.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/castilla-y-leon/castilla-y-leon-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:04.749Z",
+      "publishedAt": "2026-12-02T01:39:28.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 352,
-        "repair": 198,
-        "hire": 987,
-        "water": 8279
+        "shop": 353,
+        "repair": 201,
+        "hire": 991,
+        "water": 8296
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 57.9,
+      "elapsedSeconds": 66.3,
       "geometryCounts": {
-        "node": 9573,
+        "node": 9596,
         "relation": 10,
-        "way": 89
+        "way": 90
       },
       "id": "spain-cataluna",
       "label": "Cataluña",
-      "pbfSha256": "33f70f498ea13a8bc38eaccc6baae8d5ed4f8529c8cbfab613cf3b2448fba4c1",
-      "retrievedAt": "2026-11-21T05:07:06.307Z",
-      "peakRssBytes": 581287936,
-      "recordCount": 9672,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "40ebfd20b38ada43c7af216f2eb61cbb4965cd6f428687828b55ecf983be8df3",
+      "retrievedAt": "2026-12-02T18:20:46.019Z",
+      "peakRssBytes": 437821440,
+      "recordCount": 9696,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/cataluna/cataluna-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:36.834Z",
-      "publishedAt": "2026-11-21T00:41:26.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/cataluna/cataluna-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:06.391Z",
+      "publishedAt": "2026-12-02T01:38:36.000Z"
     },
     {
       "categoryCounts": {
@@ -102681,82 +102769,82 @@
       },
       "id": "spain-ceuta",
       "label": "Ceuta",
-      "pbfSha256": "c5125e396e69e905e079b860e40a24605e8b34728773e92fcd8e008e35a4bd38",
-      "retrievedAt": "2026-11-21T05:09:12.899Z",
-      "peakRssBytes": 577126400,
+      "pbfSha256": "e28baaed4156317ff0066fa27c5d495714a2fa80e0308886f8054e6722f19879",
+      "retrievedAt": "2026-12-02T18:23:08.405Z",
+      "peakRssBytes": 404045824,
       "recordCount": 8,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/ceuta-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/ceuta/ceuta-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:37.348Z",
-      "publishedAt": "2026-11-21T00:41:17.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/ceuta/ceuta-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:08.079Z",
+      "publishedAt": "2026-12-02T01:38:42.000Z"
     },
     {
       "categoryCounts": {
         "shop": 44,
         "repair": 7,
         "hire": 8,
-        "water": 718
+        "water": 724
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.6,
+      "elapsedSeconds": 6.3,
       "geometryCounts": {
-        "node": 736,
+        "node": 741,
         "relation": 0,
-        "way": 34
+        "way": 35
       },
       "id": "spain-extremadura",
       "label": "Extremadura",
-      "pbfSha256": "bc94c6d18391f118a319c1fa703a3a20337891171c30673eb690f7008024b98a",
-      "retrievedAt": "2026-11-21T05:09:14.671Z",
-      "peakRssBytes": 585613312,
-      "recordCount": 770,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "bedbba81805c1146544ff239ed8d57046ae3ce42f34c0b357a84df9ba1116b26",
+      "retrievedAt": "2026-12-02T18:23:44.364Z",
+      "peakRssBytes": 407011328,
+      "recordCount": 776,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/extremadura-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/extremadura/extremadura-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:37.874Z",
-      "publishedAt": "2026-11-21T00:41:23.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/extremadura/extremadura-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:09.760Z",
+      "publishedAt": "2026-12-02T01:39:31.000Z"
     },
     {
       "categoryCounts": {
         "shop": 111,
         "repair": 56,
         "hire": 148,
-        "water": 4047
+        "water": 4060
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 15,
+      "elapsedSeconds": 16.8,
       "geometryCounts": {
-        "node": 4268,
+        "node": 4281,
         "relation": 0,
         "way": 61
       },
       "id": "spain-galicia",
       "label": "Galicia",
-      "pbfSha256": "7b3ea84778cbe74bb488d2e5f9f596fbe667c9ad5fc8c5120a4f48a30efd1cad",
-      "retrievedAt": "2026-11-21T05:09:31.399Z",
-      "peakRssBytes": 601325568,
-      "recordCount": 4329,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "4c67ba36a803729101b321516f2d2e0c991a8abfc06700e1baf85df1f130c26e",
+      "retrievedAt": "2026-12-02T18:25:25.686Z",
+      "peakRssBytes": 412884992,
+      "recordCount": 4342,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/galicia-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/galicia/galicia-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:38.380Z",
-      "publishedAt": "2026-11-21T00:41:12.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/galicia/galicia-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:11.482Z",
+      "publishedAt": "2026-12-02T01:37:59.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 88,
+        "shop": 89,
         "repair": 27,
         "hire": 234,
         "water": 306
@@ -102766,24 +102854,24 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 6.2,
+      "elapsedSeconds": 6.9,
       "geometryCounts": {
-        "node": 566,
+        "node": 567,
         "relation": 0,
         "way": 44
       },
       "id": "spain-islas-baleares",
       "label": "Islas Baleares",
-      "pbfSha256": "6a37a88c1f4eae9e150597461e8c85b24ee88d04c28bd4141317ccb6f8265510",
-      "retrievedAt": "2026-11-21T05:10:08.476Z",
-      "peakRssBytes": 601735168,
-      "recordCount": 610,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "8ac46d49355eeca81996d3e03eb2efec21371a75776db1d4b50802d32cf6bd02",
+      "retrievedAt": "2026-12-02T18:26:36.536Z",
+      "peakRssBytes": 413556736,
+      "recordCount": 611,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/islas-baleares-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/islas-baleares/islas-baleares-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:38.975Z",
-      "publishedAt": "2026-11-21T00:41:37.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/islas-baleares/islas-baleares-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:13.168Z",
+      "publishedAt": "2026-12-02T01:39:19.000Z"
     },
     {
       "categoryCounts": {
@@ -102797,7 +102885,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 2.1,
+      "elapsedSeconds": 2.5,
       "geometryCounts": {
         "node": 933,
         "relation": 0,
@@ -102805,47 +102893,47 @@
       },
       "id": "spain-la-rioja",
       "label": "La Rioja",
-      "pbfSha256": "85a3a65f1a73ac40d0fce1722134734a6fb4dbb04662e24e7e0eb9a32210122b",
-      "retrievedAt": "2026-11-21T05:10:23.439Z",
-      "peakRssBytes": 597655552,
+      "pbfSha256": "fafd60926fde4dee4726873c0687a6f07008aa3b520c05c3e5f038722c6118f9",
+      "retrievedAt": "2026-12-02T18:27:05.231Z",
+      "peakRssBytes": 413069312,
       "recordCount": 940,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/la-rioja-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/la-rioja/la-rioja-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:39.465Z",
-      "publishedAt": "2026-11-21T00:41:16.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/la-rioja/la-rioja-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:14.859Z",
+      "publishedAt": "2026-12-02T01:39:28.000Z"
     },
     {
       "categoryCounts": {
         "shop": 172,
         "repair": 60,
         "hire": 634,
-        "water": 3619
+        "water": 3621
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 15.4,
+      "elapsedSeconds": 17.3,
       "geometryCounts": {
-        "node": 4372,
+        "node": 4374,
         "relation": 1,
         "way": 45
       },
       "id": "spain-madrid",
       "label": "Madrid",
-      "pbfSha256": "718d5746af79cca4aad69bc621c777c19395d0fd88fad5946439eb2a09876073",
-      "retrievedAt": "2026-11-21T05:10:31.764Z",
-      "peakRssBytes": 600784896,
-      "recordCount": 4418,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "80ab5a3210fd8a9d98e0c66abf9d4aa995167bb31600efeeeb13b62d4579c955",
+      "retrievedAt": "2026-12-02T18:28:19.386Z",
+      "peakRssBytes": 416178176,
+      "recordCount": 4420,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/madrid-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/madrid/madrid-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:39.985Z",
-      "publishedAt": "2026-11-21T00:41:07.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/madrid/madrid-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:16.538Z",
+      "publishedAt": "2026-12-02T01:38:54.000Z"
     },
     {
       "categoryCounts": {
@@ -102859,7 +102947,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 0,
+      "elapsedSeconds": 0.1,
       "geometryCounts": {
         "node": 5,
         "relation": 0,
@@ -102867,78 +102955,78 @@
       },
       "id": "spain-melilla",
       "label": "Melilla",
-      "pbfSha256": "62b2810614f811c15dd7235528032b7685cd1478a99f32a757411307cc051f58",
-      "retrievedAt": "2026-11-21T05:11:00.974Z",
-      "peakRssBytes": 589447168,
+      "pbfSha256": "5544d09ab706f5c82a121bce1987d1d46a37568245d276c64ac0c4fdde012a1e",
+      "retrievedAt": "2026-12-02T18:28:50.804Z",
+      "peakRssBytes": 413163520,
       "recordCount": 5,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/melilla-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/melilla/melilla-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:40.519Z",
-      "publishedAt": "2026-11-21T00:41:31.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/melilla/melilla-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:18.358Z",
+      "publishedAt": "2026-12-02T01:39:09.000Z"
     },
     {
       "categoryCounts": {
         "shop": 59,
         "repair": 41,
-        "hire": 99,
-        "water": 272
+        "hire": 100,
+        "water": 279
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.2,
+      "elapsedSeconds": 5.9,
       "geometryCounts": {
-        "node": 407,
+        "node": 415,
         "relation": 0,
         "way": 12
       },
       "id": "spain-murcia",
       "label": "Murcia",
-      "pbfSha256": "36107e7b838de5753755d87c12d745c091848b980b215939f4a14fe746355f43",
-      "retrievedAt": "2026-11-21T05:11:02.364Z",
-      "peakRssBytes": 589627392,
-      "recordCount": 419,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "97e10ff21cb395ddc7278cbfbde73bb032d50874eface8dfd524af45ec1f27e7",
+      "retrievedAt": "2026-12-02T18:29:19.991Z",
+      "peakRssBytes": 417443840,
+      "recordCount": 427,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/murcia-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/murcia/murcia-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:41.009Z",
-      "publishedAt": "2026-11-21T00:41:13.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/murcia/murcia-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:20.169Z",
+      "publishedAt": "2026-12-02T01:38:18.000Z"
     },
     {
       "categoryCounts": {
         "shop": 40,
-        "repair": 31,
-        "hire": 65,
-        "water": 1415
+        "repair": 32,
+        "hire": 66,
+        "water": 1423
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 5.1,
+      "elapsedSeconds": 5.8,
       "geometryCounts": {
-        "node": 1520,
+        "node": 1529,
         "relation": 0,
-        "way": 18
+        "way": 19
       },
       "id": "spain-navarra",
       "label": "Navarra",
-      "pbfSha256": "b29378d05f6bf8bd284f5244407cdf3e44de73be2c422ab30f8298e55b70427a",
-      "retrievedAt": "2026-11-21T05:11:15.971Z",
-      "peakRssBytes": 595935232,
-      "recordCount": 1538,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "a3c718c3a1ce3f380d1627909fd1bef4825afc6f43dda5bee833271ee6653972",
+      "retrievedAt": "2026-12-02T18:29:59.490Z",
+      "peakRssBytes": 412999680,
+      "recordCount": 1548,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/navarra-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/navarra/navarra-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:41.518Z",
-      "publishedAt": "2026-11-21T00:41:15.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/navarra/navarra-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:21.851Z",
+      "publishedAt": "2026-12-02T01:38:09.000Z"
     },
     {
       "categoryCounts": {
@@ -102952,7 +103040,7 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 13.5,
+      "elapsedSeconds": 15.3,
       "geometryCounts": {
         "node": 5173,
         "relation": 2,
@@ -102960,22 +103048,22 @@
       },
       "id": "spain-pais-vasco",
       "label": "País Vasco",
-      "pbfSha256": "6849e7fa0920e19db5bf8804666361d2031e692c6a9a88d20506ab88031a9a12",
-      "retrievedAt": "2026-11-21T05:11:30.135Z",
-      "peakRssBytes": 593248256,
+      "pbfSha256": "454a57244bda0880afe0d0f1c81e58569545385a3ccb0377cf2d912fd04cdd03",
+      "retrievedAt": "2026-12-02T18:31:04.360Z",
+      "peakRssBytes": 413184000,
       "recordCount": 5243,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/pais-vasco-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/pais-vasco/pais-vasco-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:42.030Z",
-      "publishedAt": "2026-11-21T00:41:39.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/pais-vasco/pais-vasco-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:23.506Z",
+      "publishedAt": "2026-12-02T01:39:07.000Z"
     },
     {
       "categoryCounts": {
-        "shop": 183,
+        "shop": 182,
         "repair": 89,
-        "hire": 570,
+        "hire": 571,
         "water": 3667
       },
       "countryId": "spain",
@@ -102983,38 +103071,38 @@
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 19.3,
+      "elapsedSeconds": 21.7,
       "geometryCounts": {
-        "node": 4383,
+        "node": 4382,
         "relation": 0,
-        "way": 56
+        "way": 57
       },
       "id": "spain-valencia",
       "label": "Valencia",
-      "pbfSha256": "72035e29235ba06143271058f531adcecc9d9ea0fb0f9902724ba4e185f7cc9d",
-      "retrievedAt": "2026-11-21T05:11:58.504Z",
-      "peakRssBytes": 594313216,
+      "pbfSha256": "ac0959b9ec79fd317e3349edca0687445a90d7bd13fc0e0a6fc52c7c0fc8bc27",
+      "retrievedAt": "2026-12-02T18:33:13.823Z",
+      "peakRssBytes": 412880896,
       "recordCount": 4439,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/europe/spain/valencia-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/europe/spain/valencia/valencia-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:42.523Z",
-      "publishedAt": "2026-11-21T00:41:33.000Z"
+      "downloadUrl": "https://download.geofabrik.de/europe/spain/valencia/valencia-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:25.207Z",
+      "publishedAt": "2026-12-02T01:39:34.000Z"
     },
     {
       "categoryCounts": {
         "shop": 85,
         "repair": 43,
-        "hire": 166,
-        "water": 545
+        "hire": 165,
+        "water": 546
       },
       "countryId": "spain",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 8.1,
+      "elapsedSeconds": 9.1,
       "geometryCounts": {
         "node": 764,
         "relation": 0,
@@ -103022,65 +103110,65 @@
       },
       "id": "canary-islands",
       "label": "Canary Islands",
-      "pbfSha256": "14d3b91ab34c26f0d2943f27f45551565d7afccf7f0b11a953a58c3344994b69",
-      "retrievedAt": "2026-11-21T05:12:47.647Z",
-      "peakRssBytes": 592953344,
+      "pbfSha256": "af86ad24eecb6504a1f47629e5a7f6d0251e0d49b078d81b6b27da34e5ad604a",
+      "retrievedAt": "2026-12-02T18:34:52.876Z",
+      "peakRssBytes": 410550272,
       "recordCount": 782,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/africa/canary-islands-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/africa/canary-islands/canary-islands-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:43.020Z",
-      "publishedAt": "2026-11-20T23:53:53.000Z"
+      "downloadUrl": "https://download.geofabrik.de/africa/canary-islands/canary-islands-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:26.912Z",
+      "publishedAt": "2026-12-02T00:55:07.000Z"
     },
     {
       "categoryCounts": {
         "shop": 29,
         "repair": 14,
         "hire": 10,
-        "water": 2926
+        "water": 2937
       },
       "countryId": "armenia",
       "discarded": {
         "relation": 0,
         "way": 0
       },
-      "elapsedSeconds": 8.3,
+      "elapsedSeconds": 9.7,
       "geometryCounts": {
-        "node": 2960,
+        "node": 2971,
         "relation": 0,
         "way": 4
       },
       "id": "armenia",
       "label": "Armenia",
-      "pbfSha256": "a55667676f33857a9b4a595533edf607034aa07468442c9ed4396c334fae5282",
-      "retrievedAt": "2026-11-21T05:13:07.987Z",
-      "peakRssBytes": 591986688,
-      "recordCount": 2964,
-      "sourceTimestamp": "2026-11-20T21:21:21.000Z",
+      "pbfSha256": "91626f7eedbd3eaad00eb8e1ee5a60ddfccad26d21e120851914951a08bdeded",
+      "retrievedAt": "2026-12-02T18:35:55.798Z",
+      "peakRssBytes": 408686592,
+      "recordCount": 2975,
+      "sourceTimestamp": "2026-12-01T20:58:13.000Z",
       "sourceUrl": "https://download.geofabrik.de/asia/armenia-latest.osm.pbf",
-      "downloadUrl": "https://download.geofabrik.de/asia/armenia/armenia-261120.osm.pbf",
-      "publicationPlanId": "bb67af4c-15fd-4409-906c-9cb21bf0c621",
-      "publicationValidatedAt": "2026-11-21T04:33:43.566Z",
-      "publishedAt": "2026-11-21T00:04:21.000Z"
+      "downloadUrl": "https://download.geofabrik.de/asia/armenia/armenia-261201.osm.pbf",
+      "publicationPlanId": "dd0829da-316b-4af3-9420-9e21e881fce9",
+      "publicationValidatedAt": "2026-12-02T16:55:28.544Z",
+      "publishedAt": "2026-12-02T01:02:26.000Z"
     }
   ],
-  "multiCategoryCount": 1307,
+  "multiCategoryCount": 1310,
   "naming": {
-    "explicit": 24279,
-    "generic": 44607
+    "explicit": 24302,
+    "generic": 44704
   },
   "websites": {
     "byCategory": {
-      "hire": 3386,
-      "repair": 1079,
-      "shop": 1677,
-      "water": 849
+      "hire": 3384,
+      "repair": 1080,
+      "shop": 1676,
+      "water": 853
     },
-    "total": 6061
+    "total": 6062
   },
   "resourceUsage": {
-    "elapsedSeconds": 730,
-    "peakRssBytes": 601882624
+    "elapsedSeconds": 820.9,
+    "peakRssBytes": 437821440
   }
 }
