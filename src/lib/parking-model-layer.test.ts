@@ -4,10 +4,11 @@ import type {
   CustomRenderMethodInput,
   Map as LibreMap,
 } from 'maplibre-gl';
-import { syncParkingModels } from './parking-model-layer';
+import { MercatorCoordinate } from 'maplibre-gl';
+import { pickParkingModel, syncParkingModels } from './parking-model-layer';
 import { buildParkingModels } from './parking-models';
 
-function setup(zoom = 18) {
+function setup(zoom = 18, offscreen = false) {
   const listeners = new Map<string, Set<() => void>>();
   let layer: CustomLayerInterface | undefined;
   const gl = {
@@ -32,6 +33,7 @@ function setup(zoom = 18) {
     uniform1i: vi.fn(),
     uniform1f: vi.fn(),
     uniform3f: vi.fn(),
+    uniform4f: vi.fn(),
     uniformMatrix4fv: vi.fn(),
     enable: vi.fn(),
     disable: vi.fn(),
@@ -73,8 +75,10 @@ function setup(zoom = 18) {
     getBearing: () => 0,
     getCenter: () => ({ lng: -3.19, lat: 55.95 }),
     getCanvas: () => ({ clientWidth: 800, clientHeight: 600 }),
-    queryTerrainElevation: () => 0,
-    isMoving: () => false,
+    queryTerrainElevation: vi.fn(
+      (_position: [number, number]): number | null => 0,
+    ),
+    isMoving: vi.fn(() => false),
     triggerRepaint: vi.fn(),
   };
   const models = buildParkingModels([
@@ -87,19 +91,52 @@ function setup(zoom = 18) {
       properties: { bicycle_pa: 'stands', covered: 'yes' },
     },
   ]);
+  if (offscreen)
+    models.push({
+      ...models[0],
+      point: { ...models[0].point, id: 'offscreen', longitude: -3.25 },
+      longitude: -3.25,
+    });
   syncParkingModels(map as unknown as LibreMap, models);
-  const args = {
-    defaultProjectionData: {
-      mainMatrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
-    },
-  } as unknown as CustomRenderMethodInput;
+  const origin = MercatorCoordinate.fromLngLat([-3.19, 55.95]);
   return {
     gl,
     repaint: map.triggerRepaint,
     zoomTo: (value: number) => {
       zoom = value;
     },
-    render: () => layer!.render!(context, args),
+    terrain: map.queryTerrainElevation,
+    moving: map.isMoving,
+    pick: (x: number, y: number) =>
+      pickParkingModel(map as unknown as LibreMap, { x, y }),
+    render: () => {
+      // Top-down projection centred at the site, in CSS pixels at this zoom.
+      const world = 512 * 2 ** zoom;
+      const x = world / 400,
+        y = -world / 300;
+      layer!.render!(context, {
+        defaultProjectionData: {
+          mainMatrix: [
+            x,
+            0,
+            0,
+            0,
+            0,
+            y,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            -x * origin.x,
+            -y * origin.y,
+            0,
+            1,
+          ],
+        },
+      } as unknown as CustomRenderMethodInput);
+    },
     restore: () => {
       for (const listener of listeners.get('webglcontextrestored') ?? [])
         listener();
@@ -109,6 +146,58 @@ function setup(zoom = 18) {
 }
 
 describe('parking model GPU lifecycle', () => {
+  it('uploads compact geometry, adds detail as it fills the screen and picks both versions', () => {
+    const { gl, render, zoomTo, pick } = setup(17);
+    render();
+    const distant = gl.bufferData.mock.calls[0][1];
+    const count = gl.drawArrays.mock.calls[0][2];
+    expect(distant.byteLength).toBe(count * 20);
+    expect(pick(400, 300)).toBe('test');
+    expect(pick(16, 16)).toBeNull();
+    zoomTo(18);
+    render();
+    expect(gl.drawArrays.mock.calls.at(-2)![2]).toBeGreaterThan(count * 2);
+    expect(pick(400, 300)).toBe('test');
+    const uploads = gl.bufferData.mock.calls.length;
+    zoomTo(17);
+    render();
+    expect(gl.bufferData).toHaveBeenCalledTimes(uploads);
+  });
+  it('only samples placed models during a gesture and rechecks the whole set when it ends', () => {
+    const { render, terrain, moving, pick } = setup(18, true);
+    render();
+    expect(terrain).toHaveBeenCalledTimes(2);
+    moving.mockReturnValue(true);
+    terrain.mockClear();
+    render();
+    expect(terrain).toHaveBeenCalledTimes(1);
+    expect(pick(400, 300)).toBe('test');
+    moving.mockReturnValue(false);
+    terrain.mockClear();
+    render();
+    expect(terrain).toHaveBeenCalledTimes(2);
+  });
+  it('fits close-up models to gentle slopes without leaning the posts or following cliffs', () => {
+    const { gl, render, terrain, zoomTo } = setup(18);
+    terrain.mockImplementation(([lng, lat]) =>
+      lng > -3.19 ? 0.51 : lat > 55.95 ? 20 : 0,
+    );
+    render();
+    expect(terrain).toHaveBeenCalledTimes(1);
+    expect(gl.uniformMatrix4fv.mock.lastCall![2][2]).toBeCloseTo(0, 12);
+    vi.stubGlobal('Image', class {});
+    try {
+      zoomTo(19);
+      render();
+      const matrix = gl.uniformMatrix4fv.mock.lastCall![2];
+      expect(matrix[2] / matrix[10]).toBeCloseTo(0.1);
+      expect(matrix[6]).toBeCloseTo(0, 12);
+      expect(matrix[8]).toBe(0);
+      expect(matrix[9]).toBe(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it('defers shader compilation and mesh uploads until model zoom', () => {
     const { gl, render, zoomTo } = setup(16);
     render();
@@ -160,9 +249,11 @@ describe('parking model GPU lifecycle', () => {
       zoomTo(19);
       render();
       expect(gl.drawArrays).toHaveBeenCalledTimes(2 * ordinaryDraws + 1);
+      // Until the image is ready, each foot keeps its local contact patch.
+      expect(gl.drawArrays.mock.calls.at(-3)![2]).toBeGreaterThan(6);
       render();
       expect(createImage).toHaveBeenCalledTimes(1);
-      expect(image.src).toBe('/textures/neuk-surfaces-v1.png');
+      expect(image.src).toBe('/textures/neuk-surfaces-v2.png');
       expect(gl.drawArrays).toHaveBeenCalled();
       expect(gl.generateMipmap).not.toHaveBeenCalled();
       image.naturalWidth = 48;
@@ -175,6 +266,11 @@ describe('parking model GPU lifecycle', () => {
       render();
       render();
       expect(gl.generateMipmap).toHaveBeenCalledTimes(1);
+      expect(gl.drawArrays.mock.calls.at(-3)![2]).toBe(6);
+      expect(gl.uniform1f).toHaveBeenCalledWith(
+        expect.objectContaining({ name: 'u_shadow_cell' }),
+        1,
+      );
       restore();
       render();
       expect(gl.generateMipmap).toHaveBeenCalledTimes(2);

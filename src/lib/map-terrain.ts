@@ -10,6 +10,31 @@ export const terrainStorageKey = 'bike-neuk-map-3d';
 export const terrainPitch = 55;
 export const terrainTransitionDuration = 800;
 
+/** Match the southeast daylight used on the roofs and parking hardware.
+ * The native layer normally follows the screen when the camera turns. */
+export function applyTerrainLight(map: Map) {
+  const style = map.style;
+  const original = map.getLight();
+  map.setLight({
+    anchor: 'map',
+    position: [1, 130, 46],
+    color: '#fff7ec',
+    intensity: 0.37,
+  });
+  return () => {
+    if (map.style !== style) return;
+    // setLight merges properties. Supply MapLibre's defaults for the
+    // properties the theme left implicit before entering 3D.
+    map.setLight({
+      anchor: 'viewport',
+      position: [1.15, 210, 30],
+      color: '#ffffff',
+      intensity: 0.5,
+      ...original,
+    });
+  };
+}
+
 /** Keep a drag and its inertia on the same elevation plane. */
 export function stabilizeTerrainPan(map: Map, reducedMotion: boolean) {
   let holdingElevation = false;

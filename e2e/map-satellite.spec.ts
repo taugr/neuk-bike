@@ -192,7 +192,9 @@ for (const width of [320, 390, 1440]) {
 test('satellite survives 3D, theme changes and route framing', async ({
   page,
 }) => {
-  test.setTimeout(60_000);
+  // Rebuilding terrain for a second style and framing a route both wait
+  // for several rendered frames on software WebGL, as in the GPU reset test.
+  test.setTimeout(90_000);
   await installWindJourneyFixture(page);
   await page.goto(appUrl);
   await expectRenderedBasemap(page);

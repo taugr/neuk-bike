@@ -1,8 +1,10 @@
 import {
   parkingVertexShader,
+  parkingShadowPlane,
   parkingFragmentShader,
 } from './parking-model-shaders';
 import { parkingVertexStride as stride } from './parking-model-mesh';
+import { parkingShadowCell } from './parking-model-catalog';
 import {
   createParkingSurfaceTexture,
   parkingSurfaceMapFilename,
@@ -49,19 +51,58 @@ export type ParkingModelDisplay = {
 export const parkingModelsLayer = 'parking-models-3d';
 const layers = new WeakMap<Map, ParkingLayer>();
 type MeshBounds = { min: number[]; max: number[] };
-type GpuSurface = { buffer: WebGLBuffer; vao: WebGLVertexArrayObject };
+type GpuSurface = {
+  buffer: WebGLBuffer;
+  vao: WebGLVertexArrayObject;
+  vertices: Float32Array;
+};
 type GpuMesh = {
-  mesh: ParkingMesh;
+  shadowCell: number;
+  shadowPlane: ReturnType<typeof parkingShadowPlane>;
   opaque: GpuSurface;
   glass: GpuSurface | null;
   shadow: GpuSurface | null;
 };
-const attributes = [
-  [0, 3, 0],
-  [1, 3, 3],
-  [2, 4, 6],
-  [3, 1, 10],
-];
+// Keep XYZ as floats for precise picking. WebGL can expand the signed normals,
+// finish index and RGBA directly from two more words (20 bytes total, was 44).
+const packedStride = 5;
+function uploadSurface(
+  gl: WebGL2RenderingContext,
+  data: Float32Array,
+): GpuSurface {
+  const vertices = new Float32Array((data.length / stride) * packedStride);
+  const bytes = new Uint8ClampedArray(vertices.buffer);
+  const normals = new Int8Array(vertices.buffer);
+  for (let i = 0, j = 0; i < data.length; i += stride, j += packedStride) {
+    for (let k = 0; k < 3; k++) {
+      vertices[j + k] = data[i + k];
+      normals[j * 4 + 12 + k] = Math.round(data[i + 3 + k] * 127);
+    }
+    bytes[j * 4 + 15] = data[i + 10];
+    for (let k = 0; k < 4; k++) bytes[j * 4 + 16 + k] = data[i + 6 + k] * 255;
+  }
+  const vao = gl.createVertexArray()!;
+  const buffer = gl.createBuffer()!;
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+  for (let i = 0; i < 4; i++) gl.enableVertexAttribArray(i);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, packedStride * 4, 0);
+  gl.vertexAttribPointer(1, 3, gl.BYTE, true, packedStride * 4, 12);
+  gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, packedStride * 4, 16);
+  gl.vertexAttribPointer(3, 1, gl.UNSIGNED_BYTE, false, packedStride * 4, 15);
+  gl.bindVertexArray(null);
+  return { buffer, vao, vertices };
+}
+
+function releaseMesh(gl: WebGL2RenderingContext, mesh: GpuMesh) {
+  for (const surface of [mesh.opaque, mesh.glass, mesh.shadow]) {
+    if (!surface) continue;
+    gl.deleteVertexArray(surface.vao);
+    gl.deleteBuffer(surface.buffer);
+  }
+}
+
 const uniformNames = [
   'u_viewport',
   'u_satellite',
@@ -72,6 +113,8 @@ const uniformNames = [
   'u_matrix',
   'u_surface',
   'u_surface_ready',
+  'u_shadow_cell',
+  'u_shadow_plane',
 ] as const;
 type ShaderUniforms = Record<
   (typeof uniformNames)[number],
@@ -90,6 +133,7 @@ function meshBounds(mesh: ParkingMesh): MeshBounds {
 }
 type PlacedMesh = {
   opacity: number;
+  size: number;
   model: ParkingModel;
   gpu: GpuMesh;
   matrix: Float32Array;
@@ -102,11 +146,14 @@ export function modelMatrix(
   matrix: ArrayLike<number>,
   origin: { x: number; y: number; z: number },
   scale: number,
+  eastSlope = 0,
+  northSlope = 0,
 ) {
   const result = new Float32Array(16);
   for (let row = 0; row < 4; row++) {
-    result[row] = matrix[row] * scale;
-    result[4 + row] = -matrix[4 + row] * scale;
+    // Fit the base and its shadow to the pavement. Uprights remain vertical.
+    result[row] = (matrix[row] + matrix[8 + row] * eastSlope) * scale;
+    result[4 + row] = (-matrix[4 + row] + matrix[8 + row] * northSlope) * scale;
     result[8 + row] = matrix[8 + row] * scale;
     result[12 + row] =
       matrix[row] * origin.x +
@@ -142,7 +189,11 @@ class ParkingLayer implements CustomLayerInterface {
   id = parkingModelsLayer;
   type = 'custom' as const;
   renderingMode = '3d' as const;
-  models: ParkingModel[] = [];
+  private modelById = new globalThis.Map<string, ParkingModel>();
+  set models(models: ParkingModel[]) {
+    this.modelById.clear();
+    for (const model of models) this.modelById.set(model.point.id, model);
+  }
   satelliteContrast = false;
   trueScale = false;
   getVisibleArea?: () => ModelBounds;
@@ -225,44 +276,40 @@ class ParkingLayer implements CustomLayerInterface {
       ]),
     ) as ShaderUniforms;
   }
-  private gpu(gl: WebGL2RenderingContext, model: ParkingModel) {
-    const key = `${model.kind}:${model.covered}:${model.selected}:${this.satelliteContrast}`;
+  private gpu(
+    gl: WebGL2RenderingContext,
+    model: ParkingModel,
+    distant: boolean,
+  ) {
+    const { kind, covered, selected, standCount } = model;
+    const contrast = this.satelliteContrast && distant;
+    const key = `${kind}:${covered}:${standCount}:${selected}:${contrast}:${distant}`;
     const existing = this.buffers.get(key);
     if (existing) return existing;
-    const mesh = createParkingMesh(
-      model.kind,
-      model.covered,
-      model.selected,
-      this.satelliteContrast,
-    );
-    const upload = (data: Float32Array) => {
-      const vao = gl.createVertexArray()!;
-      const buffer = gl.createBuffer()!;
-      gl.bindVertexArray(vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      for (const [index, size, offset] of attributes) {
-        gl.enableVertexAttribArray(index);
-        gl.vertexAttribPointer(
-          index,
-          size,
-          gl.FLOAT,
-          false,
-          stride * 4,
-          offset * 4,
-        );
-      }
-      gl.bindVertexArray(null);
-      return { buffer, vao };
-    };
+    const mesh = createParkingMesh(kind, covered, selected, contrast, {
+      standCount,
+      distant,
+    });
     const value = {
-      mesh,
-      opaque: upload(mesh.opaque),
-      glass: mesh.glass.length ? upload(mesh.glass) : null,
-      shadow: mesh.shadow.length ? upload(mesh.shadow) : null,
+      shadowCell: parkingShadowCell(kind, covered, standCount),
+      shadowPlane: parkingShadowPlane(kind, covered, standCount),
+      opaque: uploadSurface(gl, mesh.opaque),
+      glass: mesh.glass.length ? uploadSurface(gl, mesh.glass) : null,
+      shadow: mesh.shadow.length ? uploadSurface(gl, mesh.shadow) : null,
     };
     this.buffers.set(key, value);
     return value;
+  }
+  private trimBuffers(gl: WebGL2RenderingContext) {
+    // Retain a small working set when travelling across many fixture types.
+    if (this.buffers.size <= 12) return;
+    const visible = new Set(this.placed.map((p) => p.gpu));
+    for (const [key, mesh] of this.buffers) {
+      if (visible.has(mesh)) continue;
+      releaseMesh(gl, mesh);
+      this.buffers.delete(key);
+      if (this.buffers.size <= 12) break;
+    }
   }
   private bindSurfaceMap(gl: WebGL2RenderingContext) {
     if (!this.surfaceImage && this.map.getZoom() >= parkingSurfaceMapZoom) {
@@ -293,7 +340,7 @@ class ParkingLayer implements CustomLayerInterface {
     this.renderedCount = 0;
     this.placed = [];
     const zoom = this.map.getZoom();
-    if (zoom < getParkingModelMinZoom(this.trueScale) || !this.models.length) {
+    if (zoom < getParkingModelMinZoom(this.trueScale) || !this.modelById.size) {
       this.display.clear();
       this.layout = [];
       this.layoutKey = '';
@@ -302,12 +349,10 @@ class ParkingLayer implements CustomLayerInterface {
     // Compile only when there is something to draw. Context restoration
     // explicitly invalidates handles, avoiding a GPU validity query per frame.
     if (!this.program) this.initialize(gl);
-    const scale = getParkingModelScale(this.trueScale);
+    const scale = getParkingModelScale(this.trueScale, zoom);
     const width = this.map.getCanvas().clientWidth,
       height = this.map.getCanvas().clientHeight;
-    const modelById = new globalThis.Map(
-      this.models.map((model) => [model.point.id, model]),
-    );
+    const modelById = this.modelById;
     const positions = new globalThis.Map<
       string,
       ReturnType<typeof projectModel>
@@ -319,38 +364,64 @@ class ParkingLayer implements CustomLayerInterface {
         offset,
       );
       const lngLat: [number, number] = [position.longitude, position.latitude];
-      const origin = MercatorCoordinate.fromLngLat(
-        lngLat,
-        this.map.queryTerrainElevation(lngLat) ?? 0,
-      );
+      const elevation = this.map.queryTerrainElevation(lngLat);
+      const origin = MercatorCoordinate.fromLngLat(lngLat, elevation ?? 0);
+      // Sample at the footprint scale only when slopes can be seen. Ignore
+      // missing DEM tiles or sharp drops at bridges and retaining walls.
+      const slope = (east: number, north: number) => {
+        if (elevation == null || zoom < parkingSurfaceMapZoom) return 0;
+        const anchor = offsetModelLocation(lngLat[0], lngLat[1], {
+          east,
+          north,
+        });
+        const z = this.map.queryTerrainElevation([
+          anchor.longitude,
+          anchor.latitude,
+        ]);
+        const gradient = ((z ?? elevation) - elevation) / (east + north);
+        return Math.abs(gradient) < 0.25 ? gradient : 0;
+      };
       const matrix = modelMatrix(
         args.defaultProjectionData.mainMatrix,
         origin,
         origin.meterInMercatorCoordinateUnits() * scale,
+        slope(1.5 * scale, 0),
+        slope(0, 1.5 * scale),
       );
-      const key = `${model.kind}:${model.covered}`;
+      const key = `${model.kind}:${model.covered}:${model.standCount}`;
       // Always reserve the selected outline too, so selection never moves neighbours.
       let extent = this.geometryBounds.get(key);
       if (!extent) {
-        extent = meshBounds(createParkingMesh(model.kind, model.covered, true));
+        extent = meshBounds(
+          createParkingMesh(model.kind, model.covered, true, false, {
+            standCount: model.standCount,
+          }),
+        );
         this.geometryBounds.set(key, extent);
       }
-      const corners = [extent.min[0], extent.max[0]].flatMap((x) =>
-        [extent.min[1], extent.max[1]].flatMap((y) =>
-          [extent.min[2], extent.max[2]].map((z) =>
-            project(matrix, x, y, z, width, height),
-          ),
-        ),
-      );
       const ground = project(matrix, 0, 0, 0, width, height);
       // Reserve the satellite silhouette in both styles to avoid style-driven shuffling.
       const padding = this.trueScale ? 0 : 2;
       const bounds = {
-        left: Math.min(...corners.map((p) => p.x)) - padding,
-        right: Math.max(...corners.map((p) => p.x)) + padding,
-        top: Math.min(...corners.map((p) => p.y)) - padding,
-        bottom: Math.max(...corners.map((p) => p.y)) + padding,
+        left: Infinity,
+        right: -Infinity,
+        top: Infinity,
+        bottom: -Infinity,
       };
+      for (let corner = 0; corner < 8; corner++) {
+        const { x, y } = project(
+          matrix,
+          (corner & 1 ? extent.max : extent.min)[0],
+          (corner & 2 ? extent.max : extent.min)[1],
+          (corner & 4 ? extent.max : extent.min)[2],
+          width,
+          height,
+        );
+        bounds.left = Math.min(bounds.left, x - padding);
+        bounds.right = Math.max(bounds.right, x + padding);
+        bounds.top = Math.min(bounds.top, y - padding);
+        bounds.bottom = Math.max(bounds.bottom, y + padding);
+      }
       return {
         ...position,
         ground,
@@ -369,46 +440,62 @@ class ParkingLayer implements CustomLayerInterface {
       return value;
     };
     const zero = { east: 0, north: 0 };
-    const ids = this.models
-      .filter((model) => {
-        const { ground, bounds } = projection(model.point.id, zero);
-        return (
+    // During a gesture the collision solver keeps the previous layout. Only
+    // reproject those placements, not every candidate in the parking chunk.
+    const retainLayout = this.layout.length > 0 && this.map.isMoving();
+    const ids: string[] = [];
+    if (!retainLayout) {
+      for (const id of modelById.keys()) {
+        const { ground, bounds } = projection(id, zero);
+        if (
           ground.w > 0 &&
           Object.values(bounds).every(Number.isFinite) &&
           ground.x >= -100 &&
           ground.y >= -100 &&
           ground.x <= width + 100 &&
           ground.y <= height + 100
-        );
-      })
-      .map((model) => model.point.id);
-    const area = this.getVisibleArea?.() ?? {
-      left: 0,
-      right: width,
-      top: 0,
-      bottom: height,
-    };
+        )
+          ids.push(id);
+      }
+    }
+    const visibleArea = () =>
+      this.getVisibleArea?.() ?? {
+        left: 0,
+        right: width,
+        top: 0,
+        bottom: height,
+      };
+    // Reading the sheet rectangle forces style and layout on mobile.
+    const area = retainLayout ? undefined : visibleArea();
     const center = this.map.getCenter();
-    const key = JSON.stringify([
-      width,
-      height,
-      area.left,
-      area.right,
-      area.top,
-      area.bottom,
-      center.lng,
-      center.lat,
-      zoom,
-      scale,
-      this.map.getPitch(),
-      this.map.getBearing(),
-      ids.map((id) => {
-        const m = modelById.get(id)!;
-        return [id, m.point.longitude, m.point.latitude, m.kind, m.covered];
-      }),
-    ]);
-    const needsLayout =
-      key !== this.layoutKey && (!this.map.isMoving() || !this.layout.length);
+    const key = !area
+      ? this.layoutKey
+      : JSON.stringify([
+          width,
+          height,
+          area.left,
+          area.right,
+          area.top,
+          area.bottom,
+          center.lng,
+          center.lat,
+          zoom,
+          scale,
+          this.map.getPitch(),
+          this.map.getBearing(),
+          ids.map((id) => {
+            const m = modelById.get(id)!;
+            return [
+              id,
+              m.point.longitude,
+              m.point.latitude,
+              m.kind,
+              m.covered,
+              m.standCount,
+            ];
+          }),
+        ]);
+    const needsLayout = key !== this.layoutKey;
     if (needsLayout) {
       const previous = new globalThis.Map(
         this.layout
@@ -435,7 +522,11 @@ class ParkingLayer implements CustomLayerInterface {
       const position = projection(model.point.id, placement.offset);
       const neutral = members.some((id) => {
         const other = modelById.get(id)!;
-        return other.kind !== model.kind || other.covered !== model.covered;
+        return (
+          other.kind !== model.kind ||
+          other.covered !== model.covered ||
+          other.standCount !== model.standCount
+        );
       });
       const size = Math.max(
         position.bounds.right - position.bounds.left,
@@ -444,13 +535,22 @@ class ParkingLayer implements CustomLayerInterface {
       const opacity = this.trueScale
         ? Math.min(1, Math.max(0, (size - 0.8) / 2.2))
         : 1;
-      if (!neutral && opacity > 0) {
+      const { left, right, top, bottom } = position.bounds;
+      if (
+        !neutral &&
+        opacity > 0 &&
+        left <= width &&
+        top <= height &&
+        right >= 0 &&
+        bottom >= 0
+      ) {
         const selected = members.some((id) => modelById.get(id)!.selected);
         const rendered = { ...model, selected };
         this.placed.push({
           opacity,
+          size,
           model: rendered,
-          gpu: this.gpu(gl, rendered),
+          gpu: this.gpu(gl, rendered, size < 48),
           matrix: position.matrix,
           depth: position.ground.z,
           bounds: position.bounds,
@@ -492,12 +592,13 @@ class ParkingLayer implements CustomLayerInterface {
           preferred: value.buttonOffset,
         })),
         this.placed.map((p) => p.bounds),
-        area,
+        area ?? visibleArea(),
         this.getControlBounds?.(),
       );
     }
     for (const [id, value] of this.display)
       value.buttonOffset = this.buttonOffsets.get(id) ?? value.buttonOffset;
+    this.trimBuffers(gl);
     if (!this.placed.length) return;
     gl.useProgram(this.program);
     this.bindSurfaceMap(gl);
@@ -512,10 +613,13 @@ class ParkingLayer implements CustomLayerInterface {
     const outlineLocation = uniforms.u_outline;
     const pixelRatio = gl.drawingBufferWidth / Math.max(1, width);
     // Give subpixel tubes a little more body at the first model zooms.
-    const hasOutline = this.satelliteContrast && !this.trueScale;
-    const expansion = hasOutline
-      ? Math.max(0, 19 - this.map.getZoom()) * 0.3 * pixelRatio
-      : 0;
+    const outlineWidth =
+      this.satelliteContrast && !this.trueScale
+        ? Math.max(0, Math.min(0.9, (20 - zoom) * 0.38)) * pixelRatio
+        : 0;
+    const expansion =
+      Math.max(0, Math.min(0.36, ((this.trueScale ? 20 : 19) - zoom) * 0.17)) *
+      pixelRatio;
     // Preserve MapLibre's depth range, which reserves space for map layers.
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
@@ -527,32 +631,41 @@ class ParkingLayer implements CustomLayerInterface {
       pitch = (this.map.getPitch() * Math.PI) / 180;
     gl.uniform3f(
       uniforms.u_view,
-      Math.sin(bearing) * Math.sin(pitch),
+      -Math.sin(bearing) * Math.sin(pitch),
       -Math.cos(bearing) * Math.sin(pitch),
       Math.cos(pitch),
     );
     const matrixLocation = uniforms.u_matrix;
     const draw = (placed: PlacedMesh, part: keyof ParkingMesh) => {
-      const data = placed.gpu.mesh[part];
       const surface = placed.gpu[part];
       if (!surface) return;
+      const bakedShadow = part === 'shadow' && this.surfaceUploaded;
+      if (bakedShadow) {
+        gl.uniform1f(uniforms.u_shadow_cell, placed.gpu.shadowCell);
+        gl.uniform4f(uniforms.u_shadow_plane, ...placed.gpu.shadowPlane);
+      }
       gl.uniformMatrix4fv(matrixLocation, false, placed.matrix);
       gl.uniform1f(uniforms.u_opacity, placed.opacity);
       gl.bindVertexArray(surface.vao);
-      gl.drawArrays(gl.TRIANGLES, 0, data.length / stride);
+      gl.drawArrays(
+        gl.TRIANGLES,
+        0,
+        bakedShadow ? 6 : surface.vertices.length / packedStride,
+      );
     };
     if (this.trueScale || zoom >= parkingSurfaceMapZoom) {
       gl.depthMask(false);
       gl.uniform1i(outlineLocation, 0);
       gl.uniform1f(expandLocation, 0);
-      for (const placed of this.placed) draw(placed, 'shadow');
+      for (const placed of this.placed)
+        if (placed.size >= 14) draw(placed, 'shadow');
     }
-    if (hasOutline) {
+    if (outlineWidth > 0) {
       // Paint the narrow silhouette first without writing depth, so the real
       // surfaces cover its interior. Glazing keeps its open, transparent shape.
       gl.depthMask(false);
       gl.uniform1i(outlineLocation, 1);
-      gl.uniform1f(expandLocation, expansion + 1.1 * pixelRatio);
+      gl.uniform1f(expandLocation, expansion + outlineWidth);
       for (const placed of this.placed) draw(placed, 'opaque');
     }
     gl.uniform1i(outlineLocation, 0);
@@ -585,27 +698,30 @@ class ParkingLayer implements CustomLayerInterface {
         point.y > placed.bounds.bottom
       )
         continue;
-      for (const data of [placed.gpu.mesh.opaque, placed.gpu.mesh.glass]) {
-        for (let i = 0; i < data.length; i += stride * 3) {
-          const p = [0, 1, 2].map((j) =>
-            project(
-              placed.matrix,
-              data[i + j * stride],
-              data[i + j * stride + 1],
-              data[i + j * stride + 2],
-              width,
-              height,
-            ),
+      for (const surface of [placed.gpu.opaque, placed.gpu.glass]) {
+        if (!surface) continue;
+        const data = surface.vertices;
+        const vertex = (i: number) =>
+          project(
+            placed.matrix,
+            data[i],
+            data[i + 1],
+            data[i + 2],
+            width,
+            height,
           );
-          if (p.some((v) => v.w <= 0)) continue;
+        for (let i = 0; i < data.length; i += packedStride * 3) {
+          const a = vertex(i),
+            b = vertex(i + packedStride),
+            c = vertex(i + 2 * packedStride);
+          if (a.w <= 0 || b.w <= 0 || c.w <= 0) continue;
           if (
-            point.x < Math.min(...p.map((v) => v.x)) ||
-            point.x > Math.max(...p.map((v) => v.x)) ||
-            point.y < Math.min(...p.map((v) => v.y)) ||
-            point.y > Math.max(...p.map((v) => v.y))
+            point.x < Math.min(a.x, b.x, c.x) ||
+            point.x > Math.max(a.x, b.x, c.x) ||
+            point.y < Math.min(a.y, b.y, c.y) ||
+            point.y > Math.max(a.y, b.y, c.y)
           )
             continue;
-          const [a, b, c] = p;
           const denominator =
             (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y);
           if (Math.abs(denominator) < 1e-8) continue;
@@ -639,12 +755,7 @@ class ParkingLayer implements CustomLayerInterface {
     gl.deleteTexture(this.surfaceTexture);
     this.surfaceTexture = null;
     this.surfaceUploaded = false;
-    for (const value of this.buffers.values())
-      for (const surface of [value.opaque, value.glass, value.shadow]) {
-        if (!surface) continue;
-        gl.deleteVertexArray(surface.vao);
-        gl.deleteBuffer(surface.buffer);
-      }
+    for (const value of this.buffers.values()) releaseMesh(gl, value);
     this.buffers.clear();
     this.placed = [];
     this.renderedCount = 0;

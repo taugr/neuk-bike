@@ -64,6 +64,7 @@ test('selecting a neuk behind an Edinburgh building turns to a clear bearing in 
 }) => {
   test.slow();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.clock.install();
   await page.route('https://services.arcgisonline.com/**', (route) =>
     route.fulfill({ contentType: 'image/png', path: tilePath }),
   );
@@ -126,7 +127,12 @@ test('selecting a neuk behind an Edinburgh building turns to a clear bearing in 
     observer.observe(needle, { attributeFilter: ['style'] });
     return { centers, bearings, observer };
   });
+  // On software WebGL a single frame can take most of the 850 ms turn.
+  // Sample the real easing at fixed intervals so a jump still fails the test.
+  await page.clock.pauseAt(new Date(Date.now() + 5_000));
   await map.getByTestId('parking-marker-cec:492').click();
+  for (let frame = 0; frame < 7; frame++) await page.clock.fastForward(160);
+  await page.clock.resume();
   await expect(
     map.getByRole('button', {
       name: 'Open Street View for Raeburn Place near Dean Street',
@@ -824,14 +830,12 @@ test('Waverley shows separate bounded models with individually selectable button
         for (let j = i + 1; j < boxes.length; j++) {
           const a = boxes[i]!,
             b = boxes[j]!;
-          if (
-            !(
-              a.x + a.width <= b.x ||
-              b.x + b.width <= a.x ||
-              a.y + a.height <= b.y ||
-              b.y + b.height <= a.y
-            )
-          )
+          if (!(
+            a.x + a.width <= b.x ||
+            b.x + b.width <= a.x ||
+            a.y + a.height <= b.y ||
+            b.y + b.height <= a.y
+          ))
             return false;
         }
       return true;
@@ -839,24 +843,25 @@ test('Waverley shows separate bounded models with individually selectable button
     .toBe(true);
   await expect
     .poll(async () => {
-      const bounds = await Promise.all(
-        buttons.map(async (button) =>
-          JSON.parse((await button.getAttribute('data-model-bounds'))!),
-        ),
+      // The control can be reachable before the newly centred mesh has
+      // been projected. Require all three bounds before testing overlap.
+      const values = await Promise.all(
+        buttons.map((button) => button.getAttribute('data-model-bounds')),
       );
+      if (values.some((value) => !value))
+        return ['waiting for model bounds', values];
+      const bounds = values.map((value) => JSON.parse(value!));
       const collisions = [];
       for (let i = 0; i < bounds.length; i++)
         for (let j = i + 1; j < bounds.length; j++) {
           const a = bounds[i],
             b = bounds[j];
-          if (
-            !(
-              a.right <= b.left ||
-              b.right <= a.left ||
-              a.bottom <= b.top ||
-              b.bottom <= a.top
-            )
-          )
+          if (!(
+            a.right <= b.left ||
+            b.right <= a.left ||
+            a.bottom <= b.top ||
+            b.bottom <= a.top
+          ))
             collisions.push([ids[i], ids[j], a, b]);
         }
       return collisions;
@@ -926,8 +931,12 @@ test('new type aliases render distinct models and retain individual selection', 
   });
   await page.goto(appUrl);
   await expectRenderedBasemap(page);
+  // The rewritten parking chunk can arrive after the basemap. Let the
+  // nearby results frame the camera before we measure single zoom steps.
+  await expect(page.getByTestId('parking-marker-cec:178')).toBeVisible();
   await page.getByRole('button', { name: 'Switch to 3D map' }).click();
   const map = page.getByTestId('parking-map');
+  await expectPitch(map, 55);
   while (Number(await map.getAttribute('data-map-zoom')) < 18) {
     const zoom = Number(await map.getAttribute('data-map-zoom'));
     await page.getByRole('button', { name: 'Zoom in', exact: true }).click();

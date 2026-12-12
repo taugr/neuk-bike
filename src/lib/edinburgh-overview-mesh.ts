@@ -1,4 +1,5 @@
-import { decodeEdinburghMesh, edinburghMeshZoom } from './edinburgh-mesh';
+import { edinburghMeshLayout, edinburghMeshZoom } from './edinburgh-mesh';
+import { unpackEdinburghTile } from './edinburgh-packed-tile';
 
 export const edinburghOverviewZoom = 14;
 export const edinburghCityOverviewZoom = 13;
@@ -25,32 +26,10 @@ export function decodeEdinburghOverview(
   y: number,
   zoom = edinburghOverviewZoom,
 ) {
-  if (bytes.byteLength <= edinburghOverviewHeaderBytes)
-    throw new Error('Invalid Edinburgh overview mesh');
-  const mesh = decodeEdinburghMesh(
+  return unpackEdinburghTile(
     bytes,
-    x,
-    y,
-    zoom,
-    edinburghOverviewHeaderBytes,
+    edinburghMeshLayout(x, y, zoom, edinburghOverviewHeaderBytes),
   );
-  // Keep the small lookup tables without retaining the decompressed mesh.
-  const ends = new Uint32Array(
-    bytes,
-    0,
-    edinburghOverviewChildCount * 2,
-  ).slice();
-  const roofEnds = ends.subarray(0, edinburghOverviewChildCount);
-  const wallEnds = ends.subarray(edinburghOverviewChildCount);
-  const valid = (offsets: Uint32Array, count: number) =>
-    offsets.at(-1) === count &&
-    offsets.every((end, i) => end % 3 === 0 && (!i || end >= offsets[i - 1]));
-  if (
-    !valid(roofEnds, mesh.roofs.indices.length) ||
-    !valid(wallEnds, mesh.walls.indices.length)
-  )
-    throw new Error('Invalid Edinburgh overview tile ranges');
-  return { mesh, roofEnds, wallEnds };
 }
 
 export type EdinburghOverviewMesh = ReturnType<typeof decodeEdinburghOverview>;

@@ -160,6 +160,7 @@ type CycleParkingMapProps = {
   windLabel?: string;
   rain?: RainSnapshot | null;
   userLocation: UserLocation;
+  initialLocationPending: boolean;
   referenceLocationLabel: string;
   isReferenceCurrentLocation: boolean;
   currentLocationFocusRequestId: number;
@@ -1907,6 +1908,7 @@ export default function CycleParkingMap({
   windLabel = '',
   rain = null,
   userLocation,
+  initialLocationPending,
   referenceLocationLabel,
   isReferenceCurrentLocation,
   currentLocationFocusRequestId,
@@ -2011,24 +2013,33 @@ export default function CycleParkingMap({
   const [styleRevision, setStyleRevision] = useState(0);
   const [aerialPreview] = useState(isLocalAerialPreview);
   const [lidarPreview] = useState(isLocalLidarPreview);
+  // The default Edinburgh reference is provisional until the finder has
+  // resolved a shared location, saved area or fallback. A map can load first.
+  const startupRef = useRef({ initialLocationPending, userLocation });
+  startupRef.current = { initialLocationPending, userLocation };
   const [viewport, setViewport] = useState<{
     bounds: ParkingMapBounds | null;
     center: [number, number] | null;
+    provisional: boolean;
     zoom: number;
     pitch: number;
     terrainSource: string;
   }>({
     bounds: null,
     center: null,
+    provisional: true,
     zoom: 13,
     pitch: 0,
     terrainSource: 'none',
   });
   const edinburghCity = aerialPreview
     ? isLocalEdinburghBuildingsPreview()
-    : viewport.zoom >= 11 &&
+    : !initialLocationPending &&
+      viewport.zoom >= 11 &&
       isNearEdinburghBuildings(
-        viewport.center ?? [userLocation.longitude, userLocation.latitude],
+        viewport.center && !viewport.provisional
+          ? viewport.center
+          : [userLocation.longitude, userLocation.latitude],
       );
   const basemapLayerIdsRef = useRef<string[]>([]);
   const satelliteLoaded = useMapSatellite(
@@ -2129,24 +2140,30 @@ export default function CycleParkingMap({
     if (!map || !isMapStyleLoaded || !aerialBuildingsEnabled) return;
     const removeBuildings = addAerialBuildings(map, edinburghCity);
     if (!removeBuildings) return;
-    if (!aerialPreview && !edinburghCity) return removeBuildings;
     let active = true;
-    let removeRoofs: (() => void) | undefined;
-    void import('@/lib/map-aerial-roofs')
-      .then(({ addAerialRoofs }) => {
+    let removeDetail: (() => void) | undefined;
+    const loadDetail = async () => {
+      if (aerialPreview || edinburghCity) {
+        const { addAerialRoofs } = await import('@/lib/map-aerial-roofs');
         if (active)
-          removeRoofs = addAerialRoofs(
+          removeDetail = addAerialRoofs(
             map,
             lidarPreview || edinburghCity,
             edinburghCity,
           );
-      })
-      .catch((error: unknown) => {
-        if (active) console.warn('Unable to load satellite roofs.', error);
-      });
+      } else {
+        const { addExtrusionDetail } =
+          await import('@/lib/map-extrusion-detail');
+        if (active) removeDetail = addExtrusionDetail(map);
+      }
+    };
+    void loadDetail().catch((error: unknown) => {
+      if (active)
+        console.warn('Unable to load satellite building detail.', error);
+    });
     return () => {
       active = false;
-      removeRoofs?.();
+      removeDetail?.();
       removeBuildings();
     };
   }, [
@@ -2222,6 +2239,7 @@ export default function CycleParkingMap({
     ({ bounds, zoom }: { bounds: ParkingMapBounds; zoom: number }) => {
       onViewportChangeRef.current(bounds, zoom);
       const mapCenter = mapRef.current?.getCenter();
+      const provisional = startupRef.current.initialLocationPending;
       const center = mapCenter
         ? ([mapCenter.lng, mapCenter.lat] satisfies [number, number])
         : null;
@@ -2229,6 +2247,7 @@ export default function CycleParkingMap({
       const terrainSource = mapRef.current?.getTerrain()?.source ?? 'none';
       setViewport((current) => {
         if (
+          current.provisional === provisional &&
           current.pitch === pitch &&
           current.terrainSource === terrainSource &&
           current.zoom === zoom &&
@@ -2242,7 +2261,7 @@ export default function CycleParkingMap({
           return current;
         }
 
-        return { bounds, center, zoom, pitch, terrainSource };
+        return { bounds, center, provisional, zoom, pitch, terrainSource };
       });
     },
     [],
@@ -2498,7 +2517,9 @@ export default function CycleParkingMap({
               pixelRatio: Math.min(window.devicePixelRatio, 2),
             }
           : {}),
-        center: savedCameraRef.current?.center ?? toLngLat(defaultCenter),
+        center:
+          savedCameraRef.current?.center ??
+          toLngLat(userLocationToPoint(startupRef.current.userLocation)),
         container,
         dragRotate: true,
         locale: getMapLibreLocale(mapLocaleRef.current),
@@ -3773,6 +3794,9 @@ export default function CycleParkingMap({
         count: SVGTextElement;
       }
     >();
+    // Off-screen models may make up most of a chunk. Reset each control
+    // once on exit instead of rewriting its DOM attributes on every frame.
+    const offscreenModels = new Set<string>();
     const updateModelControls = () => {
       for (const model of models) {
         const id = model.point.id;
@@ -3780,6 +3804,8 @@ export default function CycleParkingMap({
         const display = getParkingModelDisplay(map, id);
         if (!entry?.element || isDirectionsMode) continue;
         if (!display) {
+          if (offscreenModels.has(id)) continue;
+          offscreenModels.add(id);
           // Keep offscreen controls keyboard reachable, as ordinary map pins are.
           // Clear any old display offset when their mesh leaves the render area.
           const location = entry.marker.getLngLat();
@@ -3808,6 +3834,7 @@ export default function CycleParkingMap({
           }
           continue;
         }
+        offscreenModels.delete(id);
         const {
           longitude,
           latitude,
@@ -4563,7 +4590,7 @@ export default function CycleParkingMap({
         data-parking-model-features={renderedModelFeatureCount}
         data-parking-model-scale={
           (aerialPreview || edinburghCity) && showParkingModels
-            ? getParkingModelScale(trueScaleParking)
+            ? getParkingModelScale(trueScaleParking, viewport.zoom)
             : undefined
         }
         data-parking-model-contrast={satelliteLoaded ? 'high' : 'standard'}

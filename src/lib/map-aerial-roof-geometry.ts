@@ -4,6 +4,7 @@ import {
   type LngLatBounds,
   type Map as LibreMap,
 } from 'maplibre-gl';
+import { roofBands } from './map-roof-bands';
 import type { ShopfrontMatcher } from './map-aerial-shopfronts';
 import { appendAerialWalls } from './map-aerial-walls';
 import { stockbridgeTerraceFaces } from './stockbridge-terraces';
@@ -44,7 +45,6 @@ export const wallOriginTile = { x: minTileX, y: minTileY, z: roofImageryZoom };
 const wallOrigin = { x: minTileX / tileCount, y: minTileY / tileCount };
 
 type Point = { x: number; y: number };
-type Edge = { start: Point; end: Point };
 export type RoofTile = { x: number; y: number; z: number; vertices: number[] };
 
 export function roofTileKey(x: number, y: number, z: number) {
@@ -67,39 +67,11 @@ export function roofDetailTilesInView(
   };
 }
 
-function xAtY({ start, end }: Edge, y: number) {
-  return start.x + ((y - start.y) / (end.y - start.y)) * (end.x - start.x);
-}
-
-/** Split a polygon into horizontal bands. Pair crossings using even-odd fill,
- * so concave outlines and interior courtyards keep their shape. */
 export function roofTriangles(rings: readonly Point[][]) {
-  const levels = [...new Set(rings.flatMap((ring) => ring.map(({ y }) => y)))];
-  levels.sort((a, b) => a - b);
-  const edges = rings.flatMap((ring) =>
-    ring.flatMap((start, index) => {
-      const end = ring[(index + 1) % ring.length];
-      return start.y === end.y ? [] : [{ start, end }];
-    }),
-  );
   const triangles: Point[][] = [];
-  for (let row = 1; row < levels.length; row++) {
-    const top = levels[row - 1];
-    const bottom = levels[row];
-    const middle = (top + bottom) / 2;
-    const crossings = edges
-      .filter(({ start, end }) => start.y < middle !== end.y < middle)
-      .sort((a, b) => xAtY(a, middle) - xAtY(b, middle));
-    for (let i = 1; i < crossings.length; i += 2) {
-      const left = crossings[i - 1];
-      const right = crossings[i];
-      const a = { x: xAtY(left, top), y: top };
-      const b = { x: xAtY(right, top), y: top };
-      const c = { x: xAtY(right, bottom), y: bottom };
-      const d = { x: xAtY(left, bottom), y: bottom };
-      if (a.x < b.x) triangles.push([a, b, c]);
-      if (d.x < c.x) triangles.push([a, c, d]);
-    }
+  for (const [a, b, c, d] of roofBands(rings)) {
+    if (a.x < b.x) triangles.push([a, b, c]);
+    if (d.x < c.x) triangles.push([a, c, d]);
   }
   return triangles;
 }
@@ -112,6 +84,9 @@ type Footprint = {
   historic?: ReturnType<typeof historicFacadeFaces>;
 };
 
+// The v4 city tiles retain this fixed non-unit axis on Waverley shed
+// sections. All other buildings use a normalised edge from their outline.
+export const trainShedAxis = { x: 0.984, y: -0.177 };
 const trainShedSample = MercatorCoordinate.fromLngLat([-3.1889, 55.95228]);
 
 // Choose an interior point with enough clearance for a small imagery sample,
@@ -466,9 +441,7 @@ export function buildAerialBuildings(
           if (x * x + y * y > 0.22 ** 2) pitched++;
         pitchedShare = pitched / normals.size;
       }
-      const axis = trainShed
-        ? { x: 0.984, y: -0.177 }
-        : roofMaterialAxis(rings[0]);
+      const axis = trainShed ? trainShedAxis : roofMaterialAxis(rings[0]);
       const modeled = modeledFrontage && profile?.measured && !trainShed;
       let includesModeledRoof = false;
       const [minX, minY, maxX, maxY] = princesStreetModeledRoofBounds;

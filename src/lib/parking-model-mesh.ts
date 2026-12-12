@@ -41,6 +41,10 @@ export function createParkingMesh(
   covered: boolean,
   selected = false,
   satelliteContrast = false,
+  {
+    distant = false,
+    standCount = 3,
+  }: { distant?: boolean; standCount?: 1 | 2 | 3 } = {},
 ): ParkingMesh {
   const opaque: number[] = [],
     glass: number[] = [],
@@ -50,9 +54,9 @@ export function createParkingMesh(
   const accent: Color = [20 / 255, 184 / 255, 166 / 255, 1];
   const steel: Color = [0.62, 0.71, 0.73, 1];
   const hardware: Color = [0.43, 0.47, 0.48, 1];
-  const frame: Color = selected ? accent : [0.19, 0.23, 0.25, 1];
-  const body: Color = selected ? accent : [0.26, 0.4, 0.36, 1];
-  const trim: Color = [0.37, 0.41, 0.4, 1];
+  const frame: Color = selected ? accent : [0.21, 0.26, 0.28, 1];
+  const body: Color = selected ? accent : [0.22, 0.36, 0.32, 1];
+  const trim: Color = [0.36, 0.395, 0.385, 1];
   const rubber: Color = [0.15, 0.16, 0.16, 1];
   // Finish indices match the shader and survive satellite palette changes.
   const finishes = new Map<Color, number>([
@@ -112,7 +116,9 @@ export function createParkingMesh(
     slope = 0,
     bottomSlope = 0,
   ) => {
-    if (b >= 0.01 && b < 0.027) contact(x, y, w, d);
+    // Skip subpixel bolts, brackets and hinges in the distant mesh.
+    if (distant && b > 0.05 && Math.max(w, d, h - b) < 0.18) return;
+    if (b >= 0.005 && b < 0.027) contact(x, y, w, d);
     const p: Vec3[] = [
       [x - w / 2, y - d / 2, b],
       [x + w / 2, y - d / 2, b],
@@ -153,6 +159,10 @@ export function createParkingMesh(
     bevel: number,
     baseInset = 0,
   ) => {
+    if (distant) {
+      box(x, y, w, d, b, h, color);
+      return;
+    }
     if (b < 0.027) contact(x, y, w, d);
     const ring = (z: number, inset: number, taper = 0): Vec3[] => {
       const a = w / 2 - inset - taper,
@@ -199,6 +209,7 @@ export function createParkingMesh(
     sides = 12,
     capColor = color,
   ) => {
+    if (distant) sides = 6;
     const closed = Math.hypot(...sub(path[0], path[path.length - 1])) < 1e-6;
     const tangents = path.map((_, i) =>
       unit(
@@ -280,6 +291,22 @@ export function createParkingMesh(
         vertex(opaque, rings[i][(j + 1) % sides].p, n, capColor);
       }
   };
+  const bolt = (bx: number, by: number, z: number, size: number) => {
+    // The bottom is embedded in the plate. Only the exposed hex head needs faces.
+    const head: Vec3[] = Array.from({ length: 6 }, (_, j) => [
+      bx + size * Math.cos((j * Math.PI) / 3),
+      by + size * Math.sin((j * Math.PI) / 3),
+      z + size,
+    ]);
+    for (let j = 0; j < head.length; j++) {
+      const a = head[j],
+        b = head[(j + 1) % head.length];
+      flatQuad([[a[0], a[1], z], [b[0], b[1], z], b, a], steel);
+    }
+    for (let j = 1; j < head.length - 1; j++)
+      for (const p of [head[0], head[j], head[j + 1]])
+        vertex(opaque, p, [0, 0, 1], steel);
+  };
   const flange = (x: number, y: number, radius: number, color = hardware) => {
     contact(x, y, radius * 2, radius * 2);
     tube(
@@ -291,24 +318,12 @@ export function createParkingMesh(
       color,
       10,
     );
+    if (distant) return;
     for (let i = 0; i < 3; i++) {
       const angle = (i * 2 * Math.PI) / 3;
       const bx = x + radius * 0.72 * Math.cos(angle);
       const by = y + radius * 0.72 * Math.sin(angle);
-      // The bottom is embedded in the plate. Only the exposed hex head needs faces.
-      const head: Vec3[] = Array.from({ length: 6 }, (_, j) => [
-        bx + 0.017 * Math.cos((j * Math.PI) / 3),
-        by + 0.017 * Math.sin((j * Math.PI) / 3),
-        0.045,
-      ]);
-      for (let j = 0; j < head.length; j++) {
-        const a = head[j],
-          b = head[(j + 1) % head.length];
-        flatQuad([[a[0], a[1], 0.029], [b[0], b[1], 0.029], b, a], steel);
-      }
-      for (let j = 1; j < head.length - 1; j++)
-        for (const p of [head[0], head[j], head[j + 1]])
-          vertex(opaque, p, [0, 0, 1], steel);
+      bolt(bx, by, 0.029, 0.017);
     }
   };
   const hoop = (
@@ -318,16 +333,19 @@ export function createParkingMesh(
     h: number,
     radius = 0.048,
     alongDepth = false,
+    finish = steel,
+    base = 0.028,
   ) => {
     const bend = Math.min(w * 0.32, h * 0.17);
     const left = x - w / 2;
     const right = x + w / 2;
     const shoulder = h - bend;
-    const path: Vec3[] = [[left, y, 0.028]];
+    const path: Vec3[] = [[left, y, base]];
     for (let corner = 0; corner < 2; corner++) {
       const cx = corner === 0 ? left + bend : right - bend;
-      for (let i = 0; i <= 5; i++) {
-        const angle = Math.PI * (1 - corner / 2 - i / 10);
+      const steps = distant ? 2 : 5;
+      for (let i = 0; i <= steps; i++) {
+        const angle = Math.PI * (1 - corner / 2 - i / (2 * steps));
         path.push([
           cx + Math.cos(angle) * bend,
           y,
@@ -335,11 +353,11 @@ export function createParkingMesh(
         ]);
       }
     }
-    path.push([right, y, 0.028]);
+    path.push([right, y, base]);
     tube(
       alongDepth ? path.map(([px, , z]): Vec3 => [x, y + px - x, z]) : path,
       radius,
-      steel,
+      finish,
     );
   };
   const line = (a: Vec3, b: Vec3, radius = 0.045, color = steel) =>
@@ -352,10 +370,10 @@ export function createParkingMesh(
     thickness = 0.04,
   ) =>
     tube(
-      Array.from({ length: 25 }, (_, i): Vec3 => [
-        x + Math.cos((i * Math.PI) / 12) * radius,
+      Array.from({ length: distant ? 13 : 25 }, (_, i): Vec3 => [
+        x + Math.cos((i * Math.PI) / (distant ? 6 : 12)) * radius,
         y,
-        z + Math.sin((i * Math.PI) / 12) * radius,
+        z + Math.sin((i * Math.PI) / (distant ? 6 : 12)) * radius,
       ]),
       thickness,
       steel,
@@ -367,10 +385,35 @@ export function createParkingMesh(
       box(x + dx, y, 0.032, 0.032, 0.06, 0.085, hardware);
   };
   const channel = (x: number, z: number, length = 2.05) => {
-    box(x, 0, 0.19, length, z, z + 0.045, steel);
-    for (const side of [-1, 1])
-      box(x + side * 0.11, 0, 0.035, length, z, z + 0.11, hardware);
-    box(x, length / 2 - 0.08, 0.19, 0.12, z, z + 0.1, rubber);
+    // A folded steel tray with a narrow tyre bed and rolled lips.
+    box(x, 0, 0.15, length, z, z + 0.022, hardware);
+    for (const side of [-1, 1]) {
+      box(x + side * 0.065, 0, 0.016, length, z, z + 0.079, steel);
+      if (!distant)
+        box(x + side * 0.073, 0, 0.025, length, z + 0.075, z + 0.084, steel);
+    }
+    box(x, length / 2 - 0.08, 0.114, 0.12, z, z + 0.1, rubber);
+    if (!distant) {
+      box(x, 0, 0.055, length - 0.025, z + 0.022, z + 0.026, trim);
+      for (const end of [-1, 1])
+        bolt(x, end * (length / 2 - 0.21), z + 0.026, 0.011);
+    }
+  };
+  const vent = (x: number, y: number, z: number, width: number) => {
+    box(x, y, width, 0.009, z, z + 0.027, rubber);
+    if (distant) return;
+    // A tilted louvre catches the sky above a dark ventilation slot.
+    const a = x - width / 2,
+      b = x + width / 2;
+    flatQuad(
+      [
+        [a, y - 0.026, z + 0.014],
+        [b, y - 0.026, z + 0.014],
+        [b, y - 0.004, z + 0.035],
+        [a, y - 0.004, z + 0.035],
+      ],
+      trim,
+    );
   };
   const leaf = (base: Vec3, tip: Vec3, width: number, color: Color) => {
     const middle = mul(add(base, tip), 0.5);
@@ -388,8 +431,10 @@ export function createParkingMesh(
     // which have no metal frame to highlight. Lift it above ground level.
     const outline: Vec3[] = [];
     for (let corner = 0; corner < 4; corner++) {
-      const x = corner === 0 || corner === 3 ? 1.53 : -1.53;
-      const y = corner < 2 ? 1.255 : -1.255;
+      const stand = kind === 'stands' && !covered;
+      const x = (corner === 0 || corner === 3 ? 1 : -1) * (stand ? 0.68 : 1.53);
+      const y =
+        (corner < 2 ? 1 : -1) * (stand ? 0.3 + (standCount - 1) * 0.6 : 1.255);
       for (let step = 0; step <= 4; step++) {
         const angle = ((corner + step / 4) * Math.PI) / 2;
         outline.push([
@@ -403,9 +448,39 @@ export function createParkingMesh(
     tube(outline, 0.04, accent, 8);
   }
   if (kind === 'stands') {
-    for (const y of [-0.9, 0, 0.9]) {
-      hoop(0, y, 1.14, 1.12);
-      for (const x of [-0.57, 0.57]) flange(x, y, 0.102);
+    // Transport Scotland, Cycling by Design §6.2: 750 mm finished height,
+    // 60 mm tube, 900 mm overall width, 1200 mm centres and end tapping rails.
+    // The surface-mounted variant follows Edinburgh's C7 plate and banding.
+    const banded: Color = [...steel];
+    finishes.set(banded, 8);
+    for (let i = 0; i < standCount; i++) {
+      const y = (i - (standCount - 1) / 2) * 1.2;
+      hoop(0, y, 0.84, 0.72, 0.03, false, banded, 0.013);
+      if (i === 0 || i === standCount - 1)
+        tube(
+          [
+            [-0.42, y, 0.15],
+            [0.42, y, 0.15],
+          ],
+          0.019,
+          steel,
+          8,
+        );
+      for (const x of [-0.42, 0.42]) {
+        box(x, y, 0.15, 0.15, 0.005, 0.014, hardware);
+        if (distant) continue;
+        tube(
+          [
+            [x, y, 0.013],
+            [x, y, 0.034],
+          ],
+          [0.042, 0.031],
+          hardware,
+          8,
+        );
+        for (const dx of [-0.052, 0.052])
+          for (const dy of [-0.052, 0.052]) bolt(x + dx, y + dy, 0.014, 0.011);
+      }
     }
   } else if (kind === 'post-hoop') {
     for (const x of [-1, 0, 1]) {
@@ -468,20 +543,33 @@ export function createParkingMesh(
       box(0, y, 2.93, 0.118, 0.014, 0.064, hardware);
     for (const x of [-1.38, 1.38]) box(x, 0, 0.1, 1.0, 0.014, 0.055, frame);
   } else if (kind === 'two-tier') {
-    for (const x of [-1.4, 1.4])
+    // Stagger the middle tray to separate adjacent handlebars. The upper
+    // tray sits on a slide with the pull handle beyond the supporting rail.
+    for (const x of [-0.91, 0.91])
       for (const y of [-0.8, 0.8]) {
         box(x, y, 0.12, 0.12, 0.056, 1.74, frame);
         foot(x, y);
+        if (!distant) {
+          box(x, y, 0.131, 0.131, 1.735, 1.752, rubber);
+          for (const side of [-1, 1]) bolt(x + side * 0.076, y, 0.085, 0.014);
+        }
       }
-    for (const z of [0.17, 1.4]) {
-      for (const y of [-0.8, 0.8])
-        box(0, y, 2.91, 0.1, z - 0.1, z + 0.01, frame);
-      for (const x of [-0.92, 0, 0.92]) {
+    for (const level of [0.14, 1.4]) {
+      for (const y of [-0.8, 0.8]) {
+        box(0, y, 1.94, 0.1, level - 0.1, level + 0.01, frame);
+        box(0, y, 0.18, 0.1, level, level + 0.14, hardware);
+      }
+      for (const x of [-0.6, 0, 0.6]) {
+        const z = level + (x === 0 ? 0.14 : 0);
         channel(x, z);
         if (z > 1) {
           box(x, -0.46, 0.13, 0.96, z - 0.12, z - 0.02, hardware);
-          for (const dx of [-0.12, 0.12])
-            line([x + dx, -1, z + 0.04], [x + dx, -1.21, z + 0.04], 0.025);
+          for (const dx of [-0.076, 0.076])
+            line(
+              [x + dx, -1, z + 0.04],
+              [x + dx * 1.52, -1.21, z + 0.04],
+              0.021,
+            );
           line(
             [x - 0.13, -1.21, z + 0.04],
             [x + 0.13, -1.21, z + 0.04],
@@ -491,18 +579,18 @@ export function createParkingMesh(
         }
         tube(
           [
-            [x - 0.114, 0.69, z + 0.071],
+            [x - 0.072, 0.69, z + 0.071],
             [x - 0.11, 0.79, z + 0.36],
             [x - 0.06, 0.85, z + 0.4],
             [x + 0.06, 0.85, z + 0.4],
             [x + 0.11, 0.79, z + 0.36],
-            [x + 0.114, 0.69, z + 0.071],
+            [x + 0.072, 0.69, z + 0.071],
           ],
           0.026,
           steel,
           8,
         );
-        for (const dx of [-0.105, 0.105])
+        for (const dx of [-0.072, 0.072])
           box(x + dx, 0.69, 0.05, 0.14, z + 0.06, z + 0.092, hardware);
         if (z > 1) {
           line([x, 0.45, z - 0.11], [x, -0.46, z - 0.16], 0.032, frame);
@@ -545,8 +633,9 @@ export function createParkingMesh(
         0.97 + 0.22 * Math.sin(angle),
       ]);
     }
-    for (let i = 1; i <= 40; i++) {
-      const t = i / 40;
+    const waves = distant ? 16 : 40;
+    for (let i = 1; i <= waves; i++) {
+      const t = i / waves;
       path.push([-1.18 + t * 2.36, 0, 0.78 + 0.41 * Math.cos(t * Math.PI * 4)]);
     }
     for (let i = 1; i <= 5; i++) {
@@ -678,14 +767,45 @@ export function createParkingMesh(
       box(x, 0, 0.82, 1.82, 0.012, 0.13, rubber);
       box(x, 0, 0.94, 1.95, 0.095, 1.28, body);
       bevelBox(x, 0, 0.974, 2.04, 1.27, 1.348, trim, 0.023);
+      box(x, -0.979, 0.87, 0.016, 0.127, 1.218, rubber);
       bevelBox(x, -0.996, 0.84, 0.045, 0.14, 1.2, door, 0.015);
+      if (!distant) {
+        // Raised ribs stiffen the sheet metal. Keep a shallow rebate
+        // around the door and a drip edge on both sides of the lid.
+        for (const side of [-1, 1]) {
+          box(x + side * 0.469, 0, 0.02, 2.011, 1.245, 1.289, hardware);
+          for (const rib of [-0.72, -0.24, 0.24, 0.72])
+            box(x + side * 0.47, rib, 0.026, 0.04, 0.13, 1.258, body);
+          bevelBox(
+            x + side * 0.213,
+            -1.02,
+            0.029,
+            0.014,
+            0.228,
+            0.855,
+            door,
+            0.005,
+          );
+        }
+        box(x, -1.019, 0.805, 0.029, 0.152, 0.182, hardware);
+      }
       box(x, -1.02, 0.39, 0.018, 0.946, 1.171, trim);
-      for (const z of [0.19, 1.003])
+      for (const z of [0.19, 1.003]) {
         box(x - 0.38, -1.018, 0.064, 0.04, z, z + 0.14, hardware);
-      for (const z of [0.98, 1.055, 1.13])
-        box(x, -1.028, 0.32, 0.013, z, z + 0.021, rubber);
+        if (!distant)
+          tube(
+            [
+              [x - 0.412, -1.04, z],
+              [x - 0.412, -1.04, z + 0.14],
+            ],
+            0.015,
+            steel,
+            6,
+          );
+      }
+      for (const z of [0.973, 1.042, 1.111]) vent(x, -1.03, z, 0.32);
       box(x + 0.29, -1.019, 0.106, 0.03, 0.61, 0.79, hardware);
-      box(x + 0.23, -1.041, 0.19, 0.052, 0.71, 0.75, rubber);
+      bevelBox(x + 0.23, -1.058, 0.19, 0.052, 0.71, 0.75, rubber, 0.009);
       box(x + 0.292, -1.038, 0.037, 0.017, 0.637, 0.677, steel);
     }
   } else if (kind === 'streetpod') {
@@ -697,7 +817,7 @@ export function createParkingMesh(
         [0.57, 0.302, 0.5],
         [0.8, 0.236, 0.37],
       ];
-      const steps = 14;
+      const steps = distant ? 6 : 14;
       const sections = spans.map(([y, width, height], section) =>
         Array.from({ length: steps + 1 }, (_, i) => {
           const a = (i * Math.PI) / steps;
@@ -762,18 +882,19 @@ export function createParkingMesh(
     box(0, 0, 3, 2.3, 0.1, 1.84, body, -0.115);
     for (const x of [-1.4, -1.17, -0.94, 0.94, 1.17, 1.4])
       box(x, -1.15, 0.055, 0.047, 0.105, 1.95, trim);
-    for (const x of [-1.49, 1.49])
+    for (const x of distant ? [] : [-1.49, 1.49])
       for (const y of [-0.88, -0.58, -0.29, 0, 0.29, 0.58, 0.88])
         box(x, y, 0.07, 0.049, 0.105, 1.83, trim, -0.115);
     box(0, -1.17, 1.42, 0.064, 0.09, 1.86, frame);
     for (const x of [-0.348, 0.348]) {
       box(x, -1.212, 0.665, 0.04, 0.11, 1.81, body);
-      for (const z of [1.38, 1.47, 1.56])
-        box(x, -1.236, 0.45, 0.025, z, z + 0.034, frame);
+      for (const z of [1.38, 1.47, 1.56]) vent(x, -1.235, z, 0.45);
     }
-    box(0.15, -1.249, 0.16, 0.052, 0.88, 0.93, steel);
+    box(0.09, -1.239, 0.073, 0.03, 0.805, 0.992, hardware);
+    bevelBox(0.15, -1.269, 0.16, 0.041, 0.891, 0.921, steel, 0.009);
+    if (!distant) box(0.09, -1.258, 0.014, 0.014, 0.836, 0.868, rubber);
     box(0, 0, 3.25, 2.55, 1.834, 1.95, trim, -0.115, -0.115);
-    for (const x of [-1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2])
+    for (const x of distant ? [] : [-1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2])
       box(x, 0, 0.034, 2.48, 1.943, 1.98, hardware, -0.115, -0.115);
     box(0, 1.267, 3.25, 0.094, 1.78, 1.85, trim);
     tube(
@@ -788,7 +909,7 @@ export function createParkingMesh(
       frame,
       8,
     );
-    for (const x of [-1.23, -0.82, -0.41, 0, 0.41, 0.82, 1.23])
+    for (const x of distant ? [] : [-1.23, -0.82, -0.41, 0, 0.41, 0.82, 1.23])
       box(x, 1.15, 0.048, 0.048, 0.106, 1.713, trim);
     for (const x of [-0.676, 0.676])
       for (const z of [0.31, 1.55])
@@ -824,7 +945,7 @@ export function createParkingMesh(
     for (const x of [-1.35, -0.45, 0.45, 1.35])
       paintStroke([x, -0.99, markZ], [x, 1.15, markZ], 0.029);
     paintStroke([-1.37, 1.15, markZ], [1.37, 1.15, markZ], 0.029);
-    for (const x of [-0.9, 0, 0.9]) {
+    for (const x of distant ? [] : [-0.9, 0, 0.9]) {
       for (const dx of [-0.17, 0.17]) {
         const circle = (i: number): Vec3 => {
           const angle = (i * Math.PI) / 8;
@@ -855,13 +976,16 @@ export function createParkingMesh(
       paintStroke(stem, [x + 0.16, 0.831, markZ], 0.012);
     }
   } else if (kind === 'tree') {
-    const bark: Color = [0.4, 0.3, 0.2, 1];
+    const bark: Color = [0.39, 0.32, 0.255, 1];
     finishes.set(bark, 4);
     const foliage: Color[] = [
-      [0.28, 0.41, 0.2, 1],
-      [0.34, 0.47, 0.224, 1],
-      [0.37, 0.48, 0.25, 1],
+      [0.245, 0.367, 0.148, 1],
+      [0.306, 0.408, 0.156, 1],
+      [0.385, 0.465, 0.185, 1],
+      [0.215, 0.334, 0.145, 1],
     ];
+    const crown: Color = [0.25, 0.369, 0.15, 1];
+    finishes.set(crown, 9);
     for (const color of foliage) finishes.set(color, 7);
     contact(-0.04, 0, 0.71, 0.62);
     tube(
@@ -925,9 +1049,41 @@ export function createParkingMesh(
           [x + 0.02, y, z + size * 0.59],
         ],
         [0.08, size, size * 0.86, 0.13],
-        foliage[index % foliage.length],
+        crown,
         8,
       );
+      // Folded leaves in pairs follow a spiral around each branch. Only
+      // the larger crown lobes remain at a distance, avoiding thin flicker.
+      if (!distant) {
+        const sprays = 32;
+        for (let i = 0; i < sprays; i++) {
+          const a = i * 2.39996 + index;
+          const dz = 2 * ((i + 0.5) / sprays) - 1;
+          const span = size * Math.sqrt(1 - dz * dz);
+          const radial: Vec3 = [
+            Math.cos(a) * span,
+            Math.sin(a) * span,
+            size * dz * 0.7,
+          ];
+          const bud = add(
+            [x, y, z],
+            mul(radial, 0.84 + 0.074 * Math.sin(a * 3.7)),
+          );
+          for (const side of [-1, 1]) {
+            const tip = add(
+              bud,
+              add(mul(radial, 0.28), [
+                side * Math.sin(a) * 0.079,
+                -side * Math.cos(a) * 0.079,
+                0.045 * Math.sin(a * 9 + side) - 0.032,
+              ]),
+            );
+            const blade =
+              foliage[(i + index + Number(side === 1)) % foliage.length];
+            leaf(bud, tip, 0.035 + 0.016 * Math.cos(a * 5.7 + side), blade);
+          }
+        }
+      }
     }
   }
   if (kind === 'planter') {
@@ -945,15 +1101,15 @@ export function createParkingMesh(
     for (const x of [-0.845, 0.845]) box(x, 0, 0.15, 1.36, 0.67, 0.78, clay);
     for (const y of [-0.61, 0.61]) box(0, y, 1.56, 0.137, 0.67, 0.78, clay);
     for (const [index, x] of [-0.53, 0.04, 0.47].entries()) {
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < (distant ? 7 : 18); i++) {
         const a = i * 2.4 + index * 0.7;
-        const reach = i % 2 === 0 ? 0.33 : 0.25;
+        const reach = 0.26 + 0.14 * Math.cos(a * 2.3);
         leaf(
           [x, 0, 0.72],
           [
             x + reach * Math.cos(a),
             reach * Math.sin(a),
-            0.98 + ((i + index) % 5) * 0.073,
+            1.24 - 0.6 * reach + 0.17 * Math.sin(a * 3.7),
           ],
           0.078,
           greenery[i % 2],
@@ -993,6 +1149,22 @@ export function createParkingMesh(
       );
       box(x, -0.25, 0.08, 0.078, 0.02, 0.5, frame);
       box(x, 0.05, 0.081, 0.68, 0.44, 0.499, frame);
+      if (!distant) {
+        for (const y of [-0.28, -0.09, 0.1, 0.29]) bolt(x, y, 0.557, 0.012);
+        for (let j = 0; j < 3; j++) {
+          const z = 0.83 + j * 0.164;
+          const y = 0.346 + j * 0.026;
+          tube(
+            [
+              [x, y + 0.001, z],
+              [x, y - 0.008, z],
+            ],
+            0.014,
+            hardware,
+            8,
+          );
+        }
+      }
       for (const y of [-0.25, 0.36])
         box(x, y, 0.157, 0.139, 0.012, 0.036, hardware);
     }
@@ -1027,7 +1199,17 @@ export function createParkingMesh(
       box(x, 0.084, 0.122, 0.05, 0.71, 0.812, rubber);
       for (const dx of [-0.08, 0.08])
         box(x + dx, 0.075, 0.057, 0.095, 0.702, 0.827, hardware);
-      box(x + 0.084, 0.16, 0.042, 0.045, 0.907, 0.916, [0.47, 0.71, 0.48, 1]);
+      if (!distant) {
+        // Flush reader and recessed indicator on the top of the dock.
+        bevelBox(x, 0.255, 0.243, 0.211, 0.908, 0.923, rubber, 0.006);
+        box(x, 0.274, 0.203, 0.121, 0.922, 0.925, [0.19, 0.28, 0.3, 1]);
+        box(x, 0.18, 0.054, 0.012, 0.922, 0.926, [0.62, 0.85, 0.72, 1]);
+        box(x, 0.29, 0.359, 0.393, 0.731, 0.741, rubber);
+        for (const dx of [-0.154, 0.154]) {
+          box(x + dx, 0.066, 0.018, 0.088, 0.712, 0.809, steel);
+          for (const y of [0.215, 0.485]) bolt(x + dx, y, 0.06, 0.014);
+        }
+      }
       channel(x, 0.028, 1.3);
       box(x, 0.56, 0.227, 0.102, 0.013, 0.062, frame);
     }
@@ -1037,9 +1219,11 @@ export function createParkingMesh(
     kind !== 'shed' &&
     kind !== 'lockers'
   ) {
-    const roof = (x: number) =>
-      2.04 + (kind === 'tree' ? 0.26 : 0) + 0.5 * (1 - (x / 1.72) ** 2);
-    const steps = 18;
+    // Keep 2.7 m of headroom under the two-tier shelter's cross-members
+    // (Cycling by Design §6.2.29). Ordinary stands use the lower canopy.
+    const eave = kind === 'two-tier' ? 2.86 : kind === 'tree' ? 2.3 : 2.04;
+    const roof = (x: number) => eave + 0.5 * (1 - (x / 1.72) ** 2);
+    const steps = distant ? 6 : 18;
     const glazing: Color = [0.69, 0.82, 0.87, 0.19];
     for (const y of [-1.32, 0, 1.32]) {
       const section = (i: number): Vec3[] => {
@@ -1066,6 +1250,7 @@ export function createParkingMesh(
       for (const x of [-1.6, 1.6]) {
         box(x, y, 0.105, 0.106, 0.055, roof(x) - 0.018, frame);
         foot(x, y);
+        if (distant) continue;
         box(x, y, 0.16, 0.14, roof(x) - 0.137, roof(x) - 0.032, trim);
         line(
           [x, y, roof(x) - 0.19],

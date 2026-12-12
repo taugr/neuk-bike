@@ -21,7 +21,13 @@ vec3 shadeCastleSurface(float material, highp vec2 metres, highp vec2 site, floa
   float weather = 0.028 * sin(site.x * 1.9 + site.y * 2.3) +
     0.021 * sin(site.x * 9.1 + metres.y * 0.59);
   float coursing = material == 4.0 || material == 5.0 ? 0.0 : 1.0;
-  return stone * light * (1.0 + weather + coursing * visible *
+  if (u_city_relief>0.0 && coursing>0.0) {
+    vec3 detail = texture(u_city_material,metres/vec2(5.7,5.1)).rgb-0.5;
+    float streaks = texture(u_city_material,metres/vec2(4.0,12.0)).b-0.5;
+    weather += u_city_relief*(0.25*streaks+(slate?detail.g:detail.r)*0.85);
+  }
+  vec3 daylight = mix(vec3(0.82,0.89,0.99),vec3(1.01,0.98,0.95),smoothstep(0.69,1.12,light));
+  return stone * daylight * light * (1.0 + weather + coursing * visible *
     ((grain - 0.5) * 0.17 - mortar * 0.17));
 }
 `;

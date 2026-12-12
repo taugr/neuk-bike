@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Map as MapLibreMap } from 'maplibre-gl';
 import {
+  applyTerrainLight,
   stabilizeTerrainPan,
   syncMapTerrain,
   terrainSourceId,
@@ -65,6 +66,33 @@ function mapFixture() {
 }
 
 describe('optional map terrain', () => {
+  it('keeps daylight fixed to the map, then restores explicit and implicit theme values', () => {
+    const map = {
+      style: {},
+      getLight: () => ({ color: '#adcddd', intensity: 0.65 }),
+      setLight: vi.fn(),
+    };
+    const restore = applyTerrainLight(map as unknown as MapLibreMap);
+    expect(map.setLight).toHaveBeenCalledWith(
+      expect.objectContaining({
+        anchor: 'map',
+        position: [1, 130, 46],
+      }),
+    );
+    restore();
+    expect(map.setLight).toHaveBeenLastCalledWith({
+      color: '#adcddd',
+      intensity: 0.65,
+      anchor: 'viewport',
+      position: [1.15, 210, 30],
+    });
+    const release = applyTerrainLight(map as unknown as MapLibreMap);
+    map.setLight.mockClear();
+    map.style = {};
+    release();
+    expect(map.setLight).not.toHaveBeenCalled();
+  });
+
   it('does not fetch elevation in the default flat view', () => {
     const { map, api } = mapFixture();
     syncMapTerrain(api, false);

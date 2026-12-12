@@ -51,6 +51,12 @@
         align-items: center;
         margin-top: 20px;
       }
+      .model-choice {
+        display: contents;
+      }
+      .controls label[hidden] {
+        display: none;
+      }
       .controls label {
         display: flex;
         gap: 9px;
@@ -153,7 +159,44 @@
           grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         }
         .controls {
-          gap: 8px 16px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4px 12px;
+          margin-top: 14px;
+        }
+        .model-choice {
+          display: flex;
+          grid-column: 1 / -1;
+          gap: 12px;
+        }
+        .controls label {
+          min-width: 0;
+          gap: 7px;
+        }
+        .model-choice label:first-child,
+        #family,
+        input[type='range'] {
+          min-width: 0;
+          flex: 1;
+        }
+        input[type='checkbox'] {
+          flex: none;
+          margin-left: 0;
+        }
+        .controls button {
+          margin-top: 6px;
+          min-height: 44px;
+        }
+      }
+      @media (max-width: 360px) {
+        .controls label {
+          font-size: 13px;
+        }
+        .model-choice {
+          gap: 6px;
+        }
+        select {
+          padding-inline: 6px;
         }
       }
       body.overview .grid {
@@ -187,12 +230,22 @@
         highlight a selection.
       </p>
       <div class="controls">
-        <label
-          >Show
-          <select id="family">
-            <option value="all">All models</option>
-          </select></label
-        >
+        <div class="model-choice">
+          <label
+            >Show
+            <select id="family">
+              <option value="all">All models</option>
+            </select></label
+          >
+          <label id="stand-options" hidden
+            >Hoops
+            <select id="stand-count">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+            </select></label
+          >
+        </div>
         <label><input id="cover" type="checkbox" /> Covered</label>
         <label><input id="selected" type="checkbox" /> Selected</label>
         <label
@@ -234,9 +287,11 @@
         <p id="coverage"></p>
         <p>
           Unspecified, ambiguous and mixed types retain their normal map pins.
-          These examples do not claim surveyed dimensions, orientation or
-          capacity. A shelter has its own roof; enclosed stores and lockers do
-          not get an extra canopy.
+          Select Sheffield stands to see the layouts for one, two or three
+          hoops. On the map, each hoop serves two spaces. Sites with more than
+          six spaces or unknown capacity use three hoops. Layout and orientation
+          are illustrative. Shelters, enclosed stores and lockers already have
+          roofs.
         </p>
         <div id="unmapped"></div>
       </details>
@@ -252,8 +307,13 @@
     </footer>
     <script type="module">
       import { createParkingMesh, parkingVertexStride } from './mesh.js';
-      import { parkingModelCatalog } from './catalog.js';
-      import { parkingVertexShader, parkingFragmentShader } from './shaders.js';
+      import { parkingModelCatalog, parkingShadowCell } from './catalog.js';
+      import {
+        parkingVertexShader,
+        parkingFragmentShader,
+        parkingSun,
+        parkingShadowPlane,
+      } from './shaders.js';
       import {
         createParkingSurfaceTexture,
         parkingSurfaceMapFilename,
@@ -311,6 +371,9 @@
             offset,
           );
         }
+        gl.uniform1f(gl.getUniformLocation(program, 'u_opacity'), 1);
+        const shadowCell = gl.getUniformLocation(program, 'u_shadow_cell');
+        const shadowPlane = gl.getUniformLocation(program, 'u_shadow_plane');
         const matrix = gl.getUniformLocation(program, 'u_matrix');
         const view = gl.getUniformLocation(program, 'u_view');
         const expand = gl.getUniformLocation(program, 'u_expand');
@@ -368,9 +431,14 @@
           grid.append(card);
           return { model, card, canvas, context: canvas.getContext('2d') };
         });
-        const cache = new Map();
+        const standOptions = document.querySelector('#stand-options');
+        const hoops = document.querySelector('#stand-count');
+        let frame;
         function render() {
+          cancelAnimationFrame(frame);
           grid.classList.toggle('single', family.value !== 'all');
+          standOptions.hidden = family.value !== 'stands';
+          const standCount = standOptions.hidden ? 3 : Number(hoops.value);
           gl.uniform1i(
             textureReady,
             Number(!texture.disabled && texture.checked),
@@ -391,18 +459,23 @@
             item.card.hidden =
               family.value !== 'all' && family.value !== item.model.kind;
             if (item.card.hidden) continue;
-            const key = `${item.model.kind}/${cover.checked}/${selected.checked}/${satellite.checked}`;
-            if (!cache.has(key))
-              cache.set(
-                key,
-                createParkingMesh(
-                  item.model.kind,
-                  cover.checked,
-                  selected.checked,
-                  satellite.checked,
-                ),
+            // Keep only the current variant per card, including on phones.
+            // Changing one stand count does not rebuild the entire gallery.
+            const key = `${standCount}/${cover.checked}/${selected.checked}/${satellite.checked}`;
+            count++;
+            const picture = `${key}/${a}/${e}/${!texture.disabled && texture.checked}`;
+            if (item.picture === picture) continue;
+            if (item.variant !== key) {
+              item.mesh = createParkingMesh(
+                item.model.kind,
+                cover.checked,
+                selected.checked,
+                satellite.checked,
+                { standCount },
               );
-            const mesh = cache.get(key);
+              item.variant = key;
+            }
+            const mesh = item.mesh;
             let left = Infinity,
               right = -Infinity,
               bottom = Infinity,
@@ -416,6 +489,21 @@
                 right = Math.max(right, x);
                 bottom = Math.min(bottom, y);
                 top = Math.max(top, y);
+                if (
+                  mesh.shadow.length &&
+                  !texture.disabled &&
+                  texture.checked
+                ) {
+                  const height = data[i + 2] / parkingSun[2];
+                  const shadowX = data[i] - height * parkingSun[0];
+                  const shadowY = data[i + 1] - height * parkingSun[1];
+                  const u = c * shadowX + s * shadowY;
+                  const v = (-s * shadowX + c * shadowY) * se;
+                  left = Math.min(left, u);
+                  right = Math.max(right, u);
+                  bottom = Math.min(bottom, v);
+                  top = Math.max(top, v);
+                }
               }
             const aspect = surface.width / surface.height;
             const sx = Math.min(
@@ -454,17 +542,31 @@
               gl.depthMask(false);
               gl.uniform1i(outline, 0);
               gl.uniform1f(expand, 0);
+              gl.uniform1f(
+                shadowCell,
+                parkingShadowCell(item.model.kind, cover.checked, standCount),
+              );
+              gl.uniform4f(
+                shadowPlane,
+                ...parkingShadowPlane(
+                  item.model.kind,
+                  cover.checked,
+                  standCount,
+                ),
+              );
               gl.bufferData(gl.ARRAY_BUFFER, mesh.shadow, gl.STREAM_DRAW);
               gl.drawArrays(
                 gl.TRIANGLES,
                 0,
-                mesh.shadow.length / parkingVertexStride,
+                !texture.disabled && texture.checked
+                  ? 6
+                  : mesh.shadow.length / parkingVertexStride,
               );
             }
             if (satellite.checked) {
               gl.depthMask(false);
               gl.uniform1i(outline, 1);
-              gl.uniform1f(expand, 2.2);
+              gl.uniform1f(expand, 0.65);
               gl.bufferData(gl.ARRAY_BUFFER, mesh.opaque, gl.STREAM_DRAW);
               gl.drawArrays(
                 gl.TRIANGLES,
@@ -495,7 +597,7 @@
                 }
             }
             item.context.drawImage(surface, 0, 0);
-            count++;
+            item.picture = picture;
           }
           status.textContent = `${count} of ${cards.length} models · ${cover.checked ? 'Covered' : 'Uncovered'} view${satellite.checked ? ' · Satellite contrast on a patterned test background' : ''}`;
         }
@@ -504,11 +606,17 @@
           selected,
           satellite,
           texture,
-          rotation,
-          tilt,
           family,
+          hoops,
         ])
           control.addEventListener('input', render);
+        for (const control of [rotation, tilt]) {
+          control.addEventListener('input', () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(render);
+          });
+          control.addEventListener('change', render);
+        }
         document.querySelector('#reset').addEventListener('click', () => {
           cover.checked = false;
           selected.checked = false;
@@ -517,6 +625,7 @@
           rotation.value = '28';
           tilt.value = '32';
           family.value = 'all';
+          hoops.value = '3';
           render();
         });
         document

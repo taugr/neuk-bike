@@ -21,6 +21,25 @@ it('addresses only the generated higher-resolution ground tiles', () => {
   expect(getLidarTerrainTile(14, 8046, 5105)).toBeUndefined();
 });
 
+it('skips the Edinburgh manifest if the camera moves away before the layer changes', async () => {
+  const request = vi
+    .fn<typeof fetch>()
+    .mockRejectedValue(new Error('Unexpected tile request'));
+  vi.stubGlobal('fetch', request);
+  try {
+    await expect(
+      loadLidarTerrainTile(
+        { url: `${lidarProtocol}://edinburgh/16/32744/21792` },
+        new AbortController(),
+        'https://elevation.example',
+      ),
+    ).rejects.toMatchObject({ status: 404 });
+    expect(request).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
 it('retries a dropped local tile and falls back to its parent if the retry fails', async () => {
   const request = { url: `${lidarProtocol}://17/64374/40844` };
   const controller = new AbortController();

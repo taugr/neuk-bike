@@ -13,7 +13,7 @@ const assetRoot = '/data/waverley-lidar';
 const lidarAttribution =
   '<a href="https://registry.opendata.aws/scottish-lidar/">Scottish Government LiDAR, Phase 5</a> · Crown copyright Scottish Government and Fugro (2020) · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3</a>';
 const cityAttribution =
-  'Building data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · City and <a href="https://www.edinburgh.gov.uk/conservation-2/conservation-areas">conservation boundaries</a> © City of Edinburgh Council, OGL v3 · <a href="/data/edinburgh-buildings/castle-sources.txt">Edinburgh Castle model sources</a>';
+  'Building data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · City and <a href="https://www.edinburgh.gov.uk/conservation-2/conservation-areas">conservation boundaries</a> © City of Edinburgh Council, OGL v3 · <a href="/data/edinburgh-buildings/castle-sources.txt">Edinburgh Castle model sources</a> · CC BY-SA 4.0 photo credits for <a href="/textures/princes-street-facades.license.txt">Princes Street façades</a>, <a href="/textures/princes-street-roofs.license.txt">roofs</a> and <a href="/textures/waverley-gate-facades.license.txt">Waverley Gate</a>';
 
 export function createLidarTerrainSource(
   base: RasterDEMSourceSpecification,

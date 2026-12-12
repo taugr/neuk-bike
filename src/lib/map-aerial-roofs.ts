@@ -1,3 +1,4 @@
+import { createBuildingProgram } from './map-building-program';
 import {
   MercatorCoordinate,
   type CustomLayerInterface,
@@ -7,13 +8,13 @@ import {
   type Map as LibreMap,
   type MapSourceDataEvent,
 } from 'maplibre-gl';
+import { EdinburghMeshDecoder } from './edinburgh-mesh-decoder';
 import { terrainSourceId } from './map-terrain';
 import {
-  collectNearbyBuildingTriangles,
   findClearBuildingBearing,
   parkingCameraOffset,
   registerBuildingSightlines,
-  type BuildingTriangle,
+  type SightSurface,
   type ParkingSightCamera,
   type SightPoint,
 } from './map-building-occlusion';
@@ -48,12 +49,20 @@ import {
 } from './map-satellite';
 import {
   facadePhotoPath,
+  gatePhotoBounds,
   roofOutlineStride,
   wallFragmentShader,
   wallVertexStride,
 } from './map-aerial-walls';
 
 import { roofMaterialFragmentShader } from './map-aerial-roof-material';
+import {
+  overviewVertex,
+  overviewFragment,
+  overviewFadeShader,
+  isStationGlazing,
+} from './map-city-overview';
+import { cityMaterialPath, cityMaterialShader } from './map-city-materials';
 import {
   princesStreetFacadePath,
   princesStreetFacadeZoom,
@@ -105,7 +114,24 @@ import {
   type EdinburghMeshSection,
 } from './edinburgh-mesh';
 
-const citySurfaceNames = ['roofs', 'walls', 'outlines'] as const;
+import {
+  buildingClipPlanes,
+  createBuildingDraw,
+  visibleBuildingRanges,
+} from './edinburgh-mesh-batches';
+import {
+  buildingSunFrame,
+  buildingSunMinZoom,
+  buildingSunVertex,
+  buildingSunFragment,
+  buildingSunLighting,
+  createBuildingSun,
+  createSunGround,
+  groundVertex,
+  groundFragment,
+} from './map-building-sun';
+
+const citySurfaceNames = ['roofs', 'walls'] as const;
 type CitySurface = (typeof citySurfaceNames)[number];
 const cityMeshCacheBytes = 160 * 1024 * 1024;
 const overviewMeshCacheBytes = 96 * 1024 * 1024;
@@ -129,22 +155,45 @@ layout(location = 1) in vec4 a_wall;
 layout(location = 2) in float a_below_eave;
 layout(location = 3) in vec4 a_roof_surface;
 uniform mat4 u_matrix;
+uniform mat4 u_sun_matrix;
+uniform vec3 u_packed_tile;
+uniform bool u_wall;
 uniform bool u_outline;
 uniform highp float u_outline_scale;
 uniform bool u_detail_pass;
 uniform vec2 u_viewport;
 out highp vec2 v_uv;
+out highp vec3 v_sun;
+out highp float v_elevation;
 out highp vec4 v_wall;
 out highp vec2 v_roof_metres;
 out highp vec4 v_roof_surface;
 out highp float v_below_eave;
+${isStationGlazing}
 void main() {
-  v_uv = a_position.xy / ${roofTileExtent}.0;
+  highp vec3 position = a_position;
   v_wall = a_wall;
-  v_below_eave = a_below_eave;
-  v_roof_metres = v_uv * 85.5;
   v_roof_surface = a_roof_surface;
-  gl_Position = u_matrix * vec4(a_position, 1.0);
+  v_below_eave = a_below_eave;
+  // Match the v4 tile encoder. Preview meshes already use map units.
+  if (u_packed_tile.z > 0.0) {
+    position.xy = u_packed_tile.xy + a_position.xy * u_packed_tile.z;
+    position.z *= 0.1;
+    if (u_wall) {
+      v_wall.xyz /= vec3(16.0, 16.0, 1024.0);
+      v_below_eave /= 16.0;
+      v_roof_surface.zw /= a_roof_surface.y <= -5.0 ? 8192.0 : 12.0;
+    } else {
+      v_wall.xyz /= vec3(1024.0, 1024.0, 128.0);
+      if (stationGlazing()) v_wall.w = 4.0;
+      v_roof_surface /= 4096.0;
+    }
+  }
+  v_uv = position.xy / ${roofTileExtent}.0;
+  v_sun = (u_sun_matrix * vec4(position,1.0)).xyz*0.5 + 0.5;
+  v_elevation = position.z;
+  v_roof_metres = v_uv * 85.5;
+  gl_Position = u_matrix * vec4(position, 1.0);
   if (u_detail_pass) gl_Position.z -= 0.000002 * gl_Position.w;
   if (u_outline) {
     highp vec4 next = u_matrix * vec4(a_wall.xyz, 1.0);
@@ -156,7 +205,10 @@ void main() {
     gl_Position.z -= 0.000006 * gl_Position.w;
   }
 }`;
-const fragmentSource = `#version 300 es
+// Leave the clipped aerial-photo passes out of the city program entirely.
+// No discard in this variant lets mobile GPUs reject hidden fragments early.
+const fragmentSource = (city: boolean) => `#version 300 es
+${city ? '#define CITY_MESH' : ''}
 precision mediump float;
 uniform sampler2D u_tile;
 uniform sampler2D u_frontage_tile;
@@ -169,25 +221,29 @@ uniform highp vec3 u_roof_tile_to_local;
 uniform bool u_wall;
 uniform bool u_photo;
 uniform bool u_materials;
+#ifdef CITY_MESH
+const bool u_shaded_buildings = true;
+#else
 uniform bool u_shaded_buildings;
+#endif
 uniform bool u_outline;
 uniform highp float u_outline_scale;
-uniform float u_model_opacity;
-uniform float u_overview_opacity;
-uniform highp vec3 u_overview_tile;
-uniform vec4 u_overview_edges;
+${overviewFadeShader}
 uniform bool u_detail_pass;
 uniform float u_detail_amount;
 uniform vec4 u_detail_uv;
 uniform vec3 u_view_direction;
 uniform float u_roof_close;
 in highp vec2 v_uv;
+in highp float v_elevation;
 in highp vec4 v_wall;
 in highp vec2 v_roof_metres;
 in highp vec4 v_roof_surface;
 in highp float v_below_eave;
 out vec4 outColor;
 const vec3 luminosity = vec3(0.2126, 0.7152, 0.0722);
+${buildingSunLighting}
+${cityMaterialShader}
 ${wallFragmentShader}
 ${roofMaterialFragmentShader}
 vec4 registeredRoofPhoto(highp vec2 coordinates) {
@@ -197,6 +253,7 @@ vec4 registeredRoofPhoto(highp vec2 coordinates) {
   return texture(u_registered_roof, uv);
 }
 void shadeSurface() {
+#ifndef CITY_MESH
   if (u_outline) {
     float alpha = (1.0 - smoothstep(0.32, 1.0, abs(v_below_eave))) *
                   mix(0.78, 0.24, smoothstep(0.0, 0.75, u_detail_amount)) *
@@ -204,10 +261,13 @@ void shadeSurface() {
     outColor = vec4(vec3(0.16, 0.21, 0.24) * alpha, alpha);
     return;
   }
+#endif
   if (u_wall) {
-    outColor = vec4(shadeWall(v_wall, v_below_eave, u_photo, u_materials, u_detail_amount, v_roof_surface), 1.0);
+    vec3 color = shadeWall(v_wall, v_below_eave, u_photo, u_materials, u_detail_amount, v_roof_surface);
+    outColor = vec4(color,1.0);
     return;
   }
+#ifndef CITY_MESH
   if (u_detail_pass) {
     if (any(lessThan(v_uv, vec2(0.0))) || any(greaterThanEqual(v_uv, vec2(1.0)))) discard;
     highp vec2 detailUv = v_uv * u_detail_uv.z + u_detail_uv.xy;
@@ -231,19 +291,30 @@ void shadeSurface() {
     outColor = texture(u_tile, v_uv);
     return;
   }
+#endif
   vec2 slope = v_roof_surface.xy;
   vec3 normal = normalize(vec3(slope, sqrt(max(0.001, 1.0 - dot(slope, slope)))));
   vec2 axis = v_roof_surface.zw;
   highp vec2 metres = vec2(dot(v_roof_metres, axis), dot(v_roof_metres, vec2(-axis.y, axis.x)));
+  if (u_shaded_buildings && v_wall.w > 3.5) {
+    outColor = vec4(shadeRoof(vec3(0.40,0.47,0.51), normal, metres, u_view_direction, true, u_roof_close),1.0);
+    return;
+  }
   if (u_shaded_buildings && v_wall.w > 2.5) {
     // Choose one base finish over the footprint. Small variations in slope
     // still shade the roof without turning rooftop bumps into material patches.
     float pitch = smoothstep(0.18, 0.55, v_wall.y);
-    vec3 deck = vec3(0.47, 0.47, 0.45);
-    vec3 slate = vec3(0.33, 0.37, 0.41);
-    vec3 finish = mix(deck, slate, pitch) * (1.0 + v_wall.x * 0.09);
-    float smoothRoof = 1.0 - smoothstep(0.05, 0.20, length(fwidth(slope)));
-    outColor = vec4(shadeRoof(finish, normal, metres, u_view_direction, false, u_roof_close * smoothRoof), 1.0);
+    vec3 shaded = cityRoof(metres,normal,pitch,v_wall.x);
+    vec4 photo = registeredRoofPhoto(v_uv);
+    // Only add local photo contrast. A broad colour projection makes
+    // the lower-resolution city roof appear to melt over the masked edge.
+    if (photo.a>0.7) {
+      highp vec2 uv = (v_uv - u_registered_roof_rect.xy) * u_registered_roof_rect.zw;
+      vec4 mean = textureLod(u_registered_roof,uv,2.0);
+      float detail = clamp(dot(photo.rgb-mean.rgb,luminosity),-0.16,0.16);
+      shaded += detail*smoothstep(0.75,1.0,mean.a)*0.78;
+    }
+    outColor = vec4(shaded, 1.0);
     return;
   }
   if (u_shaded_buildings && v_wall.w > 1.5) {
@@ -279,54 +350,18 @@ void shadeSurface() {
 }
 void main() {
   shadeSurface();
-  float opacity = u_model_opacity;
-  if (u_overview_tile.z > 0.0) {
-    highp vec2 tile = (v_uv - u_overview_tile.xy) * u_overview_tile.z;
-    vec4 distances = clamp(vec4(tile, 1.0 - tile), 0.0, 1.0);
-    vec4 fade = mix(vec4(1.0), smoothstep(vec4(0.0), vec4(0.16), distances), u_overview_edges);
-    opacity *= u_overview_opacity * min(min(fade.x, fade.y), min(fade.z, fade.w));
+  // Existing aerial tiles provide the light on the ground. The depth map
+  // shades only the surveyed 3D surfaces that replace that imagery.
+  if (u_sun_amount > 0.0) {
+    // Fade cast shadows on faces already turned away from the sun. This
+    // also avoids self-shadowing where the light grazes a vertical wall.
+    highp vec3 point = vec3(v_roof_metres,v_elevation);
+    vec3 face = normalize(cross(dFdy(point),dFdx(point)));
+    float direct = smoothstep(0.10,0.47,dot(face,vec3(0.55,0.46,0.70)));
+    outColor.rgb *= mix(vec3(1.0), vec3(0.54,0.61,0.71), direct*buildingShade());
   }
-  if (opacity < 0.004) discard;
-  outColor *= opacity;
+  outColor *= modelOpacity(v_uv);
 }`;
-
-function createProgram(gl: WebGL2RenderingContext) {
-  const program = gl.createProgram();
-  if (!program) return null;
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertexSource],
-    [gl.FRAGMENT_SHADER, fragmentSource],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) {
-      gl.deleteProgram(program);
-      return null;
-    }
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      console.warn(
-        'Unable to compile the aerial building shader:',
-        gl.getShaderInfoLog(shader),
-      );
-      gl.deleteShader(shader);
-      gl.deleteProgram(program);
-      return null;
-    }
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.warn(
-      'Unable to draw aerial buildings:',
-      gl.getProgramInfoLog(program),
-    );
-    gl.deleteProgram(program);
-    return null;
-  }
-  return program;
-}
 
 function loadedBuildingFootprints(map: LibreMap, paddingRatio = 0.35) {
   const { clientWidth, clientHeight } = map.getCanvas();
@@ -376,40 +411,77 @@ type OverviewDraw = {
 };
 type CityMeshBuffers = Partial<Record<CitySurface, IndexedSurfaceBuffer>>;
 
+function createSurfaceProgram(
+  gl: WebGL2RenderingContext,
+  city: boolean,
+  overview: boolean,
+) {
+  const program = createBuildingProgram(
+    gl,
+    overview ? overviewVertex : vertexSource,
+    overview ? overviewFragment : fragmentSource(city),
+  );
+  if (!program) return null;
+  const location = (name: string) => gl.getUniformLocation(program, name);
+  // Optimised-out uniforms have a null location. WebGL ignores writes to
+  // them, so both programs can use the same drawing and culling code.
+  return {
+    program,
+    uniforms: {
+      matrix: location('u_matrix'),
+      cityMaterial: location('u_city_material'),
+      cityRelief: location('u_city_relief'),
+      sunMatrix: location('u_sun_matrix'),
+      sunDepth: location('u_sun_depth'),
+      sunAmount: location('u_sun_amount'),
+      packedTile: location('u_packed_tile'),
+      wall: location('u_wall'),
+      photo: location('u_photo'),
+      frontageTile: location('u_frontage_tile'),
+      frontageAvailable: location('u_frontage_available'),
+      registeredRoof: location('u_registered_roof'),
+      registeredRoofAvailable: location('u_registered_roof_available'),
+      registeredRoofDetail: location('u_registered_roof_detail'),
+      registeredRoofRect: location('u_registered_roof_rect'),
+      roofTileToLocal: location('u_roof_tile_to_local'),
+      materials: location('u_materials'),
+      shadedBuildings: location('u_shaded_buildings'),
+      outline: location('u_outline'),
+      outlineScale: location('u_outline_scale'),
+      opacity: location('u_model_opacity'),
+      overviewOpacity: location('u_overview_opacity'),
+      overviewTile: location('u_overview_tile'),
+      overviewEdges: location('u_overview_edges'),
+      detailPass: location('u_detail_pass'),
+      detailAmount: location('u_detail_amount'),
+      viewport: location('u_viewport'),
+      detailUv: location('u_detail_uv'),
+      roofView: location('u_view_direction'),
+      roofClose: location('u_roof_close'),
+    },
+  };
+}
+type SurfaceProgram = ReturnType<typeof createSurfaceProgram>;
+type SurfaceUniforms = NonNullable<SurfaceProgram>['uniforms'];
+
 class AerialRoofs implements CustomLayerInterface {
   readonly id = roofLayerId;
   readonly type = 'custom' as const;
   readonly renderingMode = '3d' as const;
   private map!: LibreMap;
   private gl!: WebGL2RenderingContext;
-  private initialized = false;
-  private program: WebGLProgram | null = null;
-  private matrixLocation: WebGLUniformLocation | null = null;
-  private wallLocation: WebGLUniformLocation | null = null;
-  private materialsLocation: WebGLUniformLocation | null = null;
-  private shadedBuildingsLocation: WebGLUniformLocation | null = null;
-  private outlineLocation: WebGLUniformLocation | null = null;
-  private outlineScaleLocation: WebGLUniformLocation | null = null;
-  private opacityLocation: WebGLUniformLocation | null = null;
-  private overviewOpacityLocation: WebGLUniformLocation | null = null;
-  private overviewTileLocation: WebGLUniformLocation | null = null;
-  private overviewEdgesLocation: WebGLUniformLocation | null = null;
+  private overviewProgram?: SurfaceProgram;
+  private surfaceProgram?: SurfaceProgram;
+  private sun?: ReturnType<typeof createBuildingSun>;
+  private ground?: ReturnType<typeof createSunGround>;
+  private groundDirty = true;
+  private sunFrame?: ReturnType<typeof buildingSunFrame>;
+  private readonly decoder = new EdinburghMeshDecoder();
+  private drawRanges?: ReturnType<typeof createBuildingDraw>;
+  private sunTiles = '';
+  private sunDirty = true;
   private overviewFade = 0;
   private frameTime = 0;
-  private detailPassLocation: WebGLUniformLocation | null = null;
-  private detailAmountLocation: WebGLUniformLocation | null = null;
-  private detailUvLocation: WebGLUniformLocation | null = null;
-  private roofViewLocation: WebGLUniformLocation | null = null;
-  private roofCloseLocation: WebGLUniformLocation | null = null;
-  private viewportLocation: WebGLUniformLocation | null = null;
-  private photoLocation: WebGLUniformLocation | null = null;
-  private frontageTileLocation: WebGLUniformLocation | null = null;
-  private frontageAvailableLocation: WebGLUniformLocation | null = null;
-  private registeredRoofLocation: WebGLUniformLocation | null = null;
-  private registeredRoofAvailableLocation: WebGLUniformLocation | null = null;
-  private registeredRoofDetailLocation: WebGLUniformLocation | null = null;
-  private registeredRoofRectLocation: WebGLUniformLocation | null = null;
-  private roofTileToLocalLocation: WebGLUniformLocation | null = null;
   private vao: WebGLVertexArrayObject | null = null;
   private fallbackTexture: WebGLTexture | null = null;
   private walls: {
@@ -429,6 +501,7 @@ class AerialRoofs implements CustomLayerInterface {
     null;
   private showingMaterials = false;
   private visibleRegisteredRoofPath?: string;
+  private visibleGate = false;
   private survey?: RoofSurvey;
   private fineSurvey?: RoofSurvey;
   private fineSurveyRequested = false;
@@ -458,6 +531,7 @@ class AerialRoofs implements CustomLayerInterface {
   private lastCityRefresh = -Infinity;
   private cityView?: ReturnType<typeof edinburghMeshViewport>;
   private pendingCityMeshes?: EdinburghMesh[];
+  private frameUploadMs: number | undefined;
   private removeBuildingSightlines?: () => void;
 
   constructor(
@@ -589,34 +663,24 @@ class AerialRoofs implements CustomLayerInterface {
       groundHeight +
         altitude / (worldSize * parking.meterInMercatorCoordinateUnits()),
     ];
-    const radius = Math.hypot(eye[0] - target[0], eye[1] - target[1]);
-    const triangles: BuildingTriangle[] = [];
+    const surfaces: SightSurface[] = [];
     for (const mesh of this.cityGpuMeshes.keys()) {
       const drawnRanges = this.overviewDraw.get(mesh)?.ranges;
-      for (const [name, stride] of [
-        ['roofs', materialRoofStride],
-        ['walls', wallVertexStride],
-      ] as const) {
-        const { vertices, indices } = mesh[name];
-        for (const { first, count } of drawnRanges?.[name] ?? [
-          { first: 0, count: indices.length },
-        ])
-          collectNearbyBuildingTriangles(
-            triangles,
-            vertices,
-            indices,
-            stride,
-            target,
-            radius,
-            first,
-            count,
-          );
+      for (const name of citySurfaceNames) {
+        if (mesh[name].indices.length)
+          surfaces.push({
+            ...mesh[name],
+            stride: name === 'roofs' ? materialRoofStride : wallVertexStride,
+            transform: mesh.transform,
+            ranges: drawnRanges?.[name],
+          });
       }
     }
-    return findClearBuildingBearing(target, eye, camera.bearing, triangles);
+    return findClearBuildingBearing(target, eye, camera.bearing, surfaces);
   };
 
   private onSourceData = (event: MapSourceDataEvent) => {
+    if (event.sourceId === lidarTerrainSourceId) this.groundDirty = true;
     if (
       event.sourceId === 'openmaptiles' ||
       event.sourceId === terrainSourceId ||
@@ -627,8 +691,13 @@ class AerialRoofs implements CustomLayerInterface {
   };
 
   private restoreContext = () => {
-    this.initialized = false;
-    this.program = null;
+    this.drawRanges = undefined;
+    this.sun = undefined;
+    this.ground = undefined;
+    this.sunFrame = undefined;
+    this.groundDirty = true;
+    this.sunDirty = true;
+    this.overviewProgram = this.surfaceProgram = undefined;
     this.vao = null;
     this.fallbackTexture = null;
     this.walls = null;
@@ -650,7 +719,11 @@ class AerialRoofs implements CustomLayerInterface {
     cache: Map<string, T>,
     missing: Set<string>,
     type: 'detail' | 'overview' | 'city-overview',
-    load: (key: string, signal: AbortSignal) => Promise<T>,
+    load: (
+      key: string,
+      signal: AbortSignal,
+      decoder: EdinburghMeshDecoder,
+    ) => Promise<T>,
     parallelLimit = 6,
   ) {
     let inFlight = [...this.cityRequests.keys()].filter((key) =>
@@ -669,7 +742,7 @@ class AerialRoofs implements CustomLayerInterface {
       this.cityRequests.set(request, controller);
       inFlight++;
       const { signal } = controller;
-      void load(key, signal)
+      void load(key, signal, this.decoder)
         .then((mesh) => {
           if (!signal.aborted) cache.set(key, mesh);
         })
@@ -780,10 +853,44 @@ class AerialRoofs implements CustomLayerInterface {
       zoom >= edinburghCityOverviewMinZoom &&
       map.getTerrain()?.source === lidarTerrainSourceId;
     const bounds = map.getBounds();
+    const close = !!active && zoom >= princesStreetFacadeZoom;
+    this.visibleGate = close && bounds.intersects(gatePhotoBounds);
+    if (this.visibleGate)
+      this.requestSurfacePhoto(facadeTextureKey, facadePhotoPath);
+    this.visibleRegisteredRoofPath =
+      close && bounds.intersects(princesStreetRoofPhotoBounds)
+        ? princesStreetRoofPhotos.photo.path
+        : undefined;
+    if (this.visibleRegisteredRoofPath) {
+      this.requestSurfacePhoto(
+        this.visibleRegisteredRoofPath,
+        this.visibleRegisteredRoofPath,
+      );
+      this.requestSurfacePhoto(
+        princesStreetFacadePath,
+        princesStreetFacadePath,
+      );
+    }
     const center = MercatorCoordinate.fromLngLat(map.getCenter());
     const wantsDetail = active && zoom >= roofMinZoom;
-    const preloadOverview =
-      active && zoom >= overviewPreloadZoom && overviewIndex
+    const requested = wantsDetail
+      ? edinburghMeshViewport(bounds, center, cityIndex.tiles)
+      : undefined;
+    const nearest = wantsDetail
+      ? edinburghMeshViewport(bounds, center, cityIndex.tiles, 0)
+      : undefined;
+    const detailRequests = requested?.tiles ?? [];
+    // Avoid downloading two versions of the same block at close zoom.
+    // Already displayed overview geometry stays until the switch is complete.
+    // A failed detail tile immediately enables the usual overview fallback.
+    const detailOnly =
+      requested?.coversView &&
+      !detailRequests.some((key) => this.cityMissing.has(key));
+    const retain =
+      detailOnly && detailRequests.some((key) => !this.cityMeshes.has(key));
+    const preloadOverview = retain
+      ? this.displayedOverview
+      : !detailOnly && active && zoom >= overviewPreloadZoom && overviewIndex
         ? edinburghOverviewViewport(bounds, center, overviewIndex)
         : [];
     const overviewKeys =
@@ -806,8 +913,9 @@ class AerialRoofs implements CustomLayerInterface {
             !this.cityOverviewMeshes.has(cityParent(key).parent)),
       ),
     );
-    const cityKeys =
-      active && cityOverviewIndex
+    const cityKeys = retain
+      ? this.displayedCityOverview
+      : !detailOnly && active && cityOverviewIndex
         ? edinburghCityOverviewViewport(
             bounds,
             center,
@@ -816,13 +924,8 @@ class AerialRoofs implements CustomLayerInterface {
             coveredNeighbourhoods,
           )
         : [];
-    const requested = wantsDetail
-      ? edinburghMeshViewport(bounds, center, cityIndex.tiles)
-      : undefined;
-    const nearest = wantsDetail
-      ? edinburghMeshViewport(bounds, center, cityIndex.tiles, 0)
-      : undefined;
-    const detailRequests = requested?.tiles ?? [];
+    if (detailRequests.length)
+      this.requestSurfacePhoto(cityMaterialPath, cityMaterialPath);
     this.cancelCityRequests(
       new Set([
         ...cityKeys.map((key) => `city-overview/${key}`),
@@ -944,6 +1047,14 @@ class AerialRoofs implements CustomLayerInterface {
     ].join('|');
     if (signature === this.citySignature) return;
     this.citySignature = signature;
+    const sunTiles = detailKeys.slice().sort().join(',');
+    if (sunTiles !== this.sunTiles) {
+      this.sunTiles = sunTiles;
+      // Keep the last georeferenced shadows during a drag. They fade at
+      // the edge of the block until the camera and new meshes settle.
+      this.sunDirty = true;
+      if (!sunTiles) this.sunFrame = undefined;
+    }
     const detailMeshes = detailKeys.map((key) => this.cityMeshes.get(key)!);
     const covered = new Map<string, number>();
     for (const key of detailKeys) {
@@ -1384,36 +1495,15 @@ class AerialRoofs implements CustomLayerInterface {
     };
   }
 
-  private uploadCityMeshes(
-    gl: WebGL2RenderingContext,
-    meshes: EdinburghMesh[],
-  ) {
-    const started = performance.now();
+  private syncCityMeshes(gl: WebGL2RenderingContext, meshes: EdinburghMesh[]) {
     const wanted = new Set(meshes);
     for (const [mesh, buffers] of this.cityGpuMeshes) {
       if (wanted.has(mesh)) continue;
       this.deleteCityMesh(gl, buffers);
       this.cityGpuMeshes.delete(mesh);
     }
-    const incoming = meshes.filter((mesh) => !this.cityGpuMeshes.has(mesh));
-    if (!incoming.length) return;
-    // Upload just the new tiles and leave the context's previous VAO intact.
-    const previousArray = gl.getParameter(
-      gl.VERTEX_ARRAY_BINDING,
-    ) as WebGLVertexArrayObject | null;
-    this.vao ??= gl.createVertexArray();
-    gl.bindVertexArray(this.vao);
-    for (const mesh of incoming) {
-      const buffers: CityMeshBuffers = {};
-      for (const name of citySurfaceNames)
-        buffers[name] = this.uploadCitySection(gl, mesh[name]);
-      this.cityGpuMeshes.set(mesh, buffers);
-    }
-    gl.bindVertexArray(previousArray);
-    gl.bindBuffer(gl.ARRAY_BUFFER, null);
-    this.map.getContainer().dataset.mapEdinburghMeshUploadMs = String(
-      Math.round(performance.now() - started),
-    );
+    for (const mesh of meshes)
+      if (!this.cityGpuMeshes.has(mesh)) this.cityGpuMeshes.set(mesh, {});
   }
 
   private deleteCityMesh(gl: WebGL2RenderingContext, buffers: CityMeshBuffers) {
@@ -1424,25 +1514,56 @@ class AerialRoofs implements CustomLayerInterface {
     }
   }
 
-  private *citySurfaces(name: CitySurface) {
+  private *citySurfaces(
+    name: CitySurface,
+    planes: ReturnType<typeof buildingClipPlanes>,
+    detailOnly = false,
+  ) {
     for (const [mesh, buffers] of this.cityGpuMeshes) {
-      const surface = buffers[name];
-      if (!surface) continue;
       const overview = this.overviewDraw.get(mesh);
-      if (overview)
-        yield { ...surface, overview, ranges: overview.ranges?.[name] };
-      else yield surface;
+      if (detailOnly && overview) continue;
+      const ranges = visibleBuildingRanges(
+        mesh[name].batches,
+        planes,
+        overview?.ranges?.[name],
+      );
+      if (!ranges.length) continue;
+      // Keep prefetched neighbours off the GPU until a camera or shadow
+      // actually needs them. Both passes already have a private VAO bound.
+      if (!(name in buffers)) {
+        const start = performance.now();
+        buffers[name] = this.uploadCitySection(this.gl, mesh[name]);
+        this.frameUploadMs =
+          (this.frameUploadMs ?? 0) + (performance.now() - start);
+      }
+      const surface = buffers[name];
+      if (surface)
+        yield { ...surface, overview, ranges, transform: mesh.transform };
     }
+  }
+
+  private drawIndices(
+    gl: WebGL2RenderingContext,
+    surface: IndexedSurfaceBuffer,
+  ) {
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, surface.indexBuffer);
+    if (surface.ranges)
+      (this.drawRanges ??= createBuildingDraw(gl))(
+        surface.indexType,
+        surface.ranges,
+      );
+    else gl.drawElements(gl.TRIANGLES, surface.count, surface.indexType, 0);
   }
 
   private drawSurface(
     gl: WebGL2RenderingContext,
     surface: SurfaceBuffer | IndexedSurfaceBuffer,
+    uniforms: SurfaceUniforms,
   ) {
     if ('indexBuffer' in surface) {
       const overview = surface.overview;
       if (overview && this.overviewFade > 0) {
-        gl.uniform3f(this.overviewTileLocation, ...overview.tile);
+        gl.uniform3f(uniforms.overviewTile, ...overview.tile);
         const opacity =
           overview.arrivedAt === undefined
             ? 1
@@ -1450,29 +1571,18 @@ class AerialRoofs implements CustomLayerInterface {
                 1,
                 (this.frameTime - overview.arrivedAt) / overviewArrivalMs,
               );
-        gl.uniform1f(this.overviewOpacityLocation, opacity);
+        gl.uniform1f(uniforms.overviewOpacity, opacity);
         const [west, north, east, south] = overview.edges;
         const fade = this.overviewFade;
         gl.uniform4f(
-          this.overviewEdgesLocation,
+          uniforms.overviewEdges,
           west * fade,
           north * fade,
           east * fade,
           south * fade,
         );
-      } else gl.uniform3f(this.overviewTileLocation, 0, 0, 0);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, surface.indexBuffer);
-      if (surface.ranges) {
-        const indexBytes = surface.indexType === gl.UNSIGNED_INT ? 4 : 2;
-        for (const { first, count } of surface.ranges) {
-          gl.drawElements(
-            gl.TRIANGLES,
-            count,
-            surface.indexType,
-            first * indexBytes,
-          );
-        }
-      } else gl.drawElements(gl.TRIANGLES, surface.count, surface.indexType, 0);
+      } else gl.uniform3f(uniforms.overviewTile, 0, 0, 0);
+      this.drawIndices(gl, surface);
     } else {
       gl.drawArrays(gl.TRIANGLES, 0, surface.count);
     }
@@ -1545,8 +1655,9 @@ class AerialRoofs implements CustomLayerInterface {
       gl.LINEAR_MIPMAP_LINEAR,
     );
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const wrap = key === cityMaterialPath ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     gl.generateMipmap(gl.TEXTURE_2D);
     this.textures.set(key, texture);
@@ -1557,6 +1668,7 @@ class AerialRoofs implements CustomLayerInterface {
 
   private drawTileRoofs(
     gl: WebGL2RenderingContext,
+    uniforms: SurfaceUniforms,
     args: CustomRenderMethodInput,
   ) {
     let drawnZoom = 0;
@@ -1575,7 +1687,7 @@ class AerialRoofs implements CustomLayerInterface {
       const scale = 2 ** (textureZoom - z);
       const localScale = 2 ** (wallOriginTile.z - z);
       gl.uniform3f(
-        this.roofTileToLocalLocation,
+        uniforms.roofTileToLocal,
         x * localScale - wallOriginTile.x,
         y * localScale - wallOriginTile.y,
         localScale,
@@ -1583,7 +1695,7 @@ class AerialRoofs implements CustomLayerInterface {
       const overzoom = Math.max(0, this.map.getZoom() - textureZoom - 0.25);
       const clarity = Math.max(0.16, 1 - overzoom * 0.44);
       gl.uniform4f(
-        this.detailUvLocation,
+        uniforms.detailUv,
         scale === 1 ? 0 : (x % 2) * scale,
         scale === 1 ? 0 : (y % 2) * scale,
         scale,
@@ -1593,7 +1705,7 @@ class AerialRoofs implements CustomLayerInterface {
         tileID: { canonical: { x, y, z } },
         applyTerrainMatrix: false,
       });
-      gl.uniformMatrix4fv(this.matrixLocation, false, mainMatrix);
+      gl.uniformMatrix4fv(uniforms.matrix, false, mainMatrix);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
@@ -1603,11 +1715,76 @@ class AerialRoofs implements CustomLayerInterface {
     return drawnZoom;
   }
 
-  render(gl: WebGL2RenderingContext, args: CustomRenderMethodInput) {
+  prerender(gl: WebGL2RenderingContext, args: CustomRenderMethodInput) {
+    this.frameUploadMs = undefined;
     if (this.pendingCityMeshes) {
-      this.uploadCityMeshes(gl, this.pendingCityMeshes);
+      this.syncCityMeshes(gl, this.pendingCityMeshes);
       this.pendingCityMeshes = undefined;
     }
+    const zoom = this.map.getZoom();
+    if (
+      !this.sunTiles ||
+      zoom < buildingSunMinZoom ||
+      this.map.isMoving() ||
+      this.sun === null
+    )
+      return;
+    const center = this.map.getCenter();
+    const frame = buildingSunFrame(
+      MercatorCoordinate.fromLngLat(center),
+      this.map.queryTerrainElevation(center) ?? 0,
+      zoom,
+    );
+    const same = !this.sunDirty && this.sunFrame?.key === frame.key;
+    if (same && !this.groundDirty) return;
+    if (this.sun === undefined) {
+      const program = createBuildingProgram(
+        gl,
+        buildingSunVertex,
+        buildingSunFragment,
+      );
+      this.sun = program && createBuildingSun(gl, program);
+    }
+    if (!this.sun) return;
+    if (args.renderTerrainHeightMap) {
+      if (this.ground === undefined) {
+        const program =
+          gl.getExtension('EXT_color_buffer_float') &&
+          createBuildingProgram(gl, groundVertex, groundFragment);
+        this.ground = program && createSunGround(gl, program);
+      }
+      this.ground?.update(
+        same ? this.sunFrame! : frame,
+        args.renderTerrainHeightMap,
+      );
+    }
+    this.groundDirty = false;
+    if (same) return;
+    const planes = buildingClipPlanes(frame.matrix);
+    this.sun.render(frame.matrix, (tile) => {
+      for (const name of citySurfaceNames) {
+        const stride =
+          (name === 'roofs' ? materialRoofStride : wallVertexStride) * 2;
+        for (const surface of this.citySurfaces(name, planes, true)) {
+          gl.uniform3f(tile, ...surface.transform);
+          gl.bindBuffer(gl.ARRAY_BUFFER, surface.buffer);
+          gl.vertexAttribPointer(0, 3, gl.SHORT, false, stride, 0);
+          this.drawIndices(gl, surface);
+        }
+      }
+    });
+    this.sunFrame = frame;
+    this.sunDirty = false;
+  }
+
+  private programFor(gl: WebGL2RenderingContext, overview: boolean) {
+    const key = overview ? 'overviewProgram' : 'surfaceProgram';
+    if (this[key] === undefined)
+      this[key] = createSurfaceProgram(gl, this.edinburghCity, overview);
+    return this[key];
+  }
+
+  render(gl: WebGL2RenderingContext, args: CustomRenderMethodInput) {
     if (this.pendingSurfaces) {
       this.uploadSurfaces(gl, this.pendingSurfaces);
       this.pendingSurfaces = null;
@@ -1626,92 +1803,19 @@ class AerialRoofs implements CustomLayerInterface {
       this.setFacades(undefined);
       return;
     }
-    if (!this.initialized) {
-      this.initialized = true;
-      this.program = createProgram(gl);
-      if (!this.program) return;
-      this.matrixLocation = gl.getUniformLocation(this.program, 'u_matrix');
-      this.wallLocation = gl.getUniformLocation(this.program, 'u_wall');
-      this.photoLocation = gl.getUniformLocation(this.program, 'u_photo');
-      this.frontageTileLocation = gl.getUniformLocation(
-        this.program,
-        'u_frontage_tile',
-      );
-      this.frontageAvailableLocation = gl.getUniformLocation(
-        this.program,
-        'u_frontage_available',
-      );
-      this.registeredRoofLocation = gl.getUniformLocation(
-        this.program,
-        'u_registered_roof',
-      );
-      this.registeredRoofAvailableLocation = gl.getUniformLocation(
-        this.program,
-        'u_registered_roof_available',
-      );
-      this.registeredRoofDetailLocation = gl.getUniformLocation(
-        this.program,
-        'u_registered_roof_detail',
-      );
-      this.registeredRoofRectLocation = gl.getUniformLocation(
-        this.program,
-        'u_registered_roof_rect',
-      );
-      this.roofTileToLocalLocation = gl.getUniformLocation(
-        this.program,
-        'u_roof_tile_to_local',
-      );
-      this.materialsLocation = gl.getUniformLocation(
-        this.program,
-        'u_materials',
-      );
-      this.shadedBuildingsLocation = gl.getUniformLocation(
-        this.program,
-        'u_shaded_buildings',
-      );
-      this.outlineLocation = gl.getUniformLocation(this.program, 'u_outline');
-      this.outlineScaleLocation = gl.getUniformLocation(
-        this.program,
-        'u_outline_scale',
-      );
-      this.opacityLocation = gl.getUniformLocation(
-        this.program,
-        'u_model_opacity',
-      );
-      this.overviewOpacityLocation = gl.getUniformLocation(
-        this.program,
-        'u_overview_opacity',
-      );
-      this.overviewTileLocation = gl.getUniformLocation(
-        this.program,
-        'u_overview_tile',
-      );
-      this.overviewEdgesLocation = gl.getUniformLocation(
-        this.program,
-        'u_overview_edges',
-      );
-      this.detailPassLocation = gl.getUniformLocation(
-        this.program,
-        'u_detail_pass',
-      );
-      this.detailAmountLocation = gl.getUniformLocation(
-        this.program,
-        'u_detail_amount',
-      );
-      this.viewportLocation = gl.getUniformLocation(this.program, 'u_viewport');
-      this.detailUvLocation = gl.getUniformLocation(
-        this.program,
-        'u_detail_uv',
-      );
-      this.roofViewLocation = gl.getUniformLocation(
-        this.program,
-        'u_view_direction',
-      );
-      this.roofCloseLocation = gl.getUniformLocation(
-        this.program,
-        'u_roof_close',
-      );
-      this.vao ??= gl.createVertexArray();
+    // Keep the two programs across zoom changes. Use the full shader for
+    // any retained detail tile while waiting on an overview replacement.
+    const overview = this.edinburghCity && zoom < roofMinZoom && !this.sunTiles;
+    // Some mobile drivers cannot link the full material program. Keep
+    // surveyed geometry visible with the simpler lighting in that case.
+    const paint =
+      this.programFor(gl, overview) ??
+      (this.edinburghCity && this.programFor(gl, !overview));
+    if (!paint) return;
+    const detailed = paint === this.surfaceProgram;
+    const { program, uniforms } = paint;
+    if (!this.vao) {
+      this.vao = gl.createVertexArray();
       this.fallbackTexture = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, this.fallbackTexture);
@@ -1728,25 +1832,48 @@ class AerialRoofs implements CustomLayerInterface {
         new Uint8Array([255, 255, 255, 255]),
       );
     }
-    if (!this.program) return;
 
-    gl.useProgram(this.program);
-    gl.uniform1i(this.frontageTileLocation, 1);
-    gl.uniform1i(this.registeredRoofLocation, 2);
-    gl.uniform4f(this.registeredRoofRectLocation, ...registeredRoofRect);
+    const localMatrix = args.getProjectionData({
+      tileID: { canonical: wallOriginTile },
+      applyTerrainMatrix: false,
+    }).mainMatrix;
+    const sunlight = this.sunFrame
+      ? Math.max(0, Math.min(1, (zoom - buildingSunMinZoom) * 1.5))
+      : 0;
+    if (sunlight && this.sunFrame && this.sun)
+      this.ground?.draw(this.sunFrame, localMatrix, this.sun.depth, sunlight);
+    gl.useProgram(program);
+    gl.activeTexture(gl.TEXTURE4);
+    const materials =
+      detailed && this.edinburghCity && zoom >= roofMinZoom
+        ? this.getTexture(gl, cityMaterialPath)
+        : null;
+    gl.bindTexture(gl.TEXTURE_2D, materials ?? this.fallbackTexture);
+    gl.uniform1i(uniforms.cityMaterial, 4);
+    gl.uniform1f(
+      uniforms.cityRelief,
+      materials ? Math.min(1, (zoom - roofMinZoom) * 1.6) : 0,
+    );
+    gl.activeTexture(gl.TEXTURE3);
+    gl.uniform1i(uniforms.sunDepth, 3);
+    gl.bindTexture(gl.TEXTURE_2D, this.sun?.depth ?? this.fallbackTexture);
+    gl.uniform1f(uniforms.sunAmount, sunlight);
+    if (this.sunFrame)
+      gl.uniformMatrix4fv(uniforms.sunMatrix, false, this.sunFrame.matrix);
+    gl.uniform1i(uniforms.frontageTile, 1);
+    gl.uniform1i(uniforms.registeredRoof, 2);
+    gl.uniform4f(uniforms.registeredRoofRect, ...registeredRoofRect);
     gl.activeTexture(gl.TEXTURE2);
     const registeredRoof =
+      detailed &&
       this.visibleRegisteredRoofPath &&
       this.map.getZoom() >= roofDetailStartZoom
         ? this.getTexture(gl, this.visibleRegisteredRoofPath)
         : null;
     gl.bindTexture(gl.TEXTURE_2D, registeredRoof ?? this.fallbackTexture);
+    gl.uniform1i(uniforms.registeredRoofAvailable, Number(!!registeredRoof));
     gl.uniform1i(
-      this.registeredRoofAvailableLocation,
-      Number(!!registeredRoof),
-    );
-    gl.uniform1i(
-      this.registeredRoofDetailLocation,
+      uniforms.registeredRoofDetail,
       Number(this.registeredRoofMode === 'detail'),
     );
     gl.activeTexture(gl.TEXTURE0);
@@ -1775,17 +1902,17 @@ class AerialRoofs implements CustomLayerInterface {
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     } else gl.disable(gl.BLEND);
-    gl.uniform1f(this.opacityLocation, opacity);
+    gl.uniform1f(uniforms.opacity, opacity);
     gl.depthMask(this.showingMaterials);
-    gl.uniform1i(this.materialsLocation, Number(this.showingMaterials));
-    gl.uniform1i(this.shadedBuildingsLocation, Number(this.shadedBuildings));
-    gl.uniform1i(this.outlineLocation, 0);
-    gl.uniform1i(this.wallLocation, 0);
+    gl.uniform1i(uniforms.materials, Number(this.showingMaterials));
+    gl.uniform1i(uniforms.shadedBuildings, Number(this.shadedBuildings));
+    gl.uniform1i(uniforms.outline, 0);
+    gl.uniform1i(uniforms.wall, 0);
     gl.disableVertexAttribArray(1);
     gl.disableVertexAttribArray(2);
     gl.disableVertexAttribArray(3);
     gl.uniform1f(
-      this.roofCloseLocation,
+      uniforms.roofClose,
       Math.min(1, Math.max(0, (zoom - 17.5) / 1.4)),
     );
     const range = roofDetailFullZoom - roofDetailStartZoom;
@@ -1793,57 +1920,47 @@ class AerialRoofs implements CustomLayerInterface {
       this.showingMaterials && this.batches.size
         ? Math.min(1, Math.max(0, (zoom - roofDetailStartZoom) / range))
         : 0;
-    gl.uniform1i(this.detailPassLocation, 0);
-    gl.uniform1f(this.detailAmountLocation, detailAmount);
-    const drawn = !this.showingMaterials && this.drawTileRoofs(gl, args);
-    const localMatrix = args.getProjectionData({
-      tileID: { canonical: wallOriginTile },
-      applyTerrainMatrix: false,
-    }).mainMatrix;
-    gl.uniformMatrix4fv(this.matrixLocation, false, localMatrix);
+    gl.uniform1i(uniforms.detailPass, 0);
+    gl.uniform1f(uniforms.detailAmount, detailAmount);
+    const drawn =
+      !this.showingMaterials && this.drawTileRoofs(gl, uniforms, args);
+    gl.uniformMatrix4fv(uniforms.matrix, false, localMatrix);
     const bearing = (this.map.getBearing() * Math.PI) / 180;
     const pitch = (this.map.getPitch() * Math.PI) / 180;
     gl.uniform3f(
-      this.roofViewLocation,
+      uniforms.roofView,
       -Math.sin(bearing) * Math.sin(pitch),
       Math.cos(bearing) * Math.sin(pitch),
       Math.cos(pitch),
     );
     let sampled = false;
-    const roofStride = materialRoofStride * Float32Array.BYTES_PER_ELEMENT;
+    const planes = buildingClipPlanes(localMatrix);
+    const component = this.edinburghCity ? gl.SHORT : gl.FLOAT;
+    const bytes = this.edinburghCity
+      ? Int16Array.BYTES_PER_ELEMENT
+      : Float32Array.BYTES_PER_ELEMENT;
+    const roofStride = materialRoofStride * bytes;
     const roofSurfaces = this.edinburghCity
-      ? this.citySurfaces('roofs')
+      ? this.citySurfaces('roofs', planes)
       : Array.from(this.materialRoofs, ([key, { buffer, length }]) => ({
           buffer,
           count: length / materialRoofStride,
           key,
         }));
     for (const surface of roofSurfaces) {
+      if ('transform' in surface)
+        gl.uniform3f(uniforms.packedTile, ...surface.transform);
       const texture =
         'key' in surface ? this.getTexture(gl, surface.key) : null;
-      gl.uniform1i(this.photoLocation, Number(!!texture));
+      gl.uniform1i(uniforms.photo, Number(!!texture));
       gl.bindTexture(gl.TEXTURE_2D, texture ?? this.fallbackTexture);
       gl.bindBuffer(gl.ARRAY_BUFFER, surface.buffer);
       gl.enableVertexAttribArray(1);
-      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, roofStride, 0);
-      gl.vertexAttribPointer(
-        1,
-        4,
-        gl.FLOAT,
-        false,
-        roofStride,
-        3 * Float32Array.BYTES_PER_ELEMENT,
-      );
+      gl.vertexAttribPointer(0, 3, component, false, roofStride, 0);
+      gl.vertexAttribPointer(1, 4, component, false, roofStride, 3 * bytes);
       gl.enableVertexAttribArray(3);
-      gl.vertexAttribPointer(
-        3,
-        4,
-        gl.FLOAT,
-        false,
-        roofStride,
-        7 * Float32Array.BYTES_PER_ELEMENT,
-      );
-      this.drawSurface(gl, surface);
+      gl.vertexAttribPointer(3, 4, component, false, roofStride, 7 * bytes);
+      this.drawSurface(gl, surface, uniforms);
       sampled ||= !!texture;
     }
     const { dataset } = this.map.getContainer();
@@ -1855,20 +1972,26 @@ class AerialRoofs implements CustomLayerInterface {
     gl.disableVertexAttribArray(3);
     let photographedFrontage = false;
     if (this.walls || this.cityGpuMeshes.size) {
-      const photo = this.walls?.includesPhoto
-        ? this.getTexture(gl, facadeTextureKey)
-        : null;
-      const stride = wallVertexStride * Float32Array.BYTES_PER_ELEMENT;
-      gl.uniform1i(this.wallLocation, 1);
-      gl.uniform1i(this.photoLocation, Number(!!photo));
+      const photo =
+        this.walls?.includesPhoto ||
+        (detailed && this.visibleGate && zoom >= princesStreetFacadeZoom)
+          ? this.getTexture(gl, facadeTextureKey)
+          : null;
+      const stride = wallVertexStride * bytes;
+      gl.uniform1i(uniforms.wall, 1);
+      gl.uniform1i(uniforms.photo, Number(!!photo));
       gl.bindTexture(gl.TEXTURE_2D, photo ?? this.fallbackTexture);
       gl.activeTexture(gl.TEXTURE1);
       const frontage =
-        this.walls?.includesFrontage && zoom >= princesStreetFacadeZoom
+        (this.walls?.includesFrontage ||
+          (detailed &&
+            this.edinburghCity &&
+            !!this.visibleRegisteredRoofPath)) &&
+        zoom >= princesStreetFacadeZoom
           ? this.getTexture(gl, princesStreetFacadePath)
           : null;
       gl.bindTexture(gl.TEXTURE_2D, frontage ?? this.fallbackTexture);
-      gl.uniform1i(this.frontageAvailableLocation, Number(!!frontage));
+      gl.uniform1i(uniforms.frontageAvailable, Number(!!frontage));
       gl.activeTexture(gl.TEXTURE0);
       photographedFrontage = !!frontage;
       gl.enableVertexAttribArray(1);
@@ -1876,35 +1999,16 @@ class AerialRoofs implements CustomLayerInterface {
       gl.enableVertexAttribArray(3);
       const wallSurfaces = this.walls?.buffer
         ? [{ buffer: this.walls.buffer, count: this.walls.count }]
-        : this.citySurfaces('walls');
+        : this.citySurfaces('walls', planes);
       for (const surface of wallSurfaces) {
+        if ('transform' in surface)
+          gl.uniform3f(uniforms.packedTile, ...surface.transform);
         gl.bindBuffer(gl.ARRAY_BUFFER, surface.buffer);
-        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
-        gl.vertexAttribPointer(
-          1,
-          4,
-          gl.FLOAT,
-          false,
-          stride,
-          3 * Float32Array.BYTES_PER_ELEMENT,
-        );
-        gl.vertexAttribPointer(
-          2,
-          1,
-          gl.FLOAT,
-          false,
-          stride,
-          7 * Float32Array.BYTES_PER_ELEMENT,
-        );
-        gl.vertexAttribPointer(
-          3,
-          4,
-          gl.FLOAT,
-          false,
-          stride,
-          8 * Float32Array.BYTES_PER_ELEMENT,
-        );
-        this.drawSurface(gl, surface);
+        gl.vertexAttribPointer(0, 3, component, false, stride, 0);
+        gl.vertexAttribPointer(1, 4, component, false, stride, 3 * bytes);
+        gl.vertexAttribPointer(2, 1, component, false, stride, 7 * bytes);
+        gl.vertexAttribPointer(3, 4, component, false, stride, 8 * bytes);
+        this.drawSurface(gl, surface, uniforms);
       }
       gl.disableVertexAttribArray(3);
       gl.activeTexture(gl.TEXTURE1);
@@ -1917,12 +2021,12 @@ class AerialRoofs implements CustomLayerInterface {
     if (photographedFrontage) dataset.mapPrincesStreetFacades = 'photo';
     else delete dataset.mapPrincesStreetFacades;
     if (detailAmount > 0) {
-      gl.uniform1i(this.wallLocation, 0);
-      gl.uniform1i(this.detailPassLocation, 1);
+      gl.uniform1i(uniforms.wall, 0);
+      gl.uniform1i(uniforms.detailPass, 1);
       gl.depthMask(false);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      const textureZoom = this.drawTileRoofs(gl, args);
+      const textureZoom = this.drawTileRoofs(gl, uniforms, args);
       if (textureZoom) {
         dataset.mapRoofDetail = 'aerial';
         dataset.mapRoofDetailZoom = String(textureZoom);
@@ -1931,22 +2035,19 @@ class AerialRoofs implements CustomLayerInterface {
         delete dataset.mapRoofDetailZoom;
       }
       gl.disable(gl.BLEND);
-      gl.uniform1i(this.detailPassLocation, 0);
-      gl.uniformMatrix4fv(this.matrixLocation, false, localMatrix);
+      gl.uniform1i(uniforms.detailPass, 0);
+      gl.uniformMatrix4fv(uniforms.matrix, false, localMatrix);
     } else {
       delete dataset.mapRoofDetail;
       delete dataset.mapRoofDetailZoom;
     }
-    if (this.outlines || this.cityGpuMeshes.size) {
+    if (this.outlines) {
       const { clientWidth, clientHeight } = this.map.getCanvas();
       const stride = roofOutlineStride * Float32Array.BYTES_PER_ELEMENT;
-      gl.uniform1i(this.outlineLocation, 1);
-      gl.uniform1f(
-        this.outlineScaleLocation,
-        this.edinburghCity ? Math.min(1, 2 ** (zoom - roofMinZoom)) : 1,
-      );
+      gl.uniform1i(uniforms.outline, 1);
+      gl.uniform1f(uniforms.outlineScale, 1);
       gl.uniform2f(
-        this.viewportLocation,
+        uniforms.viewport,
         Math.max(1, clientWidth),
         Math.max(1, clientHeight),
       );
@@ -1955,30 +2056,25 @@ class AerialRoofs implements CustomLayerInterface {
       gl.depthMask(false);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      const outlineSurfaces = this.outlines
-        ? [this.outlines]
-        : this.citySurfaces('outlines');
-      for (const surface of outlineSurfaces) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, surface.buffer);
-        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
-        gl.vertexAttribPointer(
-          1,
-          4,
-          gl.FLOAT,
-          false,
-          stride,
-          3 * Float32Array.BYTES_PER_ELEMENT,
-        );
-        gl.vertexAttribPointer(
-          2,
-          1,
-          gl.FLOAT,
-          false,
-          stride,
-          7 * Float32Array.BYTES_PER_ELEMENT,
-        );
-        this.drawSurface(gl, surface);
-      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.outlines.buffer);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+      gl.vertexAttribPointer(
+        1,
+        4,
+        gl.FLOAT,
+        false,
+        stride,
+        3 * Float32Array.BYTES_PER_ELEMENT,
+      );
+      gl.vertexAttribPointer(
+        2,
+        1,
+        gl.FLOAT,
+        false,
+        stride,
+        7 * Float32Array.BYTES_PER_ELEMENT,
+      );
+      this.drawSurface(gl, this.outlines, uniforms);
     }
     gl.disable(gl.BLEND);
     gl.depthMask(true);
@@ -1987,7 +2083,13 @@ class AerialRoofs implements CustomLayerInterface {
     gl.bindTexture(gl.TEXTURE_2D, null);
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, null);
     gl.activeTexture(gl.TEXTURE0);
+    if (this.frameUploadMs !== undefined)
+      dataset.mapEdinburghMeshUploadMs = String(Math.round(this.frameUploadMs));
     this.setRoofs(
       this.materialRoofs.size || this.cityGpuMeshes.size
         ? 'materials'
@@ -2051,6 +2153,7 @@ class AerialRoofs implements CustomLayerInterface {
     this.imagery.abort();
     this.surveyRequest.abort();
     this.cancelCityRequests();
+    this.decoder.dispose();
     this.setMaterialsActive(false);
     delete map.getContainer().dataset.mapLidarBuildings;
     delete map.getContainer().dataset.mapDetailedLidarBuildings;
@@ -2093,7 +2196,10 @@ class AerialRoofs implements CustomLayerInterface {
     for (const image of this.pendingImages.values()) image.close();
     gl.deleteVertexArray(this.vao);
     gl.deleteTexture(this.fallbackTexture);
-    gl.deleteProgram(this.program);
+    this.sun?.dispose();
+    this.ground?.dispose();
+    if (this.overviewProgram) gl.deleteProgram(this.overviewProgram.program);
+    if (this.surfaceProgram) gl.deleteProgram(this.surfaceProgram.program);
     this.pendingCityMeshes = undefined;
     this.pendingSurfaces = null;
     this.cityMeshes.clear();
@@ -2125,7 +2231,7 @@ export function addAerialRoofs(
     lidar && isLocalModeledFrontagePreview(),
     lidar && isLocalEdinburghPilotPreview(),
     edinburghCity,
-    localPrincesStreetRoofPreview(),
+    edinburghCity ? 'photo' : localPrincesStreetRoofPreview(),
   );
   map.addLayer(roofs, layers[buildingsIndex + 1]?.id);
   const layer = map.getLayer(roofLayerId);

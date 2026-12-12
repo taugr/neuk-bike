@@ -6427,6 +6427,9 @@ export default function CycleParkingFinder() {
                 : mapPoints
             }
             userLocation={mapUserLocation}
+            initialLocationPending={
+              !parkingManifest && parkingDataStatus === 'loading'
+            }
             referenceLocationLabel={
               locationState.status === 'located'
                 ? t('currentLocation')

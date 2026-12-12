@@ -266,3 +266,17 @@ export function parkingModelHasCover(type: unknown, covered: unknown) {
       normalizeParkingModelType(type) === 'covered_staple')
   );
 }
+
+/** Two cells per family, followed by the one- and two-stand variants.
+ * Keep in sync with scripts/bake-parking-surfaces.mjs. */
+export function parkingShadowCell(
+  kind: ModelKind,
+  covered: boolean,
+  standCount = 3,
+) {
+  const row =
+    kind === 'stands' && standCount < 3
+      ? parkingModelCatalog.length + standCount - 1
+      : parkingModelCatalog.findIndex((entry) => entry.kind === kind);
+  return row * 2 + Number(covered);
+}

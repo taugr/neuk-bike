@@ -206,6 +206,8 @@ describe('local aerial preview', () => {
         source: 'openmaptiles',
         'source-layer': 'building',
         paint: expect.objectContaining({
+          'fill-extrusion-color': expect.arrayContaining(['case']),
+          'fill-extrusion-vertical-gradient': true,
           'fill-extrusion-height': ['number', ['get', 'render_height'], 0],
           'fill-extrusion-base': ['number', ['get', 'render_min_height'], 0],
         }),

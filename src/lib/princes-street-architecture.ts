@@ -19,6 +19,11 @@ const sectionAt = (u: number) =>
 
 type Point = { x: number; y: number };
 
+export function princesStreetCornice(u: number) {
+  const section = sectionAt(u);
+  return elevation(section.cornice, u * width, section.rise);
+}
+
 /** Fit the street cornice where the raster rounds the roof edge down to the pavement. */
 export function fitPrincesStreetCornice(
   ring: readonly Point[],
@@ -57,8 +62,7 @@ export function fitPrincesStreetCornice(
       const distance = Math.hypot(point.x - x, point.y - y) * metresPerUnit;
       if (distance >= 3.5) continue;
       const u = span[0] + (span[1] - span[0]) * t;
-      const section = sectionAt(u);
-      const tracedCornice = elevation(section.cornice, u * width, section.rise);
+      const tracedCornice = princesStreetCornice(u);
       const innerRoof = measured({
         x: x - (outward.x * 4.5) / metresPerUnit,
         y: y - (outward.y * 4.5) / metresPerUnit,
@@ -137,7 +141,7 @@ vec3 shadeFacadeMaterial(float material, vec3 fallback, highp vec2 metres, highp
     float shade = mix(0.57, 1.0, side * head);
     return mix(color * 0.78, color * 1.38, sky) * mix(1.0, shade, recessed);
   }
-  if (index < 4 || index == 6) {
+  if ((index < 4 || index == 6) && u_city_relief<=0.0) {
     highp vec2 block = metres / vec2(0.95, 0.38);
     block.x += mod(floor(block.y), 2.0) * 0.5;
     highp vec2 joint = abs(fract(block) - 0.5);
@@ -147,6 +151,46 @@ vec3 shadeFacadeMaterial(float material, vec3 fallback, highp vec2 metres, highp
     color *= 1.0 + (0.11 * grain - 0.13 * mortar) * visibility;
   }
   return color;
+}
+
+// The street photograph stops about two metres above the pavement. Align
+// the missing glass and door frames with the traced openings in that image.
+vec3 shadePrincesShop(highp vec2 uv, vec3 stone, float light) {
+  highp float x = uv.x * ${width}.0;
+  float y = (0.94 + uv.x*0.028 - uv.y)*25.0;
+  float aa = clamp(0.45*fwidth(x),0.5,3.0);
+  vec4 shop = vec4(0.0);
+  vec2 door = vec2(-1.0);
+  ${architecture.shops
+    .map(
+      ({ from, to, panes, fascia, door }) =>
+        `if (x >= ${from}.0 && x < ${to}.0) {
+      shop = vec4(${from}.0,${to}.0,${panes}.0,${fascia}.0);
+      ${door ? `door = vec2(${door.join(',')});` : ''}
+    }`,
+    )
+    .join('\n  ')}
+  // Continue the photographed colours just below the signs. The two
+  // larger cutouts also mask passing traffic, so retain a glass fallback.
+  vec4 colour = textureLod(u_frontage_tile,vec2(uv.x,0.839),1.25);
+  float bounce = 0.64+0.34*smoothstep(0.0,2.3,y);
+  if (shop.z == 0.0)
+    return mix(stone,colour.rgb,colour.a*0.84)*bounce;
+  float width = shop.y-shop.x;
+  float t = (x-shop.x)/width;
+  float edge = min(t,1.0-t)*width;
+  float jamb = min(abs(door.x-t),abs(door.y-t))*width;
+  bool entrance = t > door.x && t < door.y && y < 2.5;
+  float pane = abs(fract(t*shop.z+0.5)-0.5)*width/shop.z;
+  float bar = min(jamb,entrance ? edge : pane);
+  float trim = 1.0-smoothstep(0.62-aa,1.23+aa,bar);
+  float plinth = 1.0-smoothstep(0.22,0.30,y);
+  vec3 frame = shadeFacadeMaterial(shop.w,stone,uv,vec2(0.0),0.0)*light;
+  vec3 glass = mix(vec3(0.18,0.21,0.22),colour.rgb,colour.a*0.74)*bounce;
+  glass *= 0.64+0.36*smoothstep(0.0,5.0,edge);
+  glass += vec3(0.025,0.038,0.051)*smoothstep(0.58,1.62,y);
+  if (entrance) glass *= 0.69;
+  return mix(glass,frame*0.77,max(trim,entrance?0.0:plinth));
 }`;
 
 type Vertex = (

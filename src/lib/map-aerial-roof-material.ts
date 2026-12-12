@@ -32,12 +32,24 @@ vec3 shadeRoof(vec3 color, vec3 normal, highp vec2 metres, vec3 view, bool glaze
     float gutter = roofJoint(roofBay, 0.029, -0.026);
     float paneVisibility = 1.0 - smoothstep(0.25, 0.8, length(fwidth(pane)));
     float paneVariation = roofNoise(floor(pane)) * 0.12 * paneVisibility * closeDetail;
-    float grazing = 1.0 - max(0.0, dot(normal, view));
-    float reflection = 0.055 + 0.22 * pow(grazing, 3.0);
-    vec3 glass = mix(color * (1.0 + paneVariation), vec3(0.46, 0.51, 0.55), reflection);
-    glass *= 1.0 - gutter * 0.19;
-    vec3 frame = mix(vec3(0.44, 0.46, 0.47), vec3(0.71, 0.73, 0.72), sun);
-    return mix(glass, frame, max(mullion * 0.69 * closeDetail, rib * 0.88)) * mix(vec3(1.0), lighting, 0.53);
+    float grazing = 1.0 - clamp(dot(normal, view),0.0,1.0);
+    float reflection = 0.24 + 0.63 * pow(grazing, 3.0);
+    vec3 ray = reflect(-view, normal);
+    vec3 sky = mix(vec3(0.91,0.93,0.92),vec3(0.41,0.59,0.76),smoothstep(0.05,0.92,ray.z));
+    float glint = pow(max(0.0,dot(ray,sunDirection)),50.0);
+    // Reflections slide over the glass as the camera turns. The darker
+    // truss and drain shadows below remain registered to the roof.
+    float support = roofJoint(roofBay,0.056,0.045);
+    float truss = roofJoint((pane.y+abs(fract(roofBay)-0.5)*1.2)*0.5,0.018,0.0);
+    float shade = 1.0-0.33*support-0.15*truss*closeDetail;
+    float dust = 0.0;
+    if(u_city_relief>0.0)
+      dust=(texture(u_city_material,metres/vec2(9.0,20.0)).b-0.5)*u_city_relief;
+    vec3 glass = mix(color*(0.78+paneVariation+0.31*dust)*shade,sky,reflection);
+    glass += glint*vec3(0.66,0.6,0.49);
+    glass *= 1.0 - gutter * 0.42;
+    vec3 frame = mix(vec3(0.48,0.50,0.51), vec3(0.86,0.87,0.85), sun);
+    return mix(glass, frame, max(mullion*0.51*closeDetail, rib*0.91))*mix(vec3(1.0),lighting,0.53);
   }
 
   float pitch = smoothstep(0.12, 0.38, length(normal.xy));

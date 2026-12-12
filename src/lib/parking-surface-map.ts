@@ -1,12 +1,12 @@
-export const parkingSurfaceMapFilename = 'neuk-surfaces-v1.png';
+export const parkingSurfaceMapFilename = 'neuk-surfaces-v2.png';
 export const parkingSurfaceMapZoom = 19;
 
-/** The RGB channels carry tileable timber, powder coat and mineral detail. */
+/** One mipmapped R8 atlas holds the cast shadows and six material swatches. */
 export function uploadParkingSurfaceMap(
   gl: WebGL2RenderingContext,
   image: HTMLImageElement,
 ) {
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, image);
   gl.generateMipmap(gl.TEXTURE_2D);
 }
 
@@ -18,13 +18,13 @@ export function createParkingSurfaceTexture(gl: WebGL2RenderingContext) {
   gl.texImage2D(
     gl.TEXTURE_2D,
     0,
-    gl.RGBA,
+    gl.R8,
     1,
     1,
     0,
-    gl.RGBA,
+    gl.RED,
     gl.UNSIGNED_BYTE,
-    new Uint8Array([128, 128, 128, 255]),
+    new Uint8Array([128]),
   );
   gl.texParameteri(
     gl.TEXTURE_2D,

@@ -21,6 +21,14 @@ const dx = end.x - start.x;
 const dy = end.y - start.y;
 const length = Math.hypot(dx, dy);
 const tolerance = 1.6 * start.meterInMercatorCoordinateUnits();
+export const princesStreetPhotoPlane = {
+  start,
+  dx,
+  dy,
+  tolerance,
+  bottom: frontage.bottom,
+  top: frontage.top,
+};
 
 export function princesStreetHorizontalCoordinates(
   a: Point,

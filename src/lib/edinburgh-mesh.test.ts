@@ -13,7 +13,12 @@ import {
   roofTileExtent,
   wallOriginTile,
 } from './map-aerial-roof-geometry';
-import { decodeEdinburghMesh, encodeEdinburghMesh } from './edinburgh-mesh';
+import {
+  decodeEdinburghMesh,
+  encodeEdinburghMesh,
+  edinburghMeshBytes,
+} from './edinburgh-mesh';
+import { edinburghPosition } from './edinburgh-mesh-batches';
 import {
   decodeEdinburghOverview,
   edinburghCityOverviewZoom,
@@ -46,9 +51,16 @@ it('decodes quantized roof vertices at the correct absolute elevation and map po
   expect(mesh.buildings).toBe(7);
   expect(mesh.surveyed).toBe(4);
   expect([...mesh.roofs.indices]).toEqual([0, 0, 0]);
-  mesh.roofs.vertices.forEach((value, i) => {
-    expect(value).toBeCloseTo(vertex[i], 3);
-  });
+  expect(mesh.roofs.vertices).toBeInstanceOf(Int16Array);
+  expect(edinburghMeshBytes(mesh)).toBe(materialRoofStride * 2 + 6);
+  edinburghPosition(mesh.roofs.vertices, 0, mesh.transform).forEach(
+    (value, i) => {
+      expect(value).toBeCloseTo(vertex[i], 3);
+    },
+  );
+  expect([...mesh.roofs.vertices.slice(3)]).toEqual([
+    0, 512, 0, 3, 0, -2048, 4096, 0,
+  ]);
   expect(() => decodeEdinburghMesh(bytes.slice(0, -2), x, y)).toThrow(
     'sections',
   );
@@ -140,7 +152,13 @@ it.each([edinburghOverviewZoom, edinburghCityOverviewZoom])(
     expect(overview.wallEnds.buffer.byteLength).toBe(
       edinburghOverviewHeaderBytes,
     );
-    expect(overview.mesh.roofs.vertices[0]).toBe(vertex[0]);
+    expect(
+      edinburghPosition(
+        overview.mesh.roofs.vertices,
+        0,
+        overview.mesh.transform,
+      ),
+    ).toEqual(vertex.slice(0, 3));
     expect(edinburghOverviewRanges(overview.roofEnds, 0)).toEqual([
       { first: 0, count: 9 },
     ]);
@@ -163,6 +181,38 @@ it.each([edinburghOverviewZoom, edinburghCityOverviewZoom])(
     );
   },
 );
+
+it('only skips overview requests when available details cover the padded view', () => {
+  const scale = 2 ** 16;
+  const center = new MercatorCoordinate(32187.5 / scale, 20422.5 / scale);
+  const bounds = (halfWidth: number) =>
+    new LngLatBounds(
+      new MercatorCoordinate(
+        center.x - halfWidth / scale,
+        center.y - 0.1 / scale,
+      ).toLngLat(),
+      new MercatorCoordinate(
+        center.x + halfWidth / scale,
+        center.y + 0.1 / scale,
+      ).toLngLat(),
+    );
+  const available = new Set(['32187/20422']);
+  expect(
+    edinburghMeshViewport(bounds(0.15), center, available).coversView,
+  ).toBe(true);
+  // The centre tile fits, but the edges require neighbours for tall buildings.
+  expect(edinburghMeshViewport(bounds(0.4), center, available).coversView).toBe(
+    false,
+  );
+  available.add('32186/20422');
+  available.add('32188/20422');
+  expect(edinburghMeshViewport(bounds(0.4), center, available).coversView).toBe(
+    true,
+  );
+  expect(edinburghMeshViewport(bounds(1.6), center, available).coversView).toBe(
+    false,
+  );
+});
 
 it('uses the city overview to fill districts outside the neighbourhood mesh window', () => {
   const bounds = new LngLatBounds([-3.5, 55.8], [-3.0, 56.05]);

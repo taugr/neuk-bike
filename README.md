@@ -82,34 +82,45 @@ Switching to 3D prepares elevation before smoothly tilting; reopening a saved
 removing terrain on the way back. Reduced-motion preferences skip the animation.
 3D uses [Mapzen terrain tiles](https://registry.opendata.aws/terrain-tiles/)
 with [source credits and licences](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
-At zoom 17 and closer, both street and satellite 3D views show enlarged, ground-anchored illustrations
-for recognized parking types. The catalogue includes stands, post hoops, wheel
+From zoom 17, the 3D map shows recognised parking types as ground-anchored
+models. To keep them legible on a phone, street maps and satellite views
+outside Edinburgh enlarge fixtures 3.4 times through zoom 19. That factor
+decreases smoothly to actual size at zoom 22. Edinburgh's 3D Satellite view
+uses metre scale throughout, with models available from zoom 13 and badges
+that stay tappable as the fixtures fade into the distance. The catalogue includes stands, post hoops, wheel
 loops, supported loops, wheel racks, two-tier and upright racks, wave racks,
 anchors, ground slots, handlebar holders, saddle rails, railings, A-frames,
 scissor racks, lockers, streetpods, sheds, shelters, bollards, floor bays,
 trees, slotted logs, planters, bench hoops, lamp posts, and bicycle docks.
-Models show details such as bolted feet, galvanized tubing, ventilated doors,
-painted frames and curved translucent shelter roofs. The app generates and
-reuses the meshes in the browser. At zoom 19 and closer, the app adds soft
-shadows under the fixtures' supports and loads one small shared surface
-texture. Shading continues while the texture loads or is unavailable offline.
-Dimensions, orientation and fixture counts are illustrative.
-Satellite imagery adds brighter metal, frames and solid materials, a thin dark
-outline and slightly fuller tubing at the first model zoom levels. Canopy glass
-has a clearer pale-blue tint and stronger reflections while remaining translucent.
-Switching imagery off restores the standard appearance of every model.
-Case, spacing, hyphens and known aliases are normalized;
-unknown, access-only, capacity-only and mixed fixture types keep their pins.
-Building extrusions flatten at this close zoom so roofs do not hide the parking
-symbols. Zoom out or switch to 2D to return to pin symbols. Selection, ranking,
-saved badges, and keyboard access remain available. Nearby neuks have individual
-models, separated where possible by small display-only offsets of up to 8 metres.
-A ground dot and dotted connector show the real location of a displaced model.
-Placement settles after camera gestures and reserves room for roofs and selection
-outlines. Dense collisions retain a counted group with individual selection buttons;
-mixed types use a neutral count rather than a misleading shared illustration.
-Zooming closer retries separation. Directions, sharing and saved locations always
-use the original coordinates.
+Sheffield stands use the dimensions in [Cycling by Design §6.2](https://www.transport.gov.scot/publication/cycling-by-design-2026/trip-end-facilities/)
+and [Edinburgh's C7 guidance](https://www.edinburgh.gov.uk/downloads/file/30316/c7-cycle-parking).
+The 60 mm tube forms a 900 mm wide, 750 mm high hoop with contrasting bands,
+bolted plates and low tapping rails at the ends of the row. Centres are 1.2 m
+apart. The model shows one hoop per two recorded spaces, rounded up to a
+maximum of three. Larger sites and unknown capacities use a representative
+row of three. Covered two-tier racks use staggered trays at 600 mm centres
+and at least 2.7 m of headroom. The data does not describe each installation's
+exact layout, orientation or finish. The fixture designs are illustrative.
+
+The app reuses compact meshes and adds detail according to projected size.
+Steel and curved shelter panels reflect the sky as the view turns. Satellite
+mode increases contrast on distant fixtures. From zoom 19, bases follow
+gentle slopes and a shared texture supplies timber grain, surface detail
+and soft cast shadows. Basic shading and contact shadows work without the
+texture. While the models are visible, the street map flattens buildings
+to keep parking in view. Switch to Satellite to see the buildings in 3D.
+Unknown, access-only, capacity-only and mixed fixture types keep their pins.
+Zoom out or switch to 2D to return to pin symbols. Selection, ranking, saved
+badges and keyboard access remain available.
+
+The map can separate nearby models by display offsets of up to 8 metres.
+A ground dot and dotted connector mark the real location of a displaced
+model. In Edinburgh’s 3D Satellite view, the models stay at their mapped
+coordinates and only the buttons move. Placement settles after camera
+gestures and reserves room for roofs and selection outlines. Groups of
+overlapping models retain individual selection buttons. A neutral count
+indicates a mix of fixture types. Zooming closer retries separation.
+Directions, sharing and saved locations always use the original coordinates.
 During route planning and guidance, close zoom shows only the destination's
 parking model in the selected teal style, with its destination marker retained.
 The marker sits above the model with a short connecting line. Selecting the
@@ -209,6 +220,12 @@ Edinburgh uses detailed meshes with LiDAR terrain. Elsewhere the same view
 shows OpenFreeMap buildings where height data is available. Select a neuk
 behind a building to turn to a clear angle when the map can find one.
 
+Outside Edinburgh, mapped colours, building materials and heights inform the
+finish. On approach, the map adds roof texture and inferred window bays to
+suitable buildings, respecting available storey counts and courtyard openings.
+These details use the existing vector tiles, a shared texture and a single
+draw call capped at 4,096 wall and roof sections. They are illustrative.
+
 Open the local citywide 3D Satellite view at
 [Grassmarket](http://127.0.0.1:4181/?lat=55.94735&lng=-3.197&aerialPreview=1&buildings=edinburgh),
 [Stockbridge](http://127.0.0.1:4181/?lat=55.95875&lng=-3.2097&aerialPreview=1&buildings=edinburgh),
@@ -234,8 +251,26 @@ the map turns around the pin if it finds a clear view. The build
 matches mapped footprints with surveyed roof elevations. Buildings with
 insufficient roof returns use mapped heights or typical heights for their type.
 The surveyed terrain blends into the surrounding Mapzen elevation tiles.
-The shaders give roofs and walls illustrative finishes. Shaded seams follow
-shared walls in OpenStreetMap. Where a terrace has one outline and a consistent
+A fixed southeast light keeps shadows aligned as the camera rotates.
+The map reuses a local shadow map across frames at close zoom. Stone courses,
+slate, glazing over the Waverley platforms and weathering are illustrative.
+On plain façades of suitable width and height, inferred window bays fit
+the full wall span. At zoom 18 and closer, the map uses the registered
+[Princes Street façade photographs](public/textures/princes-street-facades.license.txt),
+[roof detail from a drone photograph](public/textures/princes-street-roofs.license.txt)
+and [Waverley Gate façades](public/textures/waverley-gate-facades.license.txt)
+where covered. These images load only near their respective buildings.
+
+A worker unpacks one mesh tile at a time. The map can also decode tiles
+without a worker. Touch devices limit concurrent mesh requests to three
+and trim unused tiles more aggressively. Where the close-up tiles cover
+the entire view, the map skips the wider downloads. The renderer keeps
+the 16-bit vertices, lights distant buildings at their vertices and only
+uploads surfaces needed by the camera or shadow map. The same spatial
+index lets a tap check sight lines without copying a neighbourhood of
+triangles. The lighter shader also serves as a fallback on limited GPUs.
+
+Shaded seams follow shared walls in OpenStreetMap. Where a terrace has one outline and a consistent
 row of mapped entrances or addresses, the map estimates divisions between them.
 The Stockbridge preview adds recessed sash windows, dressed stone sills and
 street-facing doors to selected rows around Malta Terrace, Saxe-Coburg Place
@@ -249,8 +284,8 @@ terraces taller principal-floor sashes. Mapped street-level businesses guide
 the position of shopfronts. The council's character appraisals describe the
 [Old Town](https://www.edinburgh.gov.uk/directory-record/1099435/old-town-conservation-area)
 and [New Town](https://www.edinburgh.gov.uk/directory-record/1099433/new-town-conservation-area).
-Photo-traced windows and shops are available in the separate Princes Street
-preview above.
+The separate modelled façade preview above shows the photo-traced windows
+and shops as geometry.
 
 The citywide compiler uses the [City of Edinburgh Council Localities boundary](https://city-of-edinburgh-council-open-spatial-data-cityofedinburgh.hub.arcgis.com/datasets/cityofedinburgh::edinburgh-council-localities-1)
 and [Conservation Areas](https://city-of-edinburgh-council-open-spatial-data-cityofedinburgh.hub.arcgis.com/datasets/cityofedinburgh::conservation-areas)
@@ -305,8 +340,13 @@ by SylviaStanley under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa
 For a local visual catalogue, run `pnpm preview:parking-models`, then
 `python3 -m http.server 4190 --bind 127.0.0.1 --directory output/parking-model-gallery`.
 Open `http://127.0.0.1:4190/` to rotate every model, toggle covered and selected
-states, compare image textures, and inspect dataset coverage. The gallery uses
-the map's meshes and shaders. Its generated output stays outside the export.
+states, compare image textures, and inspect dataset coverage. Choose Sheffield
+stands to preview one, two or three hoops. The gallery uses the map's meshes and
+shaders. Its generated output stays outside the export.
+Run `node scripts/bake-parking-surfaces.mjs` after changing fixture silhouettes
+or finishes, and `node scripts/bake-city-materials.mjs` to regenerate the
+Edinburgh material texture. Both use local inputs. When changing a shipped
+texture, version its filename and cache rule in `public/_headers`.
 
 Elevation loads only in 3D and is not included in offline-area downloads.
 Unavailable elevation returns the map to 2D. Switching respects reduced motion.

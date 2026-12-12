@@ -1,14 +1,18 @@
 import { MercatorCoordinate, type LngLatBounds } from 'maplibre-gl';
 import {
-  decodeEdinburghMesh,
+  edinburghMeshLayout,
+  finishEdinburghTile,
   edinburghMeshVersion,
   edinburghMeshZoom,
 } from './edinburgh-mesh';
 import {
-  decodeEdinburghOverview,
+  edinburghOverviewHeaderBytes,
   edinburghCityOverviewZoom,
   edinburghOverviewZoom,
 } from './edinburgh-overview-mesh';
+
+import { isNearEdinburghBuildings } from './edinburgh-building-area';
+import type { EdinburghMeshDecoder } from './edinburgh-mesh-decoder';
 
 const root = '/data/edinburgh-buildings';
 type Area = { type: 'Polygon' | 'MultiPolygon'; coordinates: unknown[] };
@@ -79,6 +83,11 @@ export async function edinburghCityTerrainTile(
   x: number,
   y: number,
 ) {
+  // A position change can request terrain before the old layer is removed.
+  // Exclude foreign tiles before fetching the local survey manifest.
+  const scale = 2 ** z;
+  const center = new MercatorCoordinate((x + 0.5) / scale, (y + 0.5) / scale);
+  if (!isNearEdinburghBuildings(center.toLngLat().toArray())) return;
   const index = await edinburghBuildingIndex();
   const key = `${z}/${x}/${y}`;
   return index.demTiles.has(key) ? `${root}/dem/${key}.png` : undefined;
@@ -99,10 +108,16 @@ export function edinburghMeshViewport(
   );
   const cx = Math.floor(center.x * scale);
   const cy = Math.floor(center.y * scale);
-  const minX = Math.max(cx - radius, Math.floor(left * scale - 0.3));
-  const maxX = Math.min(cx + radius, Math.floor(right * scale + 0.3));
-  const minY = Math.max(cy - radius, Math.floor(top * scale - 0.3));
-  const maxY = Math.min(cy + radius, Math.floor(bottom * scale + 0.3));
+  // Retain about 100 m around the ground footprint for protruding roofs
+  // and the next short pan. A wider horizon can exceed the 3 × 3 window.
+  const westTile = Math.floor(left * scale - 0.3);
+  const eastTile = Math.floor(right * scale + 0.3);
+  const northTile = Math.floor(top * scale - 0.3);
+  const southTile = Math.floor(bottom * scale + 0.3);
+  const minX = Math.max(cx - radius, westTile);
+  const maxX = Math.min(cx + radius, eastTile);
+  const minY = Math.max(cy - radius, northTile);
+  const maxY = Math.min(cy + radius, southTile);
   const tiles: { key: string; distance: number }[] = [];
   for (let x = minX; x <= maxX; x++) {
     for (let y = minY; y <= maxY; y++) {
@@ -123,6 +138,9 @@ export function edinburghMeshViewport(
     .toArray();
   return {
     tiles: tiles.map(({ key }) => key),
+    coversView:
+      tiles.length > 0 &&
+      tiles.length === (eastTile - westTile + 1) * (southTile - northTile + 1),
     envelope: {
       type: 'Polygon' as const,
       coordinates: [
@@ -344,8 +362,7 @@ async function loadCompressedMesh(path: string, signal: AbortSignal) {
     const response = await fetch(path, { signal });
     if (!response.ok || !response.body)
       throw new Error(`Edinburgh mesh ${path}: ${response.status}`);
-    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
-    return new Response(stream).arrayBuffer();
+    return response.blob();
   };
   return load().catch((error: unknown) => {
     if (signal.aborted || !(error instanceof TypeError)) throw error;
@@ -353,35 +370,59 @@ async function loadCompressedMesh(path: string, signal: AbortSignal) {
   });
 }
 
-export async function loadEdinburghCityMesh(key: string, signal: AbortSignal) {
-  const bytes = await loadCompressedMesh(
-    `${root}/meshes/${key}.bin.gz?v=${edinburghMeshVersion}.4`,
-    signal,
-  );
-  const [x, y] = key.split('/').map(Number);
-  return decodeEdinburghMesh(bytes, x, y);
-}
-
-export async function loadEdinburghOverviewMesh(
+async function loadTile(
   key: string,
   signal: AbortSignal,
+  decoder: EdinburghMeshDecoder,
+  zoom: number,
 ) {
-  const bytes = await loadCompressedMesh(
-    `${root}/overview/${key}.bin.gz?v=1`,
+  const detail = zoom === edinburghMeshZoom;
+  const directory = detail
+    ? 'meshes'
+    : zoom === edinburghOverviewZoom
+      ? 'overview'
+      : 'city-overview';
+  const version = detail
+    ? `${edinburghMeshVersion}.4`
+    : zoom === edinburghOverviewZoom
+      ? 1
+      : 2;
+  const compressed = await loadCompressedMesh(
+    `${root}/${directory}/${key}.bin.gz?v=${version}`,
     signal,
   );
   const [x, y] = key.split('/').map(Number);
-  return decodeEdinburghOverview(bytes, x, y);
+  const layout = edinburghMeshLayout(
+    x,
+    y,
+    zoom,
+    detail ? 0 : edinburghOverviewHeaderBytes,
+  );
+  const tile = await decoder.decode({ compressed, layout }, signal);
+  signal.throwIfAborted();
+  return finishEdinburghTile(tile, layout);
 }
 
-export async function loadEdinburghCityOverviewMesh(
+export async function loadEdinburghCityMesh(
   key: string,
   signal: AbortSignal,
+  decoder: EdinburghMeshDecoder,
 ) {
-  const bytes = await loadCompressedMesh(
-    `${root}/city-overview/${key}.bin.gz?v=2`,
-    signal,
-  );
-  const [x, y] = key.split('/').map(Number);
-  return decodeEdinburghOverview(bytes, x, y, edinburghCityOverviewZoom);
+  return (await loadTile(key, signal, decoder, edinburghMeshZoom)).mesh;
+}
+
+export function loadEdinburghOverviewMesh(
+  key: string,
+  signal: AbortSignal,
+  decoder: EdinburghMeshDecoder,
+) {
+  return loadTile(key, signal, decoder, edinburghOverviewZoom);
+}
+
+export function loadEdinburghCityOverviewMesh(
+  key: string,
+  signal: AbortSignal,
+  decoder: EdinburghMeshDecoder,
+) {
+  return loadTile(key, signal, decoder, edinburghCityOverviewZoom);
 }

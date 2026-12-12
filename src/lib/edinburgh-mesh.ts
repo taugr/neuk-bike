@@ -4,14 +4,20 @@ import {
   wallOriginTile,
 } from './map-aerial-roof-geometry';
 import { roofOutlineStride, wallVertexStride } from './map-aerial-walls';
+import { calibrateCityPhotos, nearCityPhotos } from './map-city-photos';
+import {
+  signature,
+  bytePlaneSignature,
+  headerBytes,
+  compactIndexCapacity,
+  unpackEdinburghTile,
+  type PackedLayout,
+  type UnpackedTile,
+} from './edinburgh-packed-tile';
+import type { BuildingBatch } from './edinburgh-mesh-batches';
 
 export const edinburghMeshZoom = 16;
 export const edinburghMeshVersion = 4;
-const signature = 0x3455454e;
-const bytePlaneSignature = 0x4255454e;
-const headerBytes = 36;
-const compactIndexCapacity = 65536;
-
 type MeshData<T> = {
   roofs: T;
   walls: T;
@@ -21,14 +27,19 @@ type MeshData<T> = {
 };
 
 export type EdinburghMeshSection = {
-  vertices: Float32Array<ArrayBuffer>;
+  vertices: Int16Array<ArrayBuffer>;
   indices: Uint16Array<ArrayBuffer> | Uint32Array<ArrayBuffer>;
+  batches: BuildingBatch[];
 };
 
-export type EdinburghMesh = MeshData<EdinburghMeshSection>;
+/** East/south origin and horizontal units per packed step. Heights are decimetres. */
+export type EdinburghTransform = readonly [number, number, number];
+export type EdinburghMesh = Omit<MeshData<EdinburghMeshSection>, 'outlines'> & {
+  transform: EdinburghTransform;
+};
 
 export function edinburghMeshBytes(mesh: EdinburghMesh) {
-  return [mesh.roofs, mesh.walls, mesh.outlines].reduce(
+  return [mesh.roofs, mesh.walls].reduce(
     (bytes, { vertices, indices }) =>
       bytes + vertices.byteLength + indices.byteLength,
     0,
@@ -200,85 +211,34 @@ export function encodeEdinburghMesh(
   return bytes;
 }
 
+export function edinburghMeshLayout(
+  x: number,
+  y: number,
+  zoom: number,
+  byteOffset = 0,
+): PackedLayout {
+  const components = meshComponents(x, y, zoom);
+  const { offsets, scales } = components[0];
+  const transform: EdinburghTransform = [offsets[0], offsets[1], 1 / scales[0]];
+  return {
+    transform,
+    strides: components.map((c) => c.stride),
+    byteOffset,
+    calibrate: zoom === edinburghMeshZoom && nearCityPhotos(transform),
+  };
+}
+
+export function finishEdinburghTile(tile: UnpackedTile, layout: PackedLayout) {
+  if (layout.calibrate) calibrateCityPhotos(tile.mesh, materialRoofStride);
+  return tile;
+}
+
 export function decodeEdinburghMesh(
   bytes: ArrayBuffer,
   x: number,
   y: number,
   zoom = edinburghMeshZoom,
-  byteOffset = 0,
-): EdinburghMesh {
-  const length = bytes.byteLength - byteOffset;
-  if (length < headerBytes || length % 2)
-    throw new Error('Invalid Edinburgh mesh length');
-  const header = new DataView(bytes, byteOffset, headerBytes);
-  const format = header.getUint32(0, true);
-  if (format !== signature && format !== bytePlaneSignature)
-    throw new Error('Unknown Edinburgh mesh format');
-  const components = meshComponents(x, y, zoom);
-  const sizes = components.map(({ stride }, index) => {
-    const vertices = header.getUint32(12 + index * 8, true);
-    return {
-      vertices,
-      indices: header.getUint32(16 + index * 8, true),
-      wide: vertices / stride > compactIndexCapacity,
-    };
-  });
-  if (
-    headerBytes +
-      2 *
-        sizes.reduce(
-          (sum, { vertices, indices, wide }) =>
-            sum + vertices + indices * (wide ? 2 : 1),
-          0,
-        ) !==
-      length ||
-    components.some(
-      ({ stride }, i) => sizes[i].vertices % stride || sizes[i].indices % 3,
-    )
-  )
-    throw new Error('Invalid Edinburgh mesh sections');
-  const data = new Uint16Array(bytes, byteOffset + headerBytes);
-  const planes = new Uint8Array(bytes, byteOffset + headerBytes);
-  let cursor = 0;
-  const readWord =
-    format === bytePlaneSignature
-      ? () => (planes[cursor + data.length] << 8) | planes[cursor++]
-      : () => data[cursor++];
-  const readDelta = (wide = false) => {
-    let value = readWord();
-    if (wide) value |= readWord() << 16;
-    return (value >>> 1) ^ -(value & 1);
-  };
-  const [roofs, walls, outlines] = sizes.map(
-    ({ vertices, indices: count, wide }, index) => {
-      const { stride, offsets, scales } = components[index];
-      const unpacked = new Float32Array(vertices);
-      for (let component = 0; component < stride; component++) {
-        let previous = 0;
-        for (let i = component; i < vertices; i += stride) {
-          previous = ((previous + readDelta()) << 16) >> 16;
-          unpacked[i] =
-            previous / scales[component] + (offsets[component] ?? 0);
-        }
-      }
-      const indices = wide ? new Uint32Array(count) : new Uint16Array(count);
-      let previous = 0;
-      for (let i = 0; i < count; i++) {
-        previous += readDelta(wide);
-        if (!wide) previous &= 65535;
-        const from = previous * stride;
-        if (from < 0 || from >= vertices)
-          throw new Error('Invalid Edinburgh mesh index');
-        indices[i] = previous;
-      }
-      return { vertices: unpacked, indices };
-    },
-  );
-  return {
-    roofs,
-    walls,
-    outlines,
-    buildings: header.getUint32(4, true),
-    surveyed: header.getUint32(8, true),
-  };
+) {
+  const layout = edinburghMeshLayout(x, y, zoom);
+  return finishEdinburghTile(unpackEdinburghTile(bytes, layout), layout).mesh;
 }

@@ -4,9 +4,22 @@ import {
   type Map as LibreMap,
 } from 'maplibre-gl';
 import { aerialBuildingsLayerId } from './map-satellite';
+import type {
+  EdinburghMeshSection,
+  EdinburghTransform,
+} from './edinburgh-mesh';
+import {
+  matchingBuildingRanges,
+  type BuildingBatch,
+} from './edinburgh-mesh-batches';
+import type { MeshDrawRange } from './edinburgh-overview-mesh';
 
 export type SightPoint = readonly [east: number, south: number, height: number];
-export type BuildingTriangle = readonly [SightPoint, SightPoint, SightPoint];
+export type SightSurface = EdinburghMeshSection & {
+  stride: number;
+  transform: EdinburghTransform;
+  ranges?: readonly MeshDrawRange[];
+};
 export type ParkingSightCamera = {
   bearing: number;
   pitch: number;
@@ -65,39 +78,82 @@ export function parkingCameraOffset(
   ];
 }
 
-const subtract = (a: SightPoint, b: SightPoint): SightPoint => [
-  a[0] - b[0],
-  a[1] - b[1],
-  a[2] - b[2],
-];
-const cross = (a: SightPoint, b: SightPoint): SightPoint => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-const dot = (a: SightPoint, b: SightPoint) =>
-  a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+// Clip a single camera segment against each batch in map coordinates. Only
+// batches that the segment actually crosses need a triangle-level test.
+const axes = [
+  ['minX', 'maxX'],
+  ['minY', 'maxY'],
+  ['minZ', 'maxZ'],
+] as const;
+function crossesBatch(box: BuildingBatch, origin: SightPoint, ray: SightPoint) {
+  let entry = 0,
+    exit = 1;
+  for (let i = 0; i < 3; i++) {
+    const low = box[axes[i][0]] - origin[i];
+    const high = box[axes[i][1]] - origin[i];
+    const d = ray[i];
+    if (d === 0) {
+      if (low > 0 || high < 0) return false;
+      continue;
+    }
+    entry = Math.max(entry, (d > 0 ? low : high) / d);
+    exit = Math.min(exit, (d > 0 ? high : low) / d);
+    if (entry > exit) return false;
+  }
+  return true;
+}
 
-// Test the segment from the fixture to the camera, including both sides of
-// walls and roofs. Ignore surfaces touching either endpoint.
+// Two-sided Möller–Trumbore intersection. Transform the ray into the
+// tile once. Even a dense block needs no per-triangle allocations.
 function blocksSightline(
   origin: SightPoint,
-  direction: SightPoint,
-  [a, b, c]: BuildingTriangle,
+  ray: SightPoint,
+  { vertices: v, indices, stride, transform, batches, ranges }: SightSurface,
 ) {
-  const edge = subtract(b, a);
-  const otherEdge = subtract(c, a);
-  const normal = cross(direction, otherEdge);
-  const determinant = dot(edge, normal);
-  if (Math.abs(determinant) < 1e-8) return false;
-  const offset = subtract(origin, a);
-  const u = dot(offset, normal) / determinant;
-  if (u < 0 || u > 1) return false;
-  const secondary = cross(offset, edge);
-  const v = dot(direction, secondary) / determinant;
-  if (v < 0 || u + v > 1) return false;
-  const fraction = dot(otherEdge, secondary) / determinant;
-  return fraction > 1e-5 && fraction < 1 - 1e-5;
+  const candidates = matchingBuildingRanges(batches, ranges, (box) =>
+    crossesBatch(box, origin, ray),
+  );
+  if (!candidates.length) return false;
+  const [ox, oy, step] = transform;
+  const x = (origin[0] - ox) / step,
+    y = (origin[1] - oy) / step,
+    z = origin[2] * 10;
+  const dx = ray[0] / step,
+    dy = ray[1] / step,
+    dz = ray[2] * 10;
+  const tolerance = (1e-8 * 10) / (step * step);
+
+  for (const { first, count } of candidates) {
+    for (let i = first; i < first + count; i += 3) {
+      const a = indices[i] * stride,
+        b = indices[i + 1] * stride,
+        c = indices[i + 2] * stride;
+      const ex = v[b] - v[a],
+        ey = v[b + 1] - v[a + 1],
+        ez = v[b + 2] - v[a + 2];
+      const fx = v[c] - v[a],
+        fy = v[c + 1] - v[a + 1],
+        fz = v[c + 2] - v[a + 2];
+      const nx = dy * fz - dz * fy,
+        ny = dz * fx - dx * fz,
+        nz = dx * fy - dy * fx;
+      const determinant = ex * nx + ey * ny + ez * nz;
+      if (Math.abs(determinant) < tolerance) continue;
+      const tx = x - v[a],
+        ty = y - v[a + 1],
+        tz = z - v[a + 2];
+      const u = (tx * nx + ty * ny + tz * nz) / determinant;
+      if (u < 0 || u > 1) continue;
+      const qx = ty * ez - tz * ey,
+        qy = tz * ex - tx * ez,
+        qz = tx * ey - ty * ex;
+      const w = (dx * qx + dy * qy + dz * qz) / determinant;
+      if (w < 0 || u + w > 1) continue;
+      const fraction = (fx * qx + fy * qy + fz * qz) / determinant;
+      if (fraction > 1e-5 && fraction < 1 - 1e-5) return true;
+    }
+  }
+  return false;
 }
 
 const orbitOffsets = [
@@ -108,11 +164,15 @@ export function findClearBuildingBearing(
   target: SightPoint,
   eye: SightPoint,
   bearing: number,
-  triangles: readonly BuildingTriangle[],
+  surfaces: readonly SightSurface[],
 ) {
-  const direction = subtract(eye, target);
+  const direction: SightPoint = [
+    eye[0] - target[0],
+    eye[1] - target[1],
+    eye[2] - target[2],
+  ];
   const blocked = (ray: SightPoint) =>
-    triangles.some((triangle) => blocksSightline(target, ray, triangle));
+    surfaces.some((surface) => blocksSightline(target, ray, surface));
   return clearBearing(direction, bearing, blocked);
 }
 
@@ -254,38 +314,4 @@ function nativeBuildingRevealBearing(
   return clearBearing(direction, camera.bearing, (ray) =>
     buildings.some((building) => blocksBuildingPrism(ray, building)),
   );
-}
-
-export function collectNearbyBuildingTriangles(
-  nearby: BuildingTriangle[],
-  vertices: Float32Array,
-  indices: Uint16Array | Uint32Array,
-  stride: number,
-  target: SightPoint,
-  radius: number,
-  first = 0,
-  count = indices.length,
-) {
-  const [x, y] = target;
-  const left = x - radius;
-  const right = x + radius;
-  const north = y - radius;
-  const south = y + radius;
-  for (let i = first; i < first + count; i += 3) {
-    const a = indices[i] * stride;
-    const b = indices[i + 1] * stride;
-    const c = indices[i + 2] * stride;
-    if (
-      Math.min(vertices[a], vertices[b], vertices[c]) > right ||
-      Math.max(vertices[a], vertices[b], vertices[c]) < left ||
-      Math.min(vertices[a + 1], vertices[b + 1], vertices[c + 1]) > south ||
-      Math.max(vertices[a + 1], vertices[b + 1], vertices[c + 1]) < north
-    )
-      continue;
-    nearby.push([
-      [vertices[a], vertices[a + 1], vertices[a + 2]],
-      [vertices[b], vertices[b + 1], vertices[b + 2]],
-      [vertices[c], vertices[c + 1], vertices[c + 2]],
-    ]);
-  }
 }

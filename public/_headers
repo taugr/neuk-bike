@@ -28,7 +28,10 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
-/textures/neuk-surfaces-v1.png
+/textures/edinburgh-materials-v1.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/textures/neuk-surfaces-v2.png
   Cache-Control: public, max-age=31536000, immutable
 
 /*

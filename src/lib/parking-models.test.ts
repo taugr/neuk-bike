@@ -2,6 +2,7 @@ import {
   parkingModelCatalog,
   resolveParkingModelType,
   parkingModelHasCover,
+  parkingShadowCell,
 } from './parking-model-catalog';
 import { describe, expect, it } from 'vitest';
 import {
@@ -14,6 +15,7 @@ import {
   parkingModelsZoom,
 } from './parking-models';
 import { parkingVertexStride as stride } from './parking-model-mesh';
+import { parkingShadowPlane, parkingSun } from './parking-model-shaders';
 import type { ParkingPoint } from './types';
 const point = (
   type: string | null,
@@ -32,6 +34,20 @@ it('uses one world metre per model metre throughout the aerial preview', () => {
   expect(getParkingModelMinZoom(true)).toBeLessThan(parkingModelsZoom);
   expect(getParkingModelScale(false)).toBe(parkingModelScale);
   expect(getParkingModelMinZoom(false)).toBe(parkingModelsZoom);
+});
+
+it('tapers symbol enlargement to actual dimensions without shrinking on screen as the user zooms in', () => {
+  let pixels = 0;
+  for (let zoom = 17; zoom <= 22; zoom += 0.25) {
+    const scale = getParkingModelScale(false, zoom);
+    if (zoom <= 19) expect(scale).toBe(parkingModelScale);
+    if (zoom > 19)
+      expect(scale).toBeLessThan(getParkingModelScale(false, zoom - 0.25));
+    expect(scale * 2 ** zoom).toBeGreaterThan(pixels);
+    expect(getParkingModelScale(true, zoom)).toBe(1);
+    pixels = scale * 2 ** zoom;
+  }
+  expect(getParkingModelScale(false, 22)).toBe(1);
 });
 
 describe('smooth parking meshes', () => {
@@ -72,29 +88,109 @@ describe('smooth parking meshes', () => {
       }
     },
   );
-  it('keeps bolted flanges and a straight top on each Sheffield stand', () => {
+  it('fits the plates, tubes and tapping rails to a 750 mm Sheffield stand', () => {
     const data = createParkingMesh('stands', false).opaque;
     const vertices = Array.from({ length: data.length / stride }, (_, index) =>
       data.subarray(index * stride, (index + 1) * stride),
     );
-    for (const y of [-0.9, 0, 0.9])
-      for (const x of [-0.57, 0.57]) {
+    expect(Math.max(...vertices.map((v) => v[2]))).toBeCloseTo(0.75, 3);
+    for (const y of [-1.2, 0, 1.2]) {
+      for (const x of [-0.42, 0.42]) {
         const flange = vertices.filter(
           ([px, py, z]) =>
             Math.abs(px - x) < 0.11 && Math.abs(py - y) < 0.11 && z < 0.047,
         );
         expect(flange.length).toBeGreaterThan(100);
         expect(Math.min(...flange.map((vertex) => vertex[2]))).toBeCloseTo(
-          0.012,
+          0.005,
         );
+        expect(Math.max(...flange.map((v) => Math.abs(v[0] - x)))).toBeCloseTo(
+          0.075,
+          3,
+        );
+        expect(
+          vertices.some(
+            ([px, py, z]) =>
+              Math.abs(px - x) < 0.002 &&
+              Math.abs(py - y) < 0.021 &&
+              Math.abs(z - 0.15) < 0.022,
+          ),
+        ).toBe(y !== 0);
       }
-    for (const x of [-0.3796, 0.3796]) {
+    }
+    for (const x of [-0.2976, 0.2976]) {
       expect(
         vertices.some(
           ([px, py, z]) =>
-            Math.abs(px - x) < 0.012 && Math.abs(py) < 0.01 && z > 1.16,
+            Math.abs(px - x) < 0.012 && Math.abs(py) < 0.01 && z > 0.749,
         ),
       ).toBe(true);
+    }
+  });
+  it('represents small stand sites using explicit capacity without guessing missing counts', () => {
+    const counts = [1, 2, 3, '4', 5, 18, 0, null, 'unknown'].map((capacity) => {
+      const site = point('stands');
+      site.properties.capacity = capacity;
+      return buildParkingModels([site])[0].standCount;
+    });
+    expect(counts).toEqual([1, 1, 2, 2, 3, 3, 3, 3, 3]);
+    for (const standCount of [1, 2, 3] as const) {
+      const mesh = createParkingMesh('stands', false, false, false, {
+        standCount,
+      });
+      expect(mesh.shadow.length / (stride * 6)).toBe(2 * standCount);
+    }
+  });
+  it('assigns a distinct atlas cell to each footprint and keeps material swatches clear', () => {
+    const cells = new Set<number>();
+    for (const { kind } of parkingModelCatalog)
+      for (const count of kind === 'stands' ? [1, 2, 3] : [3])
+        for (const covered of [false, true]) {
+          const cell = parkingShadowCell(kind, covered, count);
+          expect(cell).toBeGreaterThanOrEqual(0);
+          expect(cell).toBeLessThan(58);
+          expect(cells.has(cell)).toBe(false);
+          cells.add(cell);
+        }
+  });
+  it.each(parkingModelCatalog)(
+    'reduces the triangle cost for distant $kind without losing cover',
+    ({ kind }) => {
+      const full = createParkingMesh(kind, true);
+      const distant = createParkingMesh(kind, true, false, false, {
+        distant: true,
+      });
+      expect(distant.opaque.length).toBeLessThan(full.opaque.length);
+      expect(distant.glass.length > 0).toBe(full.glass.length > 0);
+      for (const data of [distant.opaque, distant.glass]) {
+        expect(data.length % (stride * 3)).toBe(0);
+        expect(data.every(Number.isFinite)).toBe(true);
+      }
+    },
+  );
+  it('keeps every cast shadow inside its own texture cell, including short rows', () => {
+    for (const { kind } of parkingModelCatalog) {
+      for (const standCount of kind === 'stands'
+        ? ([1, 2, 3] as const)
+        : ([3] as const)) {
+        for (const covered of [false, true]) {
+          const mesh = createParkingMesh(kind, covered, false, false, {
+            standCount,
+          });
+          if (!mesh.shadow.length) continue;
+          const [x, y, w, d] = parkingShadowPlane(kind, covered, standCount);
+          let margin = Infinity;
+          for (const data of [mesh.opaque, mesh.glass]) {
+            for (let i = 0; i < data.length; i += stride) {
+              const height = data[i + 2] / parkingSun[2];
+              const u = (data[i] - x - height * parkingSun[0]) / w;
+              const v = (data[i + 1] - y - height * parkingSun[1]) / d;
+              margin = Math.min(margin, u, v, 1 - u, 1 - v);
+            }
+          }
+          expect(margin, kind).toBeGreaterThan(0.05);
+        }
+      }
     }
   });
   it('fits the redesigned stand and canopy within their geometry budgets', () => {
@@ -102,6 +198,12 @@ describe('smooth parking meshes', () => {
     const shelter = createParkingMesh('stands', true);
     const triangles = (surface: Float32Array) => surface.length / (stride * 3);
     expect(triangles(stand.opaque)).toBeLessThan(1800);
+    expect(
+      triangles(
+        createParkingMesh('stands', false, false, false, { distant: true })
+          .opaque,
+      ),
+    ).toBeLessThan(450);
     expect(triangles(shelter.opaque) + triangles(shelter.glass)).toBeLessThan(
       3500,
     );
@@ -131,6 +233,23 @@ describe('smooth parking meshes', () => {
         [...vertices.slice(i + 3, i + 6)].map((v) => v.toFixed(3)).join(','),
       );
     expect(normals.size).toBeGreaterThan(100);
+  });
+  it('keeps the roof and cross-members clear of bikes on both levels', () => {
+    const { opaque, glass } = createParkingMesh('two-tier', true);
+    // Exclude the four corner posts and the rack itself. Cover beams and
+    // the curved panel must clear the full width of the loading area.
+    let lowestBeam = Infinity;
+    for (const data of [glass, opaque]) {
+      for (let i = 0; i < data.length; i += stride) {
+        const x = data[i],
+          y = data[i + 1],
+          z = data[i + 2];
+        if (Math.abs(x) < 1.4 && (Math.abs(y) > 1.29 || z > 2))
+          lowestBeam = Math.min(lowestBeam, z);
+      }
+    }
+    expect(lowestBeam).toBeGreaterThanOrEqual(2.7);
+    expect(lowestBeam).toBeLessThan(3.36);
   });
   it('joins roof sections at identical heights and shares smooth normals across them', () => {
     const vertices = createParkingMesh('stands', true).glass;

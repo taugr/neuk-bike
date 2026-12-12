@@ -6,6 +6,7 @@ import { captureAnalyticsEvent } from '@/lib/analytics';
 import { lidarTerrainSourceId } from '@/lib/waverley-lidar';
 import { isLocalAerialPreview } from '@/lib/local-aerial-preview';
 import {
+  applyTerrainLight,
   stabilizeTerrainPan,
   transitionMapTerrain,
   terrainOrigin,
@@ -50,6 +51,7 @@ export function useMapTerrain(
     let terrainReady = false;
     const activeSourceId = lidar ? lidarTerrainSourceId : terrainSourceId;
     let cancelTransition: (() => void) | undefined;
+    let restoreLight: (() => void) | undefined;
     let stopStabilizingPan: (() => void) | undefined;
     const fail = (reason: TerrainFailureReason) => {
       if (failed) return;
@@ -119,6 +121,7 @@ export function useMapTerrain(
         lidar,
         edinburghCity,
       );
+      if (active) restoreLight = applyTerrainLight(map);
       if (active && lidar && edinburghCity) {
         stopStabilizingPan = stabilizeTerrainPan(map, reducedMotion);
       }
@@ -128,6 +131,7 @@ export function useMapTerrain(
     return () => {
       clearTimeout(timeout);
       stopStabilizingPan?.();
+      restoreLight?.();
       cancelTransition?.();
       map.off('error', onError);
       map.off('sourcedata', onSourceData);

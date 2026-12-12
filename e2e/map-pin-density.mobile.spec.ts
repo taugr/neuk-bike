@@ -9,7 +9,7 @@ test.use({ reducedMotion: 'reduce', serviceWorkers: 'block' });
 // These full touch journeys render multiple terrain views and model materials.
 test.slow();
 
-test.describe('Edinburgh city tiles', () => {
+test.describe('Satellite buildings', () => {
   test.use({ deviceScaleFactor: 1 });
 
   test.beforeEach(async ({ context }) => {
@@ -29,6 +29,71 @@ test.describe('Edinburgh city tiles', () => {
         }),
       );
     }
+  });
+
+  test('outside Edinburgh the native vector tile gets close-up detail that clears in 2D', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('bike-neuk-map-satellite', 'true');
+      localStorage.setItem('bike-neuk-map-3d', 'true');
+    });
+    // Force the initial map to load before the location in the shared URL is
+    // validated. The provisional Edinburgh centre must not start a city download.
+    let release!: () => void;
+    const locationReady = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/data/parking/manifest.json', async (route) => {
+      await locationReady;
+      await route.fallback();
+    });
+    // Reuse the single 24 m extrusion at a London tile origin.
+    await page.route('**/14/8186/5448.pbf', (route) =>
+      route.fulfill({
+        contentType: 'application/vnd.mapbox-vector-tile',
+        headers: { 'access-control-allow-origin': '*' },
+        path: fileURLToPath(
+          new URL('./fixtures/waverley-building.pbf', import.meta.url),
+        ),
+      }),
+    );
+    const city: string[] = [];
+    page.on('request', (request) => {
+      if (
+        /\/data\/edinburgh-buildings\/|\/textures\/(?:princes-street|waverley-gate)/.test(
+          request.url(),
+        )
+      )
+        city.push(request.url());
+    });
+    await page.goto('/?lat=51.49933946&lng=-0.11223435');
+    const map = page.getByTestId('parking-map');
+    await expect(map).toHaveAttribute('data-map-initializing', 'false', {
+      timeout: 30_000,
+    });
+    release();
+    await expect
+      .poll(async () =>
+        Number(await map.getAttribute('data-map-center-latitude')),
+      )
+      .toBeCloseTo(51.499, 1);
+    const zoom = () => map.getAttribute('data-map-zoom').then(Number);
+    while ((await zoom()) < 17) {
+      const current = await zoom();
+      await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
+      await expect.poll(zoom).toBeGreaterThan(current + 0.5);
+    }
+    await expect(map).toHaveAttribute(
+      'data-map-extrusion-surfaces',
+      /^[1-9]\d*$/,
+      { timeout: 20_000 },
+    );
+    await expect(map).toHaveAttribute('data-map-aerial-buildings', 'on');
+    expect(city).toEqual([]);
+    await page.getByRole('button', { name: 'Switch to 2D map' }).tap();
+    await expect(map).not.toHaveAttribute('data-map-extrusion-surfaces', /\d+/);
+    await expect(map).toHaveAttribute('data-map-satellite', 'ready');
   });
 
   test('Edinburgh streams detailed and overview buildings and keeps mobile badges tappable', async ({
@@ -116,6 +181,48 @@ test.describe('Edinburgh city tiles', () => {
       /\d+/,
     );
     await expect(map).toHaveAttribute('data-map-satellite', 'ready');
+  });
+
+  test('Princes Street loads its registered photos only when close and clears them in 2D', async ({
+    page,
+  }) => {
+    const photos = new Set<string>();
+    page.on('response', (response) => {
+      const path = new URL(response.url()).pathname;
+      if (response.ok() && path.startsWith('/textures/princes-street-'))
+        photos.add(path);
+    });
+    await page.goto(
+      '/?lat=55.95313&lng=-3.19072&aerialPreview=1&buildings=edinburgh',
+    );
+    const map = page.getByTestId('parking-map');
+    await expect(map).toHaveAttribute('data-map-aerial-roofs', 'materials', {
+      timeout: 30_000,
+    });
+    await expect(map).toHaveAttribute('data-map-zoom', '17');
+    expect(photos.size).toBe(0);
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
+    await expect(map).toHaveAttribute(
+      'data-map-princes-street-facades',
+      'photo',
+      { timeout: 25_000 },
+    );
+    await expect(map).toHaveAttribute('data-map-princes-street-roofs', 'photo');
+    expect(photos).toEqual(
+      new Set([
+        '/textures/princes-street-facades.webp',
+        '/textures/princes-street-roofs.webp',
+      ]),
+    );
+    await page.getByRole('button', { name: 'Switch to 2D map' }).tap();
+    await expect(map).not.toHaveAttribute(
+      'data-map-princes-street-facades',
+      'photo',
+    );
+    await expect(map).not.toHaveAttribute(
+      'data-map-princes-street-roofs',
+      'photo',
+    );
   });
 
   test('Edinburgh city overview keeps Portobello visible while finer meshes load', async ({

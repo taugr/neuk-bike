@@ -1,4 +1,4 @@
-import { MercatorCoordinate } from 'maplibre-gl';
+import { LngLatBounds, MercatorCoordinate } from 'maplibre-gl';
 import {
   shopfrontFragmentShader,
   type ShopfrontMatcher,
@@ -43,20 +43,47 @@ vec3 shadeTerraceStone(vec3 stone, highp vec2 joints, highp float along, float e
   return stone * (1.0 - tone * 0.065) *
     (1.0 - groove * 0.31 - recess * 0.19 + bevel * 0.12 + cornice * 0.13 - soffit * 0.09);
 }
-vec3 shadeWall(vec4 wall, float belowEave, bool hasPhoto, bool surveyed, float roofDetail, vec4 surface) {
+vec3 shadeWall(highp vec4 wall, float belowEave, bool hasPhoto, bool surveyed, float roofDetail, highp vec4 surface) {
   wall.w = floor(wall.w + 0.5);
   if (u_shaded_buildings) {
+    // Material IDs can be a fraction of an ulp off after perspective interpolation.
+    surface.y = floor(surface.y+0.5);
+    if(surface.y <= -5.0) {
+      highp vec2 uv = clamp(surface.zw,vec2(0.0),vec2(1.0));
+      if (surface.y == -5.0 && u_frontage_available) {
+        vec4 photo = texture(u_frontage_tile,uv);
+        vec3 base = vec3(0.54,0.48,0.40) * wall.z;
+        if (uv.y > 0.75)
+          base = mix(base,shadePrincesShop(uv,base,wall.z),smoothstep(0.75,0.80,uv.y));
+        return mix(base,photo.rgb,photo.a);
+      }
+      if (surface.y < -5.0 && hasPhoto) {
+        bool north = surface.y == -6.0;
+        vec2 st = vec2(north ? mix(0.497,0.003,uv.x) : mix(0.503,0.997,uv.x),uv.y);
+        vec3 photo = texture(u_tile,st).rgb;
+        if (!north) photo = mix(photo,sqrt(photo),0.23);
+        vec3 plinth = vec3(0.41,0.36,0.29)*wall.z;
+        return mix(photo,plinth,smoothstep(1.0,1.02,surface.w));
+      }
+      surface.yzw=vec3(0.0,-1.0,-1.0);
+    }
+    float width = wall.w < 0.0 ? floor(-wall.w*0.5)/16.0 : 0.0;
+    if (width>0.0) wall.w=mod(-wall.w,2.0)*2.0;
     if (surface.y == -4.0)
-      return shadeCastleSurface(surface.x, wall.xy, surface.zw, wall.z);
+      return shadeCastleSurface(floor(surface.x+0.5), wall.xy, surface.zw, wall.z);
     vec3 stone = wall.w == 2.0 ? vec3(0.58, 0.58, 0.56) : vec3(0.64, 0.60, 0.54);
     float groundShadow = mix(0.80, 1.0, smoothstep(-1.0, 4.0, wall.y));
-    float eaveShadow = 1.0 - 0.17 * (1.0 - smoothstep(0.0, 1.05, belowEave));
     if (surface.y >= 2.0)
       return shadeResidentialOpening(surface.x, surface.zw, surface.y) * wall.z * groundShadow;
     vec3 masonry = shadeFacadeMaterial(surface.x, stone, wall.xy, surface.zw, surface.y);
     if (surface.y < 0.0)
       masonry = shadeTerraceStone(masonry, surface.zw, wall.x, belowEave, -surface.y - 1.0);
-    return masonry * wall.z * groundShadow * eaveShadow;
+    vec3 shaded = cityStone(masonry,wall.xy,belowEave,wall.z);
+    if(width>0.0) {
+      bool modern = wall.w==2.0;
+      return cityBays(shaded,wall.xy,width,modern,wall.z,belowEave,modern?3.32:3.08).rgb;
+    }
+    return shaded;
   }
   bool photoFace = wall.w >= 3.0;
   bool modern = wall.w == 2.0;
@@ -125,21 +152,38 @@ const gateCorner = MercatorCoordinate.fromLngLat([-3.188846, 55.953186]);
 // the local survey. A fixed height keeps the floors level across roof steps.
 const gatePhotoBottom = 67.5;
 const gatePhotoTop = 91.5;
-const gateFronts = [
+const gateEnds = [
   MercatorCoordinate.fromLngLat([-3.187945, 55.953369]),
   MercatorCoordinate.fromLngLat([-3.188594, 55.952711]),
-].map((end) => {
+];
+export const gatePhotoBounds = new LngLatBounds(
+  gateCorner.toLngLat(),
+  gateCorner.toLngLat(),
+);
+export const gatePhotoPlanes = gateEnds.map((end, side) => {
+  gatePhotoBounds.extend(end.toLngLat());
   const dx = end.x - gateCorner.x;
   const dy = end.y - gateCorner.y;
-  return { dx, dy, length: Math.hypot(dx, dy) };
+  // The Waterloo Place elevation steps back behind projecting bays.
+  const tolerance =
+    gateCorner.meterInMercatorCoordinateUnits() * (side === 0 ? 4.8 : 2.2);
+  return {
+    start: gateCorner,
+    dx,
+    dy,
+    length: Math.hypot(dx, dy),
+    tolerance,
+    bottom: gatePhotoBottom,
+    top: gatePhotoTop,
+  };
 });
 
 /** The north and west elevations share the corner shown in the source photo. */
 export function waverleyGatePhotoCoordinates(start: Point, end: Point) {
-  for (const [side, { dx, dy, length }] of gateFronts.entries()) {
-    // The Waterloo Place elevation steps back behind projecting bays.
-    const tolerance =
-      gateCorner.meterInMercatorCoordinateUnits() * (side === 0 ? 4.8 : 2.2);
+  for (const [
+    side,
+    { dx, dy, length, tolerance },
+  ] of gatePhotoPlanes.entries()) {
     const offsets = [start, end].map(({ x, y }) => ({
       x: x - gateCorner.x,
       y: y - gateCorner.y,
