@@ -1,3 +1,28 @@
+export const mapStartupTimeoutMs = 20_000;
+
+/** Count only continuous foreground time, even when analytics is disabled. */
+export function watchMapStartup(onStall: () => void) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const cancel = () => clearTimeout(timer);
+  const restart = () => {
+    cancel();
+    if (document.visibilityState !== 'visible') return;
+    timer = setTimeout(() => {
+      if (document.visibilityState === 'visible') onStall();
+    }, mapStartupTimeoutMs);
+  };
+  document.addEventListener('visibilitychange', restart);
+  window.addEventListener('pagehide', cancel);
+  window.addEventListener('pageshow', restart);
+  restart();
+  return () => {
+    cancel();
+    document.removeEventListener('visibilitychange', restart);
+    window.removeEventListener('pagehide', cancel);
+    window.removeEventListener('pageshow', restart);
+  };
+}
+
 const retryDelays = [2_000, 5_000, 15_000];
 
 /** Bounded retries: a provider outage must not become an endless tile reload. */

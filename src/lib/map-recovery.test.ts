@@ -1,9 +1,37 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createMapRecovery } from './map-recovery';
+import { createMapRecovery, watchMapStartup } from './map-recovery';
 
 describe('map recovery', () => {
   beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('only recovers after 20 continuous foreground seconds and cancels on cleanup', () => {
+    const doc = Object.assign(new EventTarget(), {
+      visibilityState: 'visible',
+    });
+    vi.stubGlobal('document', doc);
+    vi.stubGlobal('window', new EventTarget());
+    const recover = vi.fn();
+    const dispose = watchMapStartup(recover);
+    vi.advanceTimersByTime(19_000);
+    doc.visibilityState = 'hidden';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    vi.advanceTimersByTime(60_000);
+    doc.visibilityState = 'visible';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    vi.advanceTimersByTime(19_000);
+    expect(recover).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1_000);
+    expect(recover).toHaveBeenCalledTimes(1);
+    window.dispatchEvent(new Event('pageshow'));
+    dispose();
+    doc.dispatchEvent(new Event('visibilitychange'));
+    vi.runAllTimers();
+    expect(recover).toHaveBeenCalledTimes(1);
+  });
 
   it('coalesces tile failures and bounds retries during a provider outage', async () => {
     const recover = vi.fn().mockRejectedValue(new Error('unreachable'));
