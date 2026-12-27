@@ -154,6 +154,20 @@ a {
   pointer-events: none;
 }
 
+.bike-map + .map-loading button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  pointer-events: auto;
+}
+
+@media (max-width: 820px) {
+  /* Keep the retry control above the expanded results sheet. */
+  .bike-map + .map-loading[role='status'] {
+    height: 48%;
+    padding-top: var(--map-controls-top);
+  }
+}
+
 .offline-basemap-notice {
   background: var(--surface);
   border: 1px solid var(--subtle);

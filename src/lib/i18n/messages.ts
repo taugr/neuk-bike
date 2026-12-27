@@ -242,6 +242,7 @@ const en = {
   liveLocationUnavailable: 'Live location is unavailable.',
   loadAreaError: 'Some map-area parking could not be loaded.',
   loadingMap: 'Loading map...',
+  mapUnavailable: 'Map unavailable.',
   offlineMapBackgroundUnavailable:
     'Map background unavailable. Downloaded cycling data is still shown.',
   loadingNearby: 'Loading nearby cycle parking...',
@@ -777,6 +778,7 @@ const gd: MessageCatalogue = {
   loadAreaError:
     'Cha b’ urrainn dhuinn pàirt de phàirceadh na mapa a luchdadh.',
   loadingMap: 'A’ luchdadh a’ mhapa...',
+  mapUnavailable: 'Chan eil am mapa ri fhaighinn.',
   offlineMapBackgroundUnavailable:
     'Chan eil cùl-raon a’ mhapa ri fhaighinn. Tha dàta rothaireachd a chaidh a luchdadh a-nuas fhathast ri fhaicinn.',
   loadingNearby: 'A’ luchdadh pàirceadh bhaidhsagalan faisg ort...',
@@ -1309,6 +1311,7 @@ const es: MessageCatalogue = {
   liveLocationUnavailable: 'La ubicación en directo no está disponible.',
   loadAreaError: 'No se pudieron cargar algunos aparcabicis del área del mapa.',
   loadingMap: 'Cargando mapa...',
+  mapUnavailable: 'Mapa no disponible.',
   offlineMapBackgroundUnavailable:
     'El mapa base no está disponible. Los datos ciclistas descargados siguen visibles.',
   loadingNearby: 'Cargando aparcabicis cercanos...',
@@ -1828,6 +1831,7 @@ const hy: MessageCatalogue = {
   liveLocationUnavailable: 'Ընթացիկ տեղադրությունը հասանելի չէ։',
   loadAreaError: 'Քարտեզի տարածքի որոշ կայանատեղիներ չբեռնվեցին։',
   loadingMap: 'Քարտեզը բեռնվում է...',
+  mapUnavailable: 'Քարտեզը հասանելի չէ։',
   offlineMapBackgroundUnavailable:
     'Քարտեզի հիմքը հասանելի չէ։ Ներբեռնված հեծանվային տվյալները շարունակում են ցուցադրվել։',
   loadingNearby: 'Բեռնվում են մոտակա հեծանիվների կայանատեղիները...',

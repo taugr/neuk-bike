@@ -1,6 +1,7 @@
 import { captureAnalyticsEvent, isAnalyticsTestTraffic } from './analytics';
+import { mapStartupTimeoutMs } from './map-recovery';
 
-type MapPhase = 'starting' | 'ready' | 'recovering';
+type MapPhase = 'starting' | 'ready' | 'recovering' | 'unavailable';
 type MapState = {
   map_phase: MapPhase;
   terrain_active: boolean;
@@ -9,7 +10,6 @@ type VisitMarker = MapState & { checkedAt: number; isTest: boolean };
 type PageError = 'runtime_error' | 'unhandled_rejection';
 
 const storageKey = 'bike-neuk-map-diagnostics-v1';
-const stallMs = 20_000;
 const heartbeatMs = 60_000;
 const maxMarkerAgeMs = 5 * heartbeatMs;
 let updateMapState: ((next: MapState) => void) | undefined;
@@ -33,6 +33,7 @@ function readRecentVisit(isTest: boolean): MapState | undefined {
       typeof marker.terrain_active === 'boolean' &&
       (marker.map_phase === 'starting' ||
         marker.map_phase === 'ready' ||
+        marker.map_phase === 'unavailable' ||
         marker.map_phase === 'recovering')
     ) {
       return {
@@ -83,12 +84,18 @@ export function installMapDiagnostics() {
 
   function watchRendering() {
     window.clearTimeout(stallTimer);
-    if (!isVisible() || state.map_phase === 'ready' || reportedStall) return;
+    if (
+      !isVisible() ||
+      state.map_phase === 'ready' ||
+      state.map_phase === 'unavailable' ||
+      reportedStall
+    )
+      return;
     stallTimer = window.setTimeout(() => {
       if (!isVisible()) return;
       reportedStall = true;
       captureAnalyticsEvent('map_render_stalled', state);
-    }, stallMs);
+    }, mapStartupTimeoutMs);
   }
 
   function onVisibility() {

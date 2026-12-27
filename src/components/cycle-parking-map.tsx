@@ -4,7 +4,7 @@ import type { UnitSystem } from '@/lib/units';
 import { useUnits } from '@/components/units-provider';
 
 import { improveDarkMapReadability } from '@/lib/map-readability';
-import { createMapRecovery } from '@/lib/map-recovery';
+import { createMapRecovery, watchMapStartup } from '@/lib/map-recovery';
 import { captureAnalyticsEvent } from '@/lib/analytics';
 import { setMapDiagnosticState } from '@/lib/map-diagnostics';
 import { parkingRevealBearing } from '@/lib/map-building-occlusion';
@@ -1997,7 +1997,11 @@ export default function CycleParkingMap({
   mapThemeRef.current = theme;
   mapLocaleRef.current = locale;
   const activeBasemapThemeRef = useRef(theme);
-  const [mapGeneration, setMapGeneration] = useState(0);
+  // A new attempt owns the map and its resources, even when restoring the same mode.
+  const [mapAttempt, setMapAttempt] = useState<{
+    mode: 'normal' | 'flat' | 'unavailable';
+  }>({ mode: 'normal' });
+  const mapUnavailable = mapAttempt.mode === 'unavailable';
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
   const [isMapStyleLoaded, setIsMapStyleLoaded] = useState(false);
@@ -2181,14 +2185,26 @@ export default function CycleParkingMap({
     isMapLoaded &&
     (!isSatelliteVisible || satelliteLoaded) &&
     (!terrain.enabled || terrain.loaded);
-  const isInitializing = !hasPresentedMap && !isInitialViewReady;
+  const isInitializing =
+    !mapUnavailable && !hasPresentedMap && !isInitialViewReady;
+  const recoverStartup = useCallback(() => {
+    setMapAttempt({
+      mode: mapAttempt.mode === 'normal' ? 'flat' : 'unavailable',
+    });
+  }, [mapAttempt]);
+  useEffect(() => {
+    if (!isInitializing) return;
+    // A pending source can prevent MapLibre's first load without emitting an
+    // error. Rebuild once using only local layers, then let the user retry.
+    return watchMapStartup(recoverStartup);
+  }, [isInitializing, recoverStartup]);
   useEffect(() => {
     const loadingPhase = recoveryCameraRef.current ? 'recovering' : 'starting';
     setMapDiagnosticState(
-      isInitializing ? loadingPhase : 'ready',
+      mapUnavailable ? 'unavailable' : isInitializing ? loadingPhase : 'ready',
       terrain.enabled,
     );
-  }, [isInitializing, terrain.enabled]);
+  }, [isInitializing, mapUnavailable, terrain.enabled]);
   useEffect(() => {
     if (!isInitialViewReady || !map) return;
     const camera = recoveryCameraRef.current;
@@ -2471,7 +2487,7 @@ export default function CycleParkingMap({
   useEffect(() => {
     const container = mapContainerRef.current;
 
-    if (!container || mapRef.current) {
+    if (!container || mapRef.current || mapAttempt.mode === 'unavailable') {
       return;
     }
 
@@ -2507,10 +2523,11 @@ export default function CycleParkingMap({
         attributionControl: false,
         bearing: savedCameraRef.current?.bearing ?? 0,
         pitch:
-          savedCameraRef.current?.pitch ??
-          (offlineBasemap || !navigator.onLine ? 0 : terrainPitchRef.current),
+          offlineBasemap || !navigator.onLine
+            ? 0
+            : (savedCameraRef.current?.pitch ?? terrainPitchRef.current),
         maxPitch: 60,
-        canvasContextAttributes: { antialias: true },
+        canvasContextAttributes: { antialias: mapAttempt.mode === 'normal' },
         ...(compact
           ? {
               // Terrain allocates render targets in physical pixels.
@@ -2641,7 +2658,7 @@ export default function CycleParkingMap({
         // Reusing a restored context can mix raster tiles with sprite/glyph
         // textures. A fresh Map owns fresh GPU resources; finder state stays.
         if (!contextInvalid || isDisposed) return;
-        setMapGeneration((generation) => generation + 1);
+        setMapAttempt({ mode: 'normal' });
         if (originalEvent.isTrusted) {
           captureAnalyticsEvent('map_webgl_context_changed', {
             context_state: 'restored',
@@ -2711,16 +2728,32 @@ export default function CycleParkingMap({
       setMap(mapInstance);
     };
 
-    void loadMapLibreBasemapStyle(abortController.signal, mapThemeRef.current)
-      .then((style) => createMap(style))
-      .catch((error: unknown) => {
-        if (abortController.signal.aborted) {
-          return;
-        }
-
+    const startMap = async () => {
+      if (mapAttempt.mode === 'flat') {
+        createMap(createOfflineBasemapStyle(mapThemeRef.current), true);
+        return;
+      }
+      let style: StyleSpecification;
+      try {
+        style = await loadMapLibreBasemapStyle(
+          abortController.signal,
+          mapThemeRef.current,
+        );
+      } catch (error) {
+        if (isDisposed) return;
         console.warn('Falling back to the offline map background.', error);
         createMap(createOfflineBasemapStyle(mapThemeRef.current), true);
-      });
+        return;
+      }
+      createMap(style);
+    };
+    void startMap().catch((error: unknown) => {
+      if (isDisposed) return;
+      // Even the offline style needs WebGL. Don't leave a second constructor
+      // failure as an unhandled rejection or keep retrying a missing renderer.
+      console.warn('Map startup failed.', error);
+      recoverStartup();
+    });
 
     return () => {
       isDisposed = true;
@@ -2775,7 +2808,8 @@ export default function CycleParkingMap({
     cancelParkingPinFocus,
     closeCycleNetworkPopup,
     handleViewportChange,
-    mapGeneration,
+    mapAttempt,
+    recoverStartup,
     updateViewport,
   ]);
 
@@ -2803,6 +2837,7 @@ export default function CycleParkingMap({
     }
 
     let contextLost = false;
+    let cancelMetadataWatch: (() => void) | undefined;
     const recovery = createMapRecovery({
       canRecover: () =>
         document.visibilityState !== 'hidden' &&
@@ -2820,7 +2855,22 @@ export default function CycleParkingMap({
         // A style diff retains failed sources when their URLs are unchanged.
         // Rebuild them so TileJSON, sprites, glyphs and tiles are requested again.
         basemapLayerIdsRef.current = style.layers.map((layer) => layer.id);
+        cancelMetadataWatch?.();
         map.setStyle(style, { diff: false });
+        // After the flat map renders, style.load can reveal the pins before
+        // the replacement TileJSON arrives. A second hang emits no error.
+        const replacement = map.style;
+        cancelMetadataWatch = watchMapStartup(() => {
+          if (contextLost || map.style !== replacement) return;
+          const pending = Object.entries(style.sources).some(
+            ([id, source]) =>
+              source.type === 'vector' && map.getSource(id)?.loaded() === false,
+          );
+          if (pending) {
+            basemapHasErrorsRef.current = true;
+            recovery.fail();
+          }
+        });
       },
     });
     basemapRecoveryRef.current = recovery;
@@ -2840,6 +2890,7 @@ export default function CycleParkingMap({
     map.on('webglcontextlost', loseContext);
 
     return () => {
+      cancelMetadataWatch?.();
       recovery.dispose();
       basemapRecoveryRef.current = null;
       window.removeEventListener('online', resume);
@@ -4624,7 +4675,19 @@ export default function CycleParkingMap({
         data-testid="parking-map"
         ref={mapContainerRef}
       />
-      {isInitializing ? (
+      {mapUnavailable ? (
+        <div className="map-loading" role="status">
+          <div>
+            {translate(locale, 'mapUnavailable')}{' '}
+            <button
+              type="button"
+              onClick={() => setMapAttempt({ mode: 'normal' })}
+            >
+              {translate(locale, 'retry')}
+            </button>
+          </div>
+        </div>
+      ) : isInitializing ? (
         <div className="map-loading">{translate(locale, 'loadingMap')}</div>
       ) : null}
       <button
@@ -4655,7 +4718,7 @@ export default function CycleParkingMap({
           label={`${windLabel} · ${wind.grid ? 'Regional forecast · arrows show air movement' : translate(locale, 'windAirLabel')}`}
         />
       ) : null}
-      {isOfflineBasemap ? (
+      {isOfflineBasemap && !mapUnavailable ? (
         <div className="offline-basemap-notice" role="status">
           {translate(locale, 'offlineMapBackgroundUnavailable')}
         </div>

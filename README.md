@@ -38,6 +38,11 @@
 
 ## Map controls
 
+If the map cannot start or spends 20 continuous seconds loading in a visible
+tab, Bike Neuk tries a flat map with a local background while it retries
+the street map. If the browser still cannot draw the map, use the parking
+list or tap **Retry** to restart the map without reloading the page.
+
 Map layers includes an optional Satellite switch using Esri World Imagery,
 with place labels, parking and route overlays retained in both 2D and 3D.
 The choice is remembered on this device. On reopening, the loading background

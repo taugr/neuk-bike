@@ -69,7 +69,9 @@ No forecast values, map bounds or location data accompany them.
   unhandled promise rejection per page. It sends the reason code, map phase,
   and whether 3D was enabled.
 - `map_render_stalled` records 20 continuous foreground seconds waiting for
-  the map to start or recover. It reports once per loading phase.
+  the map to start or recover. It reports once per loading phase. The
+  `unavailable` phase while Retry is shown stops the clock. Tapping Retry
+  starts a fresh loading phase.
 - `map_session_interrupted` records a reload with a recent unfinished map
   session or a browser-reported discard. A tab-local marker holds the last
   phase, 3D state, timestamp, and test flag for up to five minutes. The

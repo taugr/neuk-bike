@@ -529,3 +529,63 @@ for (const width of [390, 1440]) {
     ).toBeLessThanOrEqual(width);
   });
 }
+
+test('rides to the Waverley Calton Road rack and opens its copied link in a fresh tab', async ({
+  context,
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: undefined });
+    document.execCommand = () => false;
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (value: string) => {
+          document.body.dataset.copied = value;
+        },
+      },
+    });
+  });
+  const id = 'osm:node:13043142710';
+  const name = 'Waverley drop-off point near Calton Road';
+  const params = new URLSearchParams({
+    parking: id,
+    mockGpsPath:
+      '55.9533,-3.1883,5;55.95286,-3.18769,5;55.9524713,-3.1871292,5',
+    mockGpsStepMs: '1500',
+  });
+  await page.goto('/?' + params);
+  await expect(page.getByTestId('parking-row-' + id)).toHaveClass(/selected/);
+  await page.getByTestId('parking-directions-' + id).click();
+  await page
+    .getByRole('button', { name: 'Use my location', exact: true })
+    .click();
+  await expect(page.getByTestId('journey-destination')).toContainText(name);
+  await page.getByRole('button', { name: 'Start route', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Stop', exact: true }),
+  ).toBeVisible();
+  await expect(page.getByTestId('live-route-marker')).toBeVisible();
+  await expect(
+    page.getByText('Arrived at bike parking.', { exact: true }),
+  ).toBeVisible({ timeout: 10000 });
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(page.getByTestId('live-route-marker')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Back to nearby neuks' }).click();
+  await page.getByTestId('parking-details-' + id).click();
+  const share = page.getByTestId('parking-detail-share');
+  await share.click();
+  await expect(share.getByRole('status')).toHaveText('Copied');
+  const link = new URL(
+    (await page.locator('body').getAttribute('data-copied'))!,
+  );
+  expect(link.searchParams.get('parking')).toBe(id);
+  expect(link.searchParams.has('mockGpsPath')).toBe(false);
+  const fresh = await context.newPage();
+  await fresh.setViewportSize({ width: 390, height: 844 });
+  await fresh.goto(link.href);
+  const row = fresh.getByTestId('parking-row-' + id);
+  // The new tab must resolve the rack through the point index before selection.
+  await expect(row).toHaveClass(/selected/, { timeout: 15_000 });
+  await expect(row).toContainText(name);
+});
