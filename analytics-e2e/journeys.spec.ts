@@ -147,6 +147,50 @@ test.describe('map diagnostics', () => {
     }
   });
 
+  test('a terminal WebGL failure stops the startup clock until Retry', async ({
+    page,
+  }) => {
+    const events = await recordEvents(page);
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (
+        this: HTMLCanvasElement,
+        ...args: Parameters<typeof original>
+      ) {
+        return args[0] === 'webgl2' ? null : original.apply(this, args);
+      } as typeof original;
+    });
+    await page.clock.install();
+    await page.goto(appUrl);
+    const retry = page.getByRole('button', { name: 'Retry', exact: true });
+    await expect(retry).toBeVisible();
+    await page.clock.fastForward(21_000);
+    await page.evaluate(() => window.dispatchEvent(new ErrorEvent('error')));
+    const pageError = () =>
+      events.find(({ event }) => event === 'map_page_error');
+    const stalls = () =>
+      events.filter(({ event }) => event === 'map_render_stalled');
+    await expect
+      .poll(() => pageError()?.properties.map_phase)
+      .toBe('unavailable');
+    expectPrivateDiagnostic(pageError()!);
+    expect(stalls()).toHaveLength(0);
+    await expect(page.getByTestId('parking-map')).toHaveAttribute(
+      'data-map-initializing',
+      'false',
+    );
+
+    // A slow request after Retry gets a fresh diagnostic deadline.
+    const styles = 'https://tiles.openfreemap.org/styles/**';
+    await page.route(styles, () => {});
+    const request = page.waitForRequest(styles);
+    await retry.click();
+    await request;
+    await page.clock.fastForward(21_000);
+    await expect.poll(() => stalls().length).toBe(1);
+    expect(stalls()[0]!.properties.map_phase).toBe('starting');
+  });
+
   test('reports a foreground startup stall only once', async ({ page }) => {
     const events = await recordEvents(page);
     let releaseStyle: () => void = () => {};

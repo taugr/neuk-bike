@@ -1,7 +1,7 @@
 import { captureAnalyticsEvent, isAnalyticsTestTraffic } from './analytics';
 import { mapStartupTimeoutMs } from './map-recovery';
 
-type MapPhase = 'starting' | 'ready' | 'recovering';
+type MapPhase = 'starting' | 'ready' | 'recovering' | 'unavailable';
 type MapState = {
   map_phase: MapPhase;
   terrain_active: boolean;
@@ -33,6 +33,7 @@ function readRecentVisit(isTest: boolean): MapState | undefined {
       typeof marker.terrain_active === 'boolean' &&
       (marker.map_phase === 'starting' ||
         marker.map_phase === 'ready' ||
+        marker.map_phase === 'unavailable' ||
         marker.map_phase === 'recovering')
     ) {
       return {
@@ -83,7 +84,13 @@ export function installMapDiagnostics() {
 
   function watchRendering() {
     window.clearTimeout(stallTimer);
-    if (!isVisible() || state.map_phase === 'ready' || reportedStall) return;
+    if (
+      !isVisible() ||
+      state.map_phase === 'ready' ||
+      state.map_phase === 'unavailable' ||
+      reportedStall
+    )
+      return;
     stallTimer = window.setTimeout(() => {
       if (!isVisible()) return;
       reportedStall = true;

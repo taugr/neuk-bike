@@ -27,7 +27,11 @@ describe('map recovery', () => {
     vi.advanceTimersByTime(1_000);
     expect(recover).toHaveBeenCalledTimes(1);
     window.dispatchEvent(new Event('pageshow'));
+    vi.runAllTimers();
+    expect(recover).toHaveBeenCalledTimes(1);
     dispose();
+    const cancel = watchMapStartup(recover);
+    cancel();
     doc.dispatchEvent(new Event('visibilitychange'));
     vi.runAllTimers();
     expect(recover).toHaveBeenCalledTimes(1);

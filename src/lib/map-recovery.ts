@@ -8,19 +8,23 @@ export function watchMapStartup(onStall: () => void) {
     cancel();
     if (document.visibilityState !== 'visible') return;
     timer = setTimeout(() => {
-      if (document.visibilityState === 'visible') onStall();
+      if (document.visibilityState !== 'visible') return;
+      dispose();
+      onStall();
     }, mapStartupTimeoutMs);
   };
   document.addEventListener('visibilitychange', restart);
   window.addEventListener('pagehide', cancel);
   window.addEventListener('pageshow', restart);
   restart();
-  return () => {
+  return dispose;
+
+  function dispose() {
     cancel();
     document.removeEventListener('visibilitychange', restart);
     window.removeEventListener('pagehide', cancel);
     window.removeEventListener('pageshow', restart);
-  };
+  }
 }
 
 const retryDelays = [2_000, 5_000, 15_000];

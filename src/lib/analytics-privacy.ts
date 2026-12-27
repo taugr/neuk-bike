@@ -82,7 +82,7 @@ const values: Record<string, readonly string[]> = {
   layer: ['national_cycle_network', 'drinking_water', 'weather', 'wind'],
   terrain_source: ['lidar', 'global'],
   context_state: ['lost', 'restored'],
-  map_phase: ['starting', 'ready', 'recovering'],
+  map_phase: ['starting', 'ready', 'recovering', 'unavailable'],
 };
 const idProperties = new Set(['journey_id', 'attempt_id', 'ride_id']);
 const uuidPattern =

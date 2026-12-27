@@ -2185,25 +2185,26 @@ export default function CycleParkingMap({
     isMapLoaded &&
     (!isSatelliteVisible || satelliteLoaded) &&
     (!terrain.enabled || terrain.loaded);
-  const isInitializing = !hasPresentedMap && !isInitialViewReady;
+  const isInitializing =
+    !mapUnavailable && !hasPresentedMap && !isInitialViewReady;
   const recoverStartup = useCallback(() => {
     setMapAttempt({
       mode: mapAttempt.mode === 'normal' ? 'flat' : 'unavailable',
     });
   }, [mapAttempt]);
   useEffect(() => {
-    if (!isInitializing || mapUnavailable) return;
+    if (!isInitializing) return;
     // A pending source can prevent MapLibre's first load without emitting an
     // error. Rebuild once using only local layers, then let the user retry.
     return watchMapStartup(recoverStartup);
-  }, [isInitializing, mapUnavailable, recoverStartup]);
+  }, [isInitializing, recoverStartup]);
   useEffect(() => {
     const loadingPhase = recoveryCameraRef.current ? 'recovering' : 'starting';
     setMapDiagnosticState(
-      isInitializing ? loadingPhase : 'ready',
+      mapUnavailable ? 'unavailable' : isInitializing ? loadingPhase : 'ready',
       terrain.enabled,
     );
-  }, [isInitializing, terrain.enabled]);
+  }, [isInitializing, mapUnavailable, terrain.enabled]);
   useEffect(() => {
     if (!isInitialViewReady || !map) return;
     const camera = recoveryCameraRef.current;
@@ -2836,6 +2837,7 @@ export default function CycleParkingMap({
     }
 
     let contextLost = false;
+    let cancelMetadataWatch: (() => void) | undefined;
     const recovery = createMapRecovery({
       canRecover: () =>
         document.visibilityState !== 'hidden' &&
@@ -2853,7 +2855,22 @@ export default function CycleParkingMap({
         // A style diff retains failed sources when their URLs are unchanged.
         // Rebuild them so TileJSON, sprites, glyphs and tiles are requested again.
         basemapLayerIdsRef.current = style.layers.map((layer) => layer.id);
+        cancelMetadataWatch?.();
         map.setStyle(style, { diff: false });
+        // After the flat map renders, style.load can reveal the pins before
+        // the replacement TileJSON arrives. A second hang emits no error.
+        const replacement = map.style;
+        cancelMetadataWatch = watchMapStartup(() => {
+          if (contextLost || map.style !== replacement) return;
+          const pending = Object.entries(style.sources).some(
+            ([id, source]) =>
+              source.type === 'vector' && map.getSource(id)?.loaded() === false,
+          );
+          if (pending) {
+            basemapHasErrorsRef.current = true;
+            recovery.fail();
+          }
+        });
       },
     });
     basemapRecoveryRef.current = recovery;
@@ -2873,6 +2890,7 @@ export default function CycleParkingMap({
     map.on('webglcontextlost', loseContext);
 
     return () => {
+      cancelMetadataWatch?.();
       recovery.dispose();
       basemapRecoveryRef.current = null;
       window.removeEventListener('online', resume);

@@ -102,3 +102,29 @@ test('stalled tile metadata falls back to a flat map with pins and retries', asy
     fixture.requests.filter((value) => value.includes('/styles/')),
   ).toHaveLength(2);
 });
+
+test('a second stalled TileJSON request retries without hiding parking pins', async ({
+  context,
+  page,
+}) => {
+  const fixture = await installOfflineMapFixture(context);
+  let requests = 0;
+  await page.route('https://tiles.openfreemap.org/planet', (route) => {
+    requests += 1;
+    if (requests > 2) return route.fallback();
+  });
+  await page.clock.install();
+  await page.goto(url);
+  await expect.poll(() => requests).toBe(1);
+  await page.clock.fastForward(21_000);
+  await expect(page.locator('.parking-marker').first()).toBeVisible();
+  await expect.poll(() => requests).toBe(2);
+  await page.clock.fastForward(21_000);
+  await expect(page.locator('.parking-marker').first()).toBeVisible();
+  await page.clock.fastForward(5_100);
+  await expect.poll(() => requests, { timeout: 7000 }).toBe(3);
+  await expectRenderedBasemap(page);
+  expect(
+    fixture.requests.filter((value) => value.includes('/styles/')),
+  ).toHaveLength(3);
+});
